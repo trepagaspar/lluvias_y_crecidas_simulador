@@ -1,5 +1,5 @@
 {
-  "actualizado_utc": "2026-11-30T01:34:02.244251+00:00",
+  "actualizado_utc": "2026-11-30T07:50:22.191372+00:00",
   "rios": {
     "parana_santa_fe": {
       "series_id": 30,
@@ -138,5 +138,7 @@
     "pico_horario_48h_mm": 0.0,
     "prob_max_48h_pct": 0
   },
-  "errores": []
+  "errores": [
+    "Open-Meteo: <urlopen error _ssl.c:994: The handshake operation timed out>"
+  ]
 }
