@@ -1,16 +1,12 @@
 {
-  "actualizado_utc": "2026-12-03T14:30:06.362990+00:00",
+  "actualizado_utc": "2026-12-03T20:10:18.830810+00:00",
   "rios": {
     "parana_santa_fe": {
       "series_id": 30,
-      "valor_m": 5.5,
+      "valor_m": 5.45,
       "delta_m": -0.05,
-      "fecha_utc": "2026-12-02T03:00:00.000Z",
+      "fecha_utc": "2026-12-03T03:00:00.000Z",
       "ultimos_registros": [
-        {
-          "fecha_utc": "2026-11-26T03:00:00.000Z",
-          "valor_m": 5.72
-        },
         {
           "fecha_utc": "2026-11-27T03:00:00.000Z",
           "valor_m": 5.7
@@ -34,6 +30,10 @@
         {
           "fecha_utc": "2026-12-02T03:00:00.000Z",
           "valor_m": 5.5
+        },
+        {
+          "fecha_utc": "2026-12-03T03:00:00.000Z",
+          "valor_m": 5.45
         }
       ],
       "nombre": "Paraná — Puerto Santa Fe",
@@ -129,8 +129,8 @@
       "lon": -60.7,
       "ciudad": "Santa Fe"
     },
-    "fecha_local": "2026-12-03T11:30",
-    "temperatura_c": 19.9,
+    "fecha_local": "2026-12-03T17:00",
+    "temperatura_c": 23.2,
     "lluvia_actual_mm": 0.0,
     "lluvia_ultimas_24h_mm": 0.0,
     "pronostico_24h_mm": 0.0,
