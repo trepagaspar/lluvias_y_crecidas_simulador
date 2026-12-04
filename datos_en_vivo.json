@@ -1,16 +1,12 @@
 {
-  "actualizado_utc": "2026-12-04T13:34:07.820874+00:00",
+  "actualizado_utc": "2026-12-04T19:22:11.460660+00:00",
   "rios": {
     "parana_santa_fe": {
       "series_id": 30,
-      "valor_m": 5.45,
-      "delta_m": -0.05,
-      "fecha_utc": "2026-12-03T03:00:00.000Z",
+      "valor_m": 5.42,
+      "delta_m": -0.03,
+      "fecha_utc": "2026-12-04T03:00:00.000Z",
       "ultimos_registros": [
-        {
-          "fecha_utc": "2026-11-27T03:00:00.000Z",
-          "valor_m": 5.7
-        },
         {
           "fecha_utc": "2026-11-28T03:00:00.000Z",
           "valor_m": 5.67
@@ -34,6 +30,10 @@
         {
           "fecha_utc": "2026-12-03T03:00:00.000Z",
           "valor_m": 5.45
+        },
+        {
+          "fecha_utc": "2026-12-04T03:00:00.000Z",
+          "valor_m": 5.42
         }
       ],
       "nombre": "Paraná — Puerto Santa Fe",
@@ -43,18 +43,10 @@
     },
     "salado_santo_tome": {
       "series_id": 3044,
-      "valor_m": 5.51,
-      "delta_m": -0.05,
-      "fecha_utc": "2026-12-02T13:56:00.000Z",
+      "valor_m": 5.5,
+      "delta_m": 0.03,
+      "fecha_utc": "2026-12-04T13:54:00.000Z",
       "ultimos_registros": [
-        {
-          "fecha_utc": "2026-11-26T12:06:00.000Z",
-          "valor_m": 5.74
-        },
-        {
-          "fecha_utc": "2026-11-27T12:09:00.000Z",
-          "valor_m": 5.71
-        },
         {
           "fecha_utc": "2026-11-28T16:36:00.000Z",
           "valor_m": 5.64
@@ -74,6 +66,14 @@
         {
           "fecha_utc": "2026-12-02T13:56:00.000Z",
           "valor_m": 5.51
+        },
+        {
+          "fecha_utc": "2026-12-03T08:53:00.000Z",
+          "valor_m": 5.47
+        },
+        {
+          "fecha_utc": "2026-12-04T13:54:00.000Z",
+          "valor_m": 5.5
         }
       ],
       "nombre": "Río Salado — Santo Tomé",
@@ -83,18 +83,10 @@
     },
     "salado_recreo_rp70": {
       "series_id": 103,
-      "valor_m": 2.58,
-      "delta_m": -0.01,
-      "fecha_utc": "2026-12-02T13:55:00.000Z",
+      "valor_m": 2.45,
+      "delta_m": -0.17,
+      "fecha_utc": "2026-12-04T13:53:00.000Z",
       "ultimos_registros": [
-        {
-          "fecha_utc": "2026-11-26T12:06:00.000Z",
-          "valor_m": 2.81
-        },
-        {
-          "fecha_utc": "2026-11-27T12:08:00.000Z",
-          "valor_m": 2.77
-        },
         {
           "fecha_utc": "2026-11-28T16:36:00.000Z",
           "valor_m": 2.71
@@ -114,6 +106,14 @@
         {
           "fecha_utc": "2026-12-02T13:55:00.000Z",
           "valor_m": 2.58
+        },
+        {
+          "fecha_utc": "2026-12-03T08:52:00.000Z",
+          "valor_m": 2.62
+        },
+        {
+          "fecha_utc": "2026-12-04T13:53:00.000Z",
+          "valor_m": 2.45
         }
       ],
       "nombre": "Río Salado — Recreo RP 70",
@@ -129,14 +129,14 @@
       "lon": -60.7,
       "ciudad": "Santa Fe"
     },
-    "fecha_local": "2026-12-04T10:30",
-    "temperatura_c": 22.7,
+    "fecha_local": "2026-12-04T16:15",
+    "temperatura_c": 26.1,
     "lluvia_actual_mm": 0.0,
     "lluvia_ultimas_24h_mm": 0.0,
-    "pronostico_24h_mm": 0.0,
-    "pronostico_48h_mm": 5.3,
-    "pico_horario_48h_mm": 1.1,
-    "prob_max_48h_pct": 40
+    "pronostico_24h_mm": 4.8,
+    "pronostico_48h_mm": 4.8,
+    "pico_horario_48h_mm": 2.1,
+    "prob_max_48h_pct": 53
   },
   "errores": []
 }
