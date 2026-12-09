@@ -4,11 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Santa Fe 3D — Simulador de Lluvias, Crecidas y Bombeo</title>
-  <meta name="description" content="Visor topográfico 3D interactivo y simulador de lluvias, crecidas de los ríos Paraná y Salado, reservorios y estaciones de bombeo del Gran Santa Fe.">
+  <meta name="description" content="Mapa 3D interactivo para observar cómo escurre el agua de lluvia, cómo influyen las crecidas del Paraná y el Salado, y cómo trabajan los reservorios y bombas en Santa Fe.">
   <meta property="og:title" content="Santa Fe 3D — Simulador de Lluvias, Crecidas y Bombeo">
-  <meta property="og:description" content="Explorá el relieve suelo desnudo FABDEM, datos hidrométricos oficiales del INA, pronóstico Open-Meteo y 59 estaciones de bombeo de Santa Fe en 3D.">
+  <meta property="og:description" content="Explorá en 3D cómo drena el agua de lluvia en Santa Fe, las alturas actuales de los ríos (INA), los reservorios y las 75 estaciones de bombeo.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1120'/%3E%3Cpath d='M5 20c3-2 5 2 8 0s5 2 8 0 4-2 6 0' stroke='%2338bdf8' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Cpath d='M5 13c3-2 5 2 8 0s5 2 8 0 4-2 6 0' stroke='%230ea5e9' stroke-width='2.2' fill='none' stroke-linecap='round' opacity='.75'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap">
   <link rel="stylesheet" href="./src/styles.css">
 </head>
 <body>
@@ -23,17 +26,16 @@
   <!-- ZONA 1: Command Bar superior -->
   <header id="command-bar">
     <div class="bar-group">
-      <button id="btn-toggle-drawer" class="btn-ghost" title="Mostrar u ocultar panel lateral" aria-label="Mostrar u ocultar panel lateral" aria-expanded="true">
+      <button id="btn-toggle-drawer" class="btn-ghost active" title="Mostrar u ocultar panel lateral (Atajo: M)" aria-label="Mostrar u ocultar panel lateral" aria-expanded="true">
         <span data-icon="menu" data-icon-size="16"></span>
       </button>
       <div class="brand-chip">
         <span class="brand-dot" aria-hidden="true"></span>
         <span class="brand-name">Santa Fe 3D</span>
-        <span class="brand-tag">Telemetría</span>
       </div>
       <div class="search-wrap">
         <span class="search-ico" data-icon="search" data-icon-size="13"></span>
-        <input id="search-place" list="barrios-list" placeholder="Buscar barrio o lugar..." autocomplete="off" aria-label="Buscar barrio o lugar">
+        <input id="search-place" list="barrios-list" placeholder="Buscar zona o lugar..." autocomplete="off" aria-label="Buscar zona o lugar">
         <datalist id="barrios-list"></datalist>
       </div>
       <div id="preset-buttons" class="segmented" role="group" aria-label="Vistas de cámara">
@@ -53,21 +55,29 @@
     </div>
 
     <div class="bar-group">
-      <button id="btn-story" title="Iniciar recorrido guiado de 5 pasos" aria-label="Recorrido guiado">
+      <button id="btn-story" title="Iniciar recorrido guiado de 6 pasos" aria-label="Recorrido guiado">
         <span data-icon="book" data-icon-size="14"></span>
         <span class="btn-label-sm">Recorrido</span>
       </button>
-      <button id="btn-share" title="Copiar enlace del escenario actual" aria-label="Compartir escenario">
-        <span data-icon="share" data-icon-size="14"></span>
-        <span class="btn-label-sm">Compartir</span>
-      </button>
-      <button id="btn-shot" title="Descargar captura PNG del 3D" aria-label="Descargar captura PNG">
-        <span data-icon="camera" data-icon-size="14"></span>
-        <span class="btn-label-sm">Captura</span>
-      </button>
-      <button id="btn-help" class="btn-ghost" title="Guía rápida de uso" aria-label="Guía rápida">
-        <span data-icon="help" data-icon-size="16"></span>
-      </button>
+      <div class="more-menu-wrap">
+        <button id="btn-more" class="btn-ghost" title="Más acciones (Compartir, Captura y Guía)" aria-label="Más acciones" aria-haspopup="menu" aria-expanded="false" aria-controls="more-menu">
+          <span data-icon="more" data-icon-size="16"></span>
+        </button>
+        <div id="more-menu" class="more-menu hidden" role="menu" aria-label="Más acciones">
+          <button id="btn-share" class="more-item" role="menuitem" title="Copiar enlace del escenario actual">
+            <span data-icon="share" data-icon-size="14"></span>
+            <span>Copiar enlace</span>
+          </button>
+          <button id="btn-shot" class="more-item" role="menuitem" title="Descargar captura PNG del 3D">
+            <span data-icon="camera" data-icon-size="14"></span>
+            <span>Descargar captura PNG</span>
+          </button>
+          <button id="btn-help" class="more-item" role="menuitem" title="Guía rápida y atajos de teclado">
+            <span data-icon="help" data-icon-size="14"></span>
+            <span>Guía y atajos</span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -79,80 +89,85 @@
     <button id="btn-back-live" class="btn-xs" type="button">Volver a hoy</button>
   </div>
 
-  <!-- ZONA 2: Panel lateral único con Rail de 3 modos -->
+  <!-- ZONA 2: Panel lateral unificado con pestañas accesibles -->
   <aside id="sidebar" aria-label="Controles del simulador">
-    <nav id="icon-rail" role="tablist" aria-orientation="vertical" aria-label="Secciones">
-      <button class="rail-btn active" role="tab" aria-selected="true" data-mode="sim" title="Simulador y datos en vivo" aria-label="Simulador">
-        <span data-icon="sliders" data-icon-size="17"></span>
-      </button>
-      <button class="rail-btn" role="tab" aria-selected="false" data-mode="layers" title="Capas, basemap y ajustes 3D" aria-label="Capas y 3D">
-        <span data-icon="layers" data-icon-size="17"></span>
-      </button>
-      <button class="rail-btn" role="tab" aria-selected="false" data-mode="impact" title="Impacto y diagnóstico por sector" aria-label="Impacto y diagnóstico">
-        <span data-icon="activity" data-icon-size="17"></span>
-        <span id="rail-impact-badge" class="rail-badge hidden" aria-hidden="true">0</span>
-      </button>
-      <div class="rail-spacer"></div>
-      <button id="btn-rail-collapse" class="rail-btn" title="Contraer panel" aria-label="Contraer panel">
-        <span data-icon="chevronLeft" data-icon-size="16"></span>
-      </button>
-    </nav>
-
     <section id="drawer">
       <div class="drawer-header">
         <div>
           <div id="drawer-title" class="drawer-title">Simulador Hídrico</div>
           <div id="drawer-sub" class="drawer-sub">Ríos Paraná/Salado, tormenta y bombeo</div>
         </div>
-        <button id="btn-close-drawer" class="btn-ghost" title="Ocultar panel" aria-label="Ocultar panel">
+        <button id="btn-close-drawer" class="btn-ghost" title="Ocultar panel (Atajo: M)" aria-label="Ocultar panel">
           <span data-icon="close" data-icon-size="15"></span>
         </button>
       </div>
 
+      <nav id="drawer-tabs" role="tablist" aria-orientation="horizontal" aria-label="Secciones del panel">
+        <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="pane-sim" data-mode="sim" title="Simulador y datos en vivo (Tecla 1)">
+          <span data-icon="sliders" data-icon-size="14"></span>
+          <span>Simular</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="pane-layers" data-mode="layers" title="Capas, basemap y ajustes 3D (Tecla 2)">
+          <span data-icon="layers" data-icon-size="14"></span>
+          <span>Capas</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="pane-impact" data-mode="impact" title="Impacto y diagnóstico por sector (Tecla 3)">
+          <span data-icon="activity" data-icon-size="14"></span>
+          <span>Impacto</span>
+          <span id="rail-impact-badge" class="tab-badge hidden" aria-hidden="true">0</span>
+        </button>
+      </nav>
+
       <div class="drawer-body">
         <!-- MODO 1: SIMULAR -->
         <div id="pane-sim" class="mode-pane active" role="tabpanel">
-          <!-- Telemetría en vivo -->
-          <div class="card live-card" aria-live="polite">
-            <div class="live-top">
-              <span class="live-status">
+          <!-- Telemetría compacta desplegable -->
+          <details id="live-disclosure" class="live-disclosure">
+            <summary class="live-summary" aria-live="polite">
+              <span class="live-summary-left">
                 <span id="live-dot" class="status-dot"></span>
-                <span id="live-title">INA + Open-Meteo</span>
+                <span id="live-compact-summary" class="tabular">Cargando ríos INA...</span>
               </span>
-              <button id="btn-refresh-live" class="btn-xs" title="Actualizar desde INA y Open-Meteo" aria-label="Actualizar datos en vivo">
-                <span data-icon="refresh" data-icon-size="12"></span>
-                <span>Actualizar</span>
-              </button>
+              <span class="acc-chev" data-icon="chevronDown" data-icon-size="14"></span>
+            </summary>
+            <div class="live-disclosure-body">
+              <div class="live-top">
+                <span id="live-title" class="live-status">INA + Open-Meteo</span>
+                <button id="btn-refresh-live" type="button" class="btn-xs" title="Actualizar desde INA y Open-Meteo" aria-label="Actualizar datos en vivo">
+                  <span data-icon="refresh" data-icon-size="12"></span>
+                  <span>Actualizar</span>
+                </button>
+              </div>
+              <div id="live-rivers-list">
+                <div class="hint-line">Consultando alturas oficiales (INA)...</div>
+              </div>
+              <div class="weather-strip">
+                <span id="live-weather" class="tabular">Consultando Open-Meteo...</span>
+                <button id="btn-load-forecast" type="button" class="btn-xs" title="Cargar lluvia pronosticada 48 h">Usar prón.</button>
+              </div>
+              <div id="live-meta" class="live-meta">Iniciando telemetría...</div>
             </div>
-            <div id="live-rivers-list">
-              <div class="hint-line">Consultando alturas oficiales (INA)...</div>
-            </div>
-            <div class="weather-strip">
-              <span id="live-weather" class="tabular">Consultando Open-Meteo...</span>
-              <button id="btn-load-forecast" class="btn-xs" title="Cargar lluvia pronosticada 48 h">Usar prón.</button>
-            </div>
-            <div id="live-meta" class="live-meta">Iniciando telemetría...</div>
-          </div>
+          </details>
 
-          <!-- Escenarios anclados a recurrencias hidrológicas (Tr - IDF Santa Fe) -->
+          <!-- Escenarios rápidos en lenguaje cotidiano -->
           <div>
-            <div class="section-label">Escenarios (recurrencia Tr · IDF Santa Fe)</div>
+            <div class="section-label">Situaciones para probar</div>
             <div class="grid-2" style="margin-top:5px;">
-              <button class="scenario-btn active" data-sc="hoy">
-                <strong>Ríos hoy (INA)</strong>
+              <button class="scenario-btn active" data-sc="hoy" title="Muestra los ríos con la altura real que tienen hoy según el INA">
+                <strong>Hoy en vivo</strong>
                 <span id="sc-hoy-sub" class="tabular">Cargando escala...</span>
               </button>
-              <button class="scenario-btn" data-sc="tr5">
-                <strong>Tr 2–5 años · 65 mm</strong>
-                <span id="sc-rhoy-sub" class="tabular">2 h · Ríos hoy</span>
+              <button class="scenario-btn" data-sc="tr5" title="Lluvia fuerte frecuente (suele ocurrir cada 2 a 5 años)">
+                <strong>Lluvia fuerte</strong>
+                <span id="sc-rhoy-sub" class="tabular">65 mm en 2 h · Ríos hoy</span>
               </button>
-              <button class="scenario-btn" data-sc="tr10">
-                <strong>Tr 10 años · 95 mm</strong>
-                <span class="tabular">2 h · Ríos 3,30 m</span>
+              <button class="scenario-btn" data-sc="tr10" title="Tormenta muy fuerte (suele ocurrir cada unos 10 años)">
+                <strong>Tormenta intensa</strong>
+                <span class="tabular">95 mm en 2 h · Ríos bajos</span>
               </button>
-              <button class="scenario-btn" data-sc="tr50">
-                <strong>Tr 25–50 años · 140 mm</strong>
-                <span class="tabular">2,5 h · Crecida + conv.</span>
+              <button class="scenario-btn" data-sc="tr50" title="Tormenta extraordinaria con los ríos altos y desagües al límite">
+                <strong>Tormenta extrema</strong>
+                <span class="tabular">140 mm · Ríos crecidos</span>
               </button>
             </div>
           </div>
@@ -160,58 +175,37 @@
           <!-- Controles principales (Nivel 1) -->
           <div class="card">
             <div class="section-label">
-              <span>Hidrometría (Paraná / Salado) y tormenta</span>
+              <span>Ríos, lluvia y bombeo</span>
             </div>
 
             <div class="slider-block">
               <div class="slider-head">
-                <span>Paraná (Puerto SF)</span>
+                <span>Río Paraná (Puerto SF)</span>
                 <span class="slider-val tabular">
                   <span id="val-parana">-- m</span>
                   <span id="tag-parana" class="badge badge-ok">Normal</span>
                 </span>
               </div>
-              <input id="sl-parana" type="range" min="2.0" max="7.5" step="0.01" value="3.30" aria-label="Altura Río Paraná en Puerto Santa Fe">
+              <input id="sl-parana" type="range" min="2.0" max="10.0" step="0.01" value="3.30" aria-label="Altura Río Paraná en Puerto Santa Fe">
             </div>
 
             <div class="slider-block">
               <div class="slider-head">
-                <span title="Nivel de desembocadura influenciado por remanso del Río Paraná">Salado — Sto. Tomé (remanso)</span>
+                <span title="Altura del Salado en Santo Tomé, cerca de su desembocadura">Río Salado (Santo Tomé)</span>
                 <span class="slider-val tabular">
                   <span id="val-salado">-- m</span>
                   <span id="tag-salado" class="badge badge-ok">Normal</span>
                 </span>
               </div>
-              <input id="sl-salado" type="range" min="2.0" max="8.0" step="0.01" value="3.20" aria-label="Altura Río Salado en Santo Tomé (desembocadura y remanso Paraná)">
+              <input id="sl-salado" type="range" min="2.0" max="10.0" step="0.01" value="3.20" aria-label="Altura Río Salado en Santo Tomé">
             </div>
 
             <div class="slider-block">
               <div class="slider-head">
-                <span title="Estación INA Recreo RP 70: indica aporte propio de la cuenca del Salado">Salado — Recreo RP 70 (cuenca)</span>
-                <span class="slider-val tabular">
-                  <span id="val-recreo">2,90 m</span>
-                  <span id="tag-recreo" class="badge badge-ok">Base</span>
-                </span>
-              </div>
-              <input id="sl-recreo" type="range" min="0.5" max="7.5" step="0.05" value="2.90" aria-label="Altura Río Salado en Recreo Ruta 70 (aporte de cuenca)">
-            </div>
-
-            <div class="slider-block">
-              <div class="slider-head">
-                <span>Lluvia acumulada</span>
+                <span>Cantidad de lluvia</span>
                 <span id="val-rain" class="slider-val tabular">0 mm</span>
               </div>
-              <input id="sl-rain" type="range" min="0" max="250" step="5" value="0" aria-label="Lluvia acumulada en milímetros">
-            </div>
-
-            <div>
-              <div class="section-label" style="margin-bottom:4px;">Humedad antecedente del suelo</div>
-              <div class="grid-4">
-                <button class="active btn-xs" data-soil="auto" title="Calculada según lluvia real 24 h">Auto</button>
-                <button class="btn-xs" data-soil="dry">Seco</button>
-                <button class="btn-xs" data-soil="wet">Normal</button>
-                <button class="btn-xs" data-soil="saturated">Satur.</button>
-              </div>
+              <input id="sl-rain" type="range" min="0" max="250" step="5" value="0" aria-label="Cantidad de lluvia en milímetros">
             </div>
 
             <div class="grid-2" style="margin-top:2px;">
@@ -224,54 +218,97 @@
                 <span>Reiniciar</span>
               </button>
             </div>
+
             <div>
-              <div class="section-label" style="margin-bottom:4px;">Visualización del agua</div>
+              <div class="section-label" style="margin-bottom:4px;">Bombas municipales (14 fijas + 61 móviles)</div>
               <div class="grid-2">
-                <button class="active btn-xs" data-wvis="uncertainty" title="Bandas de confianza asumiendo margen ±0,6 m de FABDEM">Incertidumbre (±0,6 m)</button>
-                <button class="btn-xs" data-wvis="depth" title="Lámina estimada en cm (orientativa)">Lámina est. (cm)</button>
+                <button id="btn-cpump-on" class="active" data-cpump="on">Encendidas (75)</button>
+                <button id="btn-cpump-off" data-cpump="off">Apagadas</button>
               </div>
+              <div id="pump-live-telemetry" class="hint-line tabular" style="margin-top:4px;">En espera · 0,00 hm³ extraídos</div>
             </div>
-            <div class="hint-line">Puerto SF: Alerta 5,30 m · Evac. 5,70 m | Salado Sto. Tomé: Alerta 4,70 m</div>
+
+            <div class="hint-line">Nivel de alerta: Paraná 5,30 m (evac. 5,70 m) · Salado 4,70 m</div>
           </div>
 
-          <!-- Nivel 2: Parámetros hidráulicos avanzados (colapsado por defecto) -->
+          <!-- Nivel 2: Más opciones de lluvia y terreno (colapsado por defecto) -->
           <details class="accordion">
             <summary>
-              <span>Parámetros hidráulicos avanzados</span>
+              <span>Más opciones de lluvia y ríos</span>
               <span class="acc-chev" data-icon="chevronDown" data-icon-size="14"></span>
             </summary>
             <div class="accordion-body">
               <div class="slider-block">
                 <div class="slider-head">
-                  <span>Duración de tormenta</span>
+                  <span title="Altura del Salado aguas arriba en Recreo (Ruta 70): indica si baja una crecida desde el norte">Salado en Recreo (Ruta 70)</span>
+                  <span class="slider-val tabular">
+                    <span id="val-recreo">2,90 m</span>
+                    <span id="tag-recreo" class="badge badge-ok">Base</span>
+                  </span>
+                </div>
+                <input id="sl-recreo" type="range" min="0.5" max="10.0" step="0.05" value="2.90" aria-label="Altura Río Salado en Recreo Ruta 70">
+              </div>
+
+              <div>
+                <div class="section-label" style="margin-bottom:4px;">¿Qué tan húmedo estaba el suelo antes?</div>
+                <div class="grid-4">
+                  <button class="active btn-xs" data-soil="auto" title="Usa la lluvia real de las últimas 24 horas">Auto</button>
+                  <button class="btn-xs" data-soil="dry">Seco</button>
+                  <button class="btn-xs" data-soil="wet">Húmedo</button>
+                  <button class="btn-xs" data-soil="saturated">Empapado</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="section-label" style="margin-bottom:4px;">Cómo mostrar el agua en el mapa</div>
+                <div class="grid-2">
+                  <button class="active btn-xs" data-wvis="uncertainty" title="Distingue bajos seguros de bordes dudosos por los píxeles de 30 m del terreno">Zonas probables</button>
+                  <button class="btn-xs" data-wvis="depth" title="Muestra la profundidad aproximada del agua en centímetros">Altura en cm</button>
+                </div>
+              </div>
+
+              <div class="slider-block">
+                <div class="slider-head">
+                  <span>Cuánto dura la lluvia</span>
                   <span id="val-dur" class="slider-val tabular">2,0 h (0 mm/h)</span>
                 </div>
-                <input id="sl-dur" type="range" min="0.5" max="6" step="0.5" value="2" aria-label="Duración de la tormenta en horas">
+                <input id="sl-dur" type="range" min="0.5" max="6" step="0.5" value="2" aria-label="Duración de la lluvia en horas">
               </div>
 
               <div>
-                <div class="section-label" style="margin-bottom:4px;">Perfil de tormenta (hietograma)</div>
+                <div class="section-label" style="margin-bottom:4px;">Cómo cae la lluvia</div>
                 <div class="grid-2">
-                  <button class="active" data-profile="uniform">Uniforme</button>
-                  <button data-profile="convective">Convectiva (pico)</button>
+                  <button class="active" data-profile="uniform">Pareja</button>
+                  <button data-profile="convective">Chaparrón fuerte</button>
                 </div>
               </div>
 
               <div>
-                <div class="section-label" style="margin-bottom:4px;">Desagüe pluvial urbano</div>
+                <div class="section-label" style="margin-bottom:4px;">Estado de bocas de tormenta y zanjas</div>
                 <div class="grid-2">
-                  <button id="btn-drain-ok" class="active" data-drain="partial">Parcial</button>
-                  <button id="btn-drain-sat" data-drain="saturated">Saturado</button>
+                  <button id="btn-drain-ok" class="active" data-drain="partial">Funcionando</button>
+                  <button id="btn-drain-sat" data-drain="saturated">Tapadas / al tope</button>
                 </div>
               </div>
+            </div>
+          </details>
 
-              <div>
-                <div class="section-label" style="margin-bottom:4px;">Estaciones de bombeo (14 fijas + 45 móviles)</div>
-                <div class="grid-2">
-                  <button id="btn-cpump-on" class="active" data-cpump="on">Activas (59)</button>
-                  <button id="btn-cpump-off" data-cpump="off">Apagadas</button>
-                </div>
-              </div>
+          <!-- Nota desplegable (toggle) sobre alcance y escala del simulador -->
+          <details id="scope-note" class="accordion scope-note">
+            <summary>
+              <span class="scope-note-head">
+                <span data-icon="help" data-icon-size="14"></span>
+                <span>¿Qué muestra y qué límite tiene este mapa?</span>
+              </span>
+              <span class="acc-chev" data-icon="chevronDown" data-icon-size="14"></span>
+            </summary>
+            <div class="accordion-body scope-note-body">
+              <p>
+                <strong>Lo que muestra muy bien:</strong> cómo drena la ciudad en general, hacia qué bajos y reservorios corre el agua, qué barrios sufren más una lluvia grande y (si activás la capa opcional) dónde coincide con radios censales de mayor % sin desagüe a red pública.
+              </p>
+              <p>
+                <strong>Lo que no puede hacer:</strong> como el mapa de alturas tiene cuadrados de <strong>30 metros</strong> (más anchos que una calle), dibuja manchas por sector o manzana, pero <strong>no alcanza para decirte si en una cuadra puntual el agua sube a la vereda norte o a la sur</strong>. Es una guía visual y no reemplaza las alertas oficiales.
+              </p>
             </div>
           </details>
         </div>
@@ -290,134 +327,183 @@
           </div>
 
           <div class="card">
-            <div class="section-label">Infraestructura y drenaje</div>
+            <div class="section-label">Capas principales</div>
             <label class="switch-row">
-              <span class="switch-left"><span class="swatch round" style="background:#06b6d4"></span>Estaciones de bombeo (59)</span>
+              <span class="switch-left"><span class="swatch round" style="background:#06b6d4"></span>Estaciones de bombeo (75)</span>
               <input class="switch-input" type="checkbox" id="chk-city-pumps" checked>
             </label>
             <label class="switch-row">
-              <span class="switch-left"><span class="swatch" style="background:linear-gradient(135deg,#0ea5e9 50%,#f59e0b 50%)"></span>Canales y defensas (OSM)</span>
+              <span class="switch-left"><span class="swatch" style="background:linear-gradient(135deg,#0ea5e9 50%,#f59e0b 50%)"></span>Defensas y canales</span>
               <input class="switch-input" type="checkbox" id="chk-osm-canales" checked>
             </label>
             <label class="switch-row">
-              <span class="switch-left"><span class="swatch" style="background:#14b8a6"></span>Reservorios y cuencos</span>
+              <span class="switch-left"><span class="swatch" style="background:#14b8a6"></span>Reservorios (lagunas de retención)</span>
               <input class="switch-input" type="checkbox" id="chk-res" checked>
-            </label>
-            <label class="switch-row">
-              <span class="switch-left"><span class="swatch" style="background:#007bff"></span>Corredores principales</span>
-              <input class="switch-input" type="checkbox" id="chk-bin" checked>
-            </label>
-            <label class="switch-row">
-              <span class="switch-left"><span class="swatch" style="background:#38bdf8"></span>Red secundaria (umbral)</span>
-              <input class="switch-input" type="checkbox" id="chk-acflow">
-            </label>
-            <div id="thresh-wrap" class="slider-block hidden">
-              <div class="slider-head">
-                <span>Sensibilidad de red</span>
-                <span id="val-thresh" class="slider-val tabular">5.000</span>
-              </div>
-              <input id="sl-thresh" type="range" min="2.477" max="5.301" step="0.01" value="3.699">
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="section-label">Referencias urbanas</div>
-            <label class="switch-row">
-              <span class="switch-left"><span class="swatch" style="background:linear-gradient(135deg,#0816d8 50%,#34e08a 50%)"></span>Capa de riesgo hídrico base</span>
-              <input class="switch-input" type="checkbox" id="chk-risk-layer">
             </label>
             <label class="switch-row">
               <span class="switch-left"><span class="swatch" style="background:#2b6cb0"></span>Ríos y Laguna Setúbal</span>
               <input class="switch-input" type="checkbox" id="chk-water" checked>
             </label>
             <label class="switch-row">
-              <span class="switch-left"><span class="swatch" style="background:#5a7d5c"></span>Parques y plazas</span>
-              <input class="switch-input" type="checkbox" id="chk-parks" checked>
-            </label>
-            <label class="switch-row">
-              <span class="switch-left"><span class="swatch" style="background:#d97706"></span>Relleno sanitario</span>
-              <input class="switch-input" type="checkbox" id="chk-landfill" checked>
-            </label>
-            <label class="switch-row">
-              <span class="switch-left"><span class="swatch" style="background:#94a3b8"></span>Etiquetas de barrios</span>
+              <span class="switch-left"><span class="swatch" style="background:#94a3b8"></span>Zonas clave</span>
               <input class="switch-input" type="checkbox" id="chk-labels" checked>
             </label>
           </div>
 
+          <div class="card">
+            <div class="section-label">Desagüe a red pública (opcional · Censo 2022)</div>
+            <label class="switch-row">
+              <span class="switch-left"><span class="swatch" style="background:linear-gradient(135deg,#e11d48 45%,#6b21a8 100%)"></span>% hogares sin red pública (por radio)</span>
+              <input class="switch-input" type="checkbox" id="chk-socio-layer">
+            </label>
+            <div id="socio-controls" class="hidden" style="display:flex;flex-direction:column;gap:7px;">
+              <div class="grid-2">
+                <button type="button" class="active btn-xs" data-socio-mode="deficit">% por radio censal</button>
+                <button type="button" class="btn-xs" data-socio-mode="critical">Alto % + agua</button>
+              </div>
+              <div class="slider-block">
+                <div class="slider-head">
+                  <span>Transparencia</span>
+                  <span id="val-socio-alpha" class="slider-val tabular">72%</span>
+                </div>
+                <input id="sl-socio-alpha" type="range" min="20" max="100" step="2" value="72">
+              </div>
+            </div>
+            <div class="hint-line">Promedio por radio censal (INDEC 2022). Cada zona agrupa varias manzanas: puede incluir sectores con red y otros sin conexión.</div>
+          </div>
+
           <details class="accordion">
             <summary>
-              <span>Riesgo hídrico base</span>
+              <span>Crecidas registradas (IDESF)</span>
               <span class="acc-chev" data-icon="chevronDown" data-icon-size="14"></span>
             </summary>
             <div class="accordion-body">
-              <div class="slider-block">
-                <div class="slider-head">
-                  <span>Opacidad</span>
-                  <span id="val-risk-alpha" class="slider-val tabular">62%</span>
-                </div>
-                <input id="sl-risk-alpha" type="range" min="0" max="100" step="2" value="62">
+              <div class="grid-3">
+                <button type="button" class="active btn-xs" data-idesf="off">Apagado</button>
+                <button type="button" class="btn-xs" data-idesf="hist">Históricas</button>
+                <button type="button" class="btn-xs" data-idesf="teor">Calculadas</button>
               </div>
-              <label class="switch-row"><span class="switch-left"><span class="swatch" style="background:#0816d8"></span>Zona I · Extramuros sin defensa</span><input class="switch-input" type="checkbox" id="chk-r1" checked></label>
-              <label class="switch-row"><span class="switch-left"><span class="swatch" style="background:#3cd6ff"></span>Zona II · Terraza baja fluvial</span><input class="switch-input" type="checkbox" id="chk-r2" checked></label>
-              <label class="switch-row"><span class="switch-left"><span class="swatch" style="background:#34e08a"></span>Zona III · Defendida / periurbana</span><input class="switch-input" type="checkbox" id="chk-r3" checked></label>
-              <label class="switch-row"><span class="switch-left"><span class="swatch" style="background:#f4f2ec"></span>Zona IV · Intramuros protegido</span><input class="switch-input" type="checkbox" id="chk-r4" checked></label>
+              <div id="idesf-pot-wrap" class="hidden">
+                <label class="switch-row">
+                  <span class="switch-left"><span class="swatch" style="background:#f9a8d4"></span>Ver hasta dónde llegaría sin defensas</span>
+                  <input class="switch-input" type="checkbox" id="chk-idesf-pot">
+                </label>
+              </div>
+              <div class="hint-line">Hasta dónde llegó el agua en crecidas pasadas (1973–2003) o estimadas por la Provincia (IDESF).</div>
             </div>
           </details>
 
           <details class="accordion">
             <summary>
-              <span>Ajustes 3D del relieve</span>
+              <span>Caminos del agua y zonas del terreno</span>
+              <span class="acc-chev" data-icon="chevronDown" data-icon-size="14"></span>
+            </summary>
+            <div class="accordion-body">
+              <label class="switch-row">
+                <span class="switch-left"><span class="swatch" style="background:#007bff"></span>Caminos principales del agua</span>
+                <input class="switch-input" type="checkbox" id="chk-bin">
+              </label>
+              <label class="switch-row">
+                <span class="switch-left"><span class="swatch" style="background:#38bdf8"></span>Surcos y caídas menores</span>
+                <input class="switch-input" type="checkbox" id="chk-acflow">
+              </label>
+              <div id="thresh-wrap" class="slider-block hidden">
+                <div class="slider-head">
+                  <span>Nivel de detalle</span>
+                  <span id="val-thresh" class="slider-val tabular">5.000</span>
+                </div>
+                <input id="sl-thresh" type="range" min="2.477" max="5.301" step="0.01" value="3.699">
+              </div>
+              <label class="switch-row">
+                <span class="switch-left"><span class="swatch" style="background:linear-gradient(135deg,#0816d8 50%,#34e08a 50%)"></span>Riesgo hídrico (Zonas I–IV)</span>
+                <input class="switch-input" type="checkbox" id="chk-risk-layer">
+              </label>
+              <div id="risk-controls" class="hidden" style="display:flex;flex-direction:column;gap:6px;padding-left:8px;border-left:2px solid rgba(56,189,248,0.28);">
+                <div class="slider-block">
+                  <div class="slider-head">
+                    <span>Transparencia del riesgo hídrico</span>
+                    <span id="val-risk-alpha" class="slider-val tabular">62%</span>
+                  </div>
+                  <input id="sl-risk-alpha" type="range" min="0" max="100" step="2" value="62">
+                </div>
+                <label class="switch-row"><span class="switch-left"><span class="swatch" style="background:#0816d8"></span>Zona I · Muy alto (costa e islas)</span><input class="switch-input" type="checkbox" id="chk-r1" checked></label>
+                <label class="switch-row"><span class="switch-left"><span class="swatch" style="background:#3cd6ff"></span>Zona II · Alto (orillas y bajos)</span><input class="switch-input" type="checkbox" id="chk-r2" checked></label>
+                <label class="switch-row"><span class="switch-left"><span class="swatch" style="background:#34e08a"></span>Zona III · Moderado (con defensa)</span><input class="switch-input" type="checkbox" id="chk-r3" checked></label>
+                <label class="switch-row"><span class="switch-left"><span class="swatch" style="background:#f4f2ec"></span>Zona IV · Bajo (ciudad alta)</span><input class="switch-input" type="checkbox" id="chk-r4" checked></label>
+              </div>
+              <label class="switch-row">
+                <span class="switch-left"><span class="swatch" style="background:#5a7d5c"></span>Parques y plazas</span>
+                <input class="switch-input" type="checkbox" id="chk-parks" checked>
+              </label>
+              <label class="switch-row">
+                <span class="switch-left"><span class="swatch" style="background:#d97706"></span>Relleno sanitario</span>
+                <input class="switch-input" type="checkbox" id="chk-landfill" checked>
+              </label>
+            </div>
+          </details>
+
+          <details class="accordion">
+            <summary>
+              <span>Ajustes de vista 3D</span>
               <span class="acc-chev" data-icon="chevronDown" data-icon-size="14"></span>
             </summary>
             <div class="accordion-body">
               <div class="slider-block">
-                <div class="slider-head"><span>Exageración vertical (Z)</span><span id="val-z" class="slider-val tabular">28×</span></div>
+                <div class="slider-head"><span>Resaltar desniveles (altura 3D)</span><span id="val-z" class="slider-val tabular">28×</span></div>
                 <input id="sl-z" type="range" min="1" max="80" step="1" value="28">
               </div>
               <div class="slider-block">
-                <div class="slider-head"><span>Sombreado topográfico</span><span id="val-hs" class="slider-val tabular">70%</span></div>
+                <div class="slider-head"><span>Sombras del relieve</span><span id="val-hs" class="slider-val tabular">70%</span></div>
                 <input id="sl-hs" type="range" min="0" max="100" step="5" value="70">
               </div>
               <label class="switch-row">
-                <span class="switch-left"><span class="swatch" style="background:#78716c"></span>Curvas de nivel (cada 2 m)</span>
+                <span class="switch-left"><span class="swatch" style="background:#78716c"></span>Líneas de igual altura (cada 2 m)</span>
                 <input class="switch-input" type="checkbox" id="chk-contours">
               </label>
               <label class="switch-row">
-                <span class="switch-left"><span class="swatch" style="background:#38bdf8"></span>Modo ligero (PC lenta / menor GPU)</span>
+                <span class="switch-left"><span class="swatch" style="background:#38bdf8"></span>Modo liviano (PC lenta)</span>
                 <input class="switch-input" type="checkbox" id="chk-light-mode">
               </label>
             </div>
           </details>
         </div>
 
-        <!-- MODO 3: IMPACTO Y DIAGNÓSTICO (absorbe #diag-card sin solapamientos) -->
+        <!-- MODO 3: IMPACTO Y DIAGNÓSTICO -->
         <div id="pane-impact" class="mode-pane" role="tabpanel" aria-live="polite">
           <div>
-            <div class="section-label">Resumen del escenario actual</div>
+            <div class="section-label">Panorama del escenario</div>
             <div class="grid-4" style="margin-top:6px;">
               <div class="kpi-card"><div id="kpi-ha" class="kpi-v tabular">0 ha</div><div class="kpi-k">Ciudad &gt;10cm</div></div>
               <div class="kpi-card"><div id="kpi-ext" class="kpi-v tabular">0 ha</div><div class="kpi-k">Costa/Islas</div></div>
               <div class="kpi-card"><div id="kpi-res" class="kpi-v tabular">0%</div><div class="kpi-k">Reservorios</div></div>
               <div class="kpi-card"><div id="kpi-max" class="kpi-v tabular">0 cm</div><div class="kpi-k">Máx. ciudad</div></div>
             </div>
+            <div id="socio-impact-wrap" class="hidden">
+              <div class="grid-2" style="margin-top:6px;">
+                <div id="kpi-card-hogares" class="kpi-card kpi-socio"><div id="kpi-hogares-sin-cloaca" class="kpi-v tabular">0</div><div class="kpi-k">Hogares sin red est. (&gt;10cm)</div></div>
+                <div id="kpi-card-radios" class="kpi-card kpi-socio"><div id="kpi-radios-afectados" class="kpi-v tabular">0</div><div class="kpi-k">Radios censales (&gt;10cm)</div></div>
+              </div>
+              <div id="kpi-socio-sub" class="hint-line tabular" style="margin-top:5px;">Sin agua mayor a 10 cm en radios censales.</div>
+            </div>
+            <div id="kpi-pump-sub" class="hint-line tabular" style="margin-top:5px;">Bombas municipales listas, sin extraer agua todavía.</div>
           </div>
 
-          <!-- Alertas operativas empíricas activas (Fase 6) -->
+          <!-- Avisos por altura de río o lluvia fuerte -->
           <div id="emp-alerts-wrap" class="hidden">
-            <div class="section-label">Umbrales territoriales activos</div>
+            <div class="section-label">Lugares a prestar atención</div>
             <div id="emp-alerts-list" class="emp-alerts-list"></div>
           </div>
 
           <!-- Diagnóstico del punto -->
           <div id="diag-panel" class="diag-box selectable">
             <div class="diag-head">
-              <span id="diag-title" class="diag-title">Diagnóstico por sector</span>
+              <span id="diag-title" class="diag-title">Consulta por lugar</span>
               <button id="diag-clear" class="btn-ghost hidden" title="Limpiar selección" aria-label="Limpiar selección">
                 <span data-icon="close" data-icon-size="13"></span>
               </button>
             </div>
             <div id="diag-body" class="diag-meta">
-              Hacé clic en cualquier punto del mapa 3D para inspeccionar cotas, agua simulada y bombeo cercano.
+              Hacé clic en cualquier parte del mapa para ver la altura del terreno, cuánta agua se estima y qué bomba tiene cerca.
             </div>
           </div>
         </div>
@@ -435,6 +521,14 @@
     </div>
     <div id="tour-body" class="tour-body"></div>
     <div id="tour-foot" class="tour-foot"></div>
+  </div>
+
+  <!-- Micro-aviso discreto de navegación (se oculta al primer gesto) -->
+  <div id="nav-hint-pill" class="nav-hint-pill hidden" role="status" aria-live="polite">
+    <span><strong>Click izq.</strong> mover mapa · <strong>Ruedita</strong> zoom · <strong>Ruedita apretada o click der.</strong> girar y vista 3D</span>
+    <button id="btn-nav-hint-close" type="button" class="btn-ghost" title="Ocultar sugerencia" aria-label="Ocultar sugerencia">
+      <span data-icon="close" data-icon-size="12"></span>
+    </button>
   </div>
 
   <!-- ZONA 3: Dock inferior unificado -->
@@ -468,33 +562,40 @@
           <span data-icon="pump" data-icon-size="13"></span>
           <span class="btn-label-sm">Bomba</span>
         </button>
+        <button data-tool="breach" title="Abrir brecha puntual en una defensa o terraplén (hasta 5)">
+          <span data-icon="breach" data-icon-size="13"></span>
+          <span class="btn-label-sm">Brecha</span>
+        </button>
       </div>
       <button id="btn-clear-pumps" class="btn-xs hidden" title="Quitar bombas manuales">
         <span>Quitar (<span id="pump-cnt">0</span>)</span>
       </button>
+      <button id="btn-clear-breaches" class="btn-xs hidden" title="Reparar brechas simuladas">
+        <span>Reparar (<span id="breach-cnt">0</span>)</span>
+      </button>
     </div>
 
     <div id="info-dock" class="dock-pill">
-      <div class="insp-strip selectable" aria-label="Inspector topográfico">
-        <div class="insp-col insp-hide-sm">
+      <div class="insp-strip selectable" aria-label="Inspector del mapa">
+        <div class="insp-col insp-hide-lg">
           <span class="insp-k">Coord.</span>
           <span id="i-coord" class="insp-v tabular">-31,6050, -60,6800</span>
         </div>
         <div class="insp-col">
-          <span class="insp-k">Cota</span>
+          <span class="insp-k">Terreno</span>
           <span id="i-elev" class="insp-v tabular">-- m</span>
         </div>
         <div class="insp-col">
           <span class="insp-k">Agua</span>
           <span id="i-water" class="insp-v water tabular">0 cm</span>
         </div>
-        <div class="insp-col insp-hide-md">
-          <span class="insp-k">Condición</span>
+        <div class="insp-col insp-hide-lg">
+          <span class="insp-k">Zona</span>
           <span id="i-risk" class="insp-v">--</span>
         </div>
         <div class="insp-col insp-hide-md">
-          <span class="insp-k">Exposición (&gt;10cm)</span>
-          <span id="i-acum" class="insp-v tabular">0 ha int. · 0 ha ext.</span>
+          <span class="insp-k">Con agua (&gt;10cm)</span>
+          <span id="i-acum" class="insp-v tabular">0 ha ciudad · 0 ha costa</span>
         </div>
       </div>
       <div class="dock-divider"></div>
@@ -503,7 +604,9 @@
         <span class="btn-label-sm">Referencias</span>
       </button>
 
-      <!-- Leyenda oscura colapsable y completa -->
+      <div id="author-watermark" class="author-watermark" aria-hidden="true">Desarrollo · Gaspar Trepá</div>
+
+      <!-- Leyenda oscura colapsable y didáctica -->
       <div id="legend-popover" class="hidden" role="region" aria-label="Referencias del mapa">
         <h3>
           <span>Referencias</span>
@@ -511,33 +614,43 @@
             <span data-icon="close" data-icon-size="13"></span>
           </button>
         </h3>
-        <div class="leg-group-title">Bandas de incertidumbre (FABDEM ±0,6 m)</div>
-        <div class="leg-row"><span class="leg-box" style="background:rgba(245,158,11,0.65);border-color:#f59e0b"></span>Franja sensible (verificar en campo)</div>
-        <div class="leg-row"><span class="leg-box" style="background:#0ea5e9"></span>Probabilidad media (40–80%)</div>
-        <div class="leg-row"><span class="leg-box" style="background:#1e40af"></span>Alta confianza (&gt; 80% · bajos)</div>
+        <div class="leg-group-title">Zonas probables de agua (terreno de 30 m)</div>
+        <div class="leg-row"><span class="leg-box" style="background:rgba(245,158,11,0.65);border-color:#f59e0b"></span>Borde dudoso (verificar en el lugar)</div>
+        <div class="leg-row"><span class="leg-box" style="background:#0ea5e9"></span>Probable (zonas intermedias)</div>
+        <div class="leg-row"><span class="leg-box" style="background:#1e40af"></span>Muy probable (bajos bien marcados)</div>
 
-        <div class="leg-group-title">Lámina estimada (modo cm)</div>
-        <div class="leg-row"><span class="leg-box" style="background:#7dd3fc"></span>Somera (4–15 cm)</div>
-        <div class="leg-row"><span class="leg-box" style="background:#0284c7"></span>Media (15–40 cm)</div>
-        <div class="leg-row"><span class="leg-box" style="background:#1e3a8a"></span>Profunda (&gt; 40 cm)</div>
+        <div class="leg-group-title">Altura de agua estimada (modo cm)</div>
+        <div class="leg-row"><span class="leg-box" style="background:#7dd3fc"></span>Baja (4 a 15 cm · charcos y calzada)</div>
+        <div class="leg-row"><span class="leg-box" style="background:#0284c7"></span>Media (15 a 40 cm · supera el cordón)</div>
+        <div class="leg-row"><span class="leg-box" style="background:#1e3a8a"></span>Profunda (más de 40 cm)</div>
 
-        <div class="leg-group-title">Zonificación física territorial</div>
-        <div class="leg-row"><span class="leg-box" style="background:#f8fafc"></span>Intramuros protegido (terraza alta)</div>
-        <div class="leg-row"><span class="leg-box" style="background:#34e08a"></span>Área defendida / periurbana condicionada</div>
-        <div class="leg-row"><span class="leg-box" style="background:#33e0b3"></span>Franja de transición</div>
-        <div class="leg-row"><span class="leg-box" style="background:#3cd6ff"></span>Terraza baja / transición fluvial</div>
-        <div class="leg-row"><span class="leg-box" style="background:#0816d8"></span>Extramuros sin defensa (valle aluvial)</div>
+        <div class="leg-group-title">Riesgo hídrico oficial (Zonas I–IV)</div>
+        <div class="leg-row"><span class="leg-box" style="background:#f8fafc"></span>Zona IV · Riesgo bajo (ciudad alta protegida)</div>
+        <div class="leg-row"><span class="leg-box" style="background:#34e08a"></span>Zona III · Riesgo moderado (barrios bajos con defensa)</div>
+        <div class="leg-row"><span class="leg-box" style="background:#33e0b3"></span>Zona II/III · Riesgo medio (transición)</div>
+        <div class="leg-row"><span class="leg-box" style="background:#3cd6ff"></span>Zona II · Riesgo alto (orillas y bajos junto al río)</div>
+        <div class="leg-row"><span class="leg-box" style="background:#0816d8"></span>Zona I · Riesgo muy alto (costa e islas sin defensa)</div>
 
-        <div class="leg-group-title">Infraestructura hídrica y defensas</div>
-        <div class="leg-row"><span class="leg-line" style="background:#0077ff"></span>Corredor de escurrimiento D8</div>
-        <div class="leg-row"><span class="leg-box" style="background:rgba(20,184,166,0.35);border-color:#14b8a6"></span>Área de reservorio / cuenco</div>
-        <div class="leg-row"><span class="leg-dot" style="background:#10f09e;border:1.5px solid #020617;border-radius:2px;transform:rotate(45deg)"></span>Estación fija principal (EB0–EB6)</div>
-        <div class="leg-row"><span class="leg-dot" style="background:#facc15;border:1.5px solid #020617"></span>Punto de bombeo móvil / complementario</div>
-        <div class="leg-row"><span class="leg-line" style="background:#f59e0b"></span>Defensa consolidada · <span class="leg-line" style="background:#0ea5e9"></span>Canal (OSM)</div>
-        <div class="leg-row"><span class="leg-line" style="background:repeating-linear-gradient(90deg,#f43f5e 0 6px,transparent 6px 10px)"></span>Sector extramuros sin defensa</div>
+        <div class="leg-group-title">Obras hídricas y defensas</div>
+        <div class="leg-row"><span class="leg-line" style="background:#0077ff"></span>Camino principal del agua</div>
+        <div class="leg-row"><span class="leg-box" style="background:rgba(20,184,166,0.35);border-color:#14b8a6"></span>Reservorio (laguna de retención)</div>
+        <div class="leg-row"><span class="leg-dot" style="background:#10f09e;border:1.5px solid #020617;border-radius:2px;transform:rotate(45deg)"></span>Estación de bombeo fija principal</div>
+        <div class="leg-row"><span class="leg-dot" style="background:#facc15;border:1.5px solid #020617"></span>Bomba móvil o de refuerzo</div>
+        <div class="leg-row"><span class="leg-line" style="background:#f59e0b"></span>Terraplén de defensa · <span class="leg-line" style="background:#0ea5e9"></span>Canal o zanja</div>
+        <div class="leg-row"><span class="leg-line" style="background:repeating-linear-gradient(90deg,#f43f5e 0 6px,transparent 6px 10px)"></span>Costa habitada sin defensa</div>
+
+        <div class="leg-group-title">Crecidas registradas (IDESF)</div>
+        <div class="leg-row"><span class="leg-line" style="background:#fb7185"></span>Crecidas históricas (1973–2003)</div>
+        <div class="leg-row"><span class="leg-line leg-line-soft" style="background:#fda4af"></span>Alcance histórico si no hubiera defensas</div>
+        <div class="leg-row"><span class="leg-line" style="background:#c084fc"></span>Crecidas calculadas por Provincia</div>
+        <div class="leg-row"><span class="leg-line leg-line-soft" style="background:#d8b4fe"></span>Alcance calculado si no hubiera defensas</div>
+
+        <div class="leg-group-title">Desagüe a red pública (opcional · Censo 2022)</div>
+        <div class="leg-row"><span class="leg-box" style="background:linear-gradient(135deg,#e11d48,#6b21a8)"></span>Menor a mayor % de hogares sin red pública</div>
+        <div class="leg-row"><span class="leg-box" style="background:#f43f5e;border-color:#fda4af"></span>Radio con &gt;60% sin red + agua (&ge; 10 cm)</div>
 
         <div class="leg-disclaimer">
-          FABDEM suelo desnudo (~30 m) · OSM · INA (Puerto SF 0 = 8,20 m IGN) · Open-Meteo. Modelo orientativo; no reemplaza alertas oficiales.
+          Mapa de alturas con píxeles de 30 m (muestra el escurrimiento general por barrio, no calle por calle) · Alturas de ríos INA · Clima Open-Meteo · Censo 2022. Herramienta didáctica y orientativa; no reemplaza alertas oficiales.
         </div>
       </div>
     </div>

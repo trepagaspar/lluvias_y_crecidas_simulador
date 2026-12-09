@@ -4,7 +4,9 @@
   "research_overrides": {
     "defensas": "./config/defensas.json",
     "bombeo_capacidades": "./config/bombeo_capacidades.json",
-    "reservorios": null,
+    "reservorios": "./config/reservorios.json",
+    "canales_idesf": "./config/canales_idesf.json",
+    "cuencas_pluviales_1d": "./config/cuencas_pluviales_1d.json",
     "eventos_calibracion": "./config/eventos_calibracion.json",
     "puntos_criticos_empiricos": "./config/puntos_criticos_empiricos.json"
   },

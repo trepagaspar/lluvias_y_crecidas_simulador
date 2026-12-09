@@ -19,6 +19,7 @@ MODULE_ORDER = [
     "format.js",
     "live-data.js",
     "sim-engine.js",
+    "socio-impact.js",
     "story.js",
     "webgl-renderer.js",
     "ui.js",
@@ -71,11 +72,23 @@ def main():
         else None,
         "researchOverrides": {
             k: load_optional_override(region_cfg, k)
-            for k in ("defensas", "bombeo_capacidades", "reservorios", "puntos_criticos_empiricos", "eventos_calibracion")
+            for k in ("defensas", "bombeo_capacidades", "reservorios", "canales_idesf", "cuencas_pluviales_1d", "puntos_criticos_empiricos", "eventos_calibracion")
         },
         "demSrc": png_b64(ROOT / "assets" / "dem.png"),
         "layersSrc": png_b64(ROOT / "assets" / "layers.png"),
         "acumSrc": png_b64(ROOT / "assets" / "acum.png"),
+        "idesfSrc": png_b64(ROOT / "assets" / "idesf_riesgo.png")
+        if (ROOT / "assets" / "idesf_riesgo.png").exists()
+        else None,
+        "impervSrc": png_b64(ROOT / "assets" / "impermeabilidad.png")
+        if (ROOT / "assets" / "impermeabilidad.png").exists()
+        else None,
+        "radiosIdxSrc": png_b64(ROOT / "assets" / "radios_idx.png")
+        if (ROOT / "assets" / "radios_idx.png").exists()
+        else None,
+        "radiosStats": json.loads((ROOT / "assets" / "radios_stats.json").read_text(encoding="utf-8"))
+        if (ROOT / "assets" / "radios_stats.json").exists()
+        else None,
     }
 
     js_parts = [f"window.__OFFLINE_BUNDLE__ = {safe_json_for_inline_script(bundle)};", "(() => {"]

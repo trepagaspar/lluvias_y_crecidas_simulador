@@ -9,6 +9,7 @@ riesgo_hidrico.sbx
 riesgo_hidrico.qix
 
 # Archivos temporales, caché QGIS/GDAL y builds locales
+*.aux.xml
 *.gpkg-wal
 *.gpkg-shm
 *.qgz~
@@ -21,3 +22,19 @@ __pycache__/
 *.pyc
 .pytest_cache/
 dist/
+.env
+.env.*
+
+# Fuentes locales crudas / caches pesados fuera del visor web
+datos/*.xlsx
+datos/*.rds
+datos/*.html
+datos/*.pdf
+datos/*.csv
+datos/Variables por persona/
+datos/wfsrequest.txt
+datos/manzanas.*
+datos/radios_censales.*
+datos/SFCAPA.*
+datos/riesgo hidrico - Santa Fe ciudad.gpkg
+SANTAFE_A0V.pdf

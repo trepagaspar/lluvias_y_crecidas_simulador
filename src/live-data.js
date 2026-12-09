@@ -134,7 +134,7 @@ function applyCacheToMissing(state, cached, hasLive) {
   if (!cached) return false;
   const rios = cached.rios || {};
   if (!hasLive.parana && rios.parana_santa_fe && rios.parana_santa_fe.valor_m != null) {
-    const v = clampRiver(rios.parana_santa_fe.valor_m, 2.0, 7.5);
+    const v = clampRiver(rios.parana_santa_fe.valor_m, 2.0, 10.0);
     if (v !== null) {
       state.parana = v;
       state.paranaDelta = Number(rios.parana_santa_fe.delta_m || 0);
@@ -145,7 +145,7 @@ function applyCacheToMissing(state, cached, hasLive) {
     }
   }
   if (!hasLive.salado && rios.salado_santo_tome && rios.salado_santo_tome.valor_m != null) {
-    const v = clampRiver(rios.salado_santo_tome.valor_m, 2.0, 8.0);
+    const v = clampRiver(rios.salado_santo_tome.valor_m, 2.0, 10.0);
     if (v !== null) {
       state.salado = v;
       state.saladoDelta = Number(rios.salado_santo_tome.delta_m || 0);
@@ -198,7 +198,7 @@ export async function refreshLiveData(state, regionCfg, embeddedCache = null) {
   const hasLive = { parana: false, salado: false, recreo: false, weather: false };
 
   if (pRes.status === "fulfilled" && pRes.value) {
-    state.parana = Math.max(2.0, Math.min(7.5, pRes.value.val));
+    state.parana = Math.max(2.0, Math.min(10.0, pRes.value.val));
     state.paranaDelta = pRes.value.delta;
     state.paranaDate = pRes.value.date;
     state.paranaHistory = pRes.value.history;
@@ -206,7 +206,7 @@ export async function refreshLiveData(state, regionCfg, embeddedCache = null) {
     hasLive.parana = true;
   }
   if (sRes.status === "fulfilled" && sRes.value) {
-    state.salado = Math.max(2.0, Math.min(8.0, sRes.value.val));
+    state.salado = Math.max(2.0, Math.min(10.0, sRes.value.val));
     state.saladoDelta = sRes.value.delta;
     state.saladoDate = sRes.value.date;
     state.saladoHistory = sRes.value.history;

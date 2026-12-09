@@ -1,0 +1,26 @@
+{
+  "fuente": "Microsoft Planetary Computer STAC (sentinel-1-rtc, Copernicus Sentinel-1)",
+  "fecha_crecida": "2016-04-19",
+  "orbita_crecida": "descending",
+  "escenas_crecida": [
+    "S1A_IW_GRDH_1SDV_20160419T092222_20160419T092242_010888_0104F5_rtc",
+    "S1A_IW_GRDH_1SDV_20160419T092157_20160419T092222_010888_0104F5_rtc"
+  ],
+  "fecha_referencia_seca": "2021-10-20",
+  "orbita_referencia_seca": "descending",
+  "escenas_referencia_seca": [
+    "S1B_IW_GRDH_1SDV_20211020T092209_20211020T092234_029217_037CA2_rtc"
+  ],
+  "dimensiones_px": [
+    1040,
+    857
+  ],
+  "cobertura_valida_pct": 99.89,
+  "pixeles_validos": 890340,
+  "pixeles_agua_sar": 311909,
+  "agua_sar_ha": 23908.4,
+  "umbral_abs_db": -15.5,
+  "umbral_cambio_db": -3.0,
+  "umbral_cambio_techo_db": -12.0,
+  "archivo_png": "datos/sentinel1_ref/s1_agua_abril_2016.png"
+}

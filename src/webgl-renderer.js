@@ -86,7 +86,7 @@ out float vSkirt;
 void main() {
   vUV = aUV; vHeightM = aHeightM; vSkirt = aIsSkirt;
   vec2 wTex = texture(uWater, aUV).rg;
-  float wM = ((wTex.r * 255.0 * 256.0 + wTex.g * 255.0) / 65535.0) * 6.0;
+  float wM = ((wTex.r * 255.0 * 256.0 + wTex.g * 255.0) / 65535.0) * 12.0;
   if (aUV.x > 0.66 && aUV.y > 0.70 && aHeightM > 14.5) wM = 0.0;
   float x = (aUV.x - 0.5) * uWorldSize.x;
   float z = (aUV.y - 0.5) * uWorldSize.y;
@@ -125,12 +125,23 @@ uniform vec2 uPinUV;
 uniform float uHasPin;
 uniform vec2 uPumps[5];
 uniform int uPumpCount;
+uniform vec2 uBreaches[5];
+uniform int uBreachCount;
 uniform sampler2D uCityPumpsTex;
 uniform float uShowCityPumps;
 uniform float uCityPumpsActive;
+uniform float uPumpLoad;
+uniform float uPulse;
 uniform sampler2D uOsmLinesTex;
 uniform float uShowOsmLines;
 uniform float uUncertaintyMode;
+uniform sampler2D uRadiosTex;
+uniform sampler2D uIdesfTex;
+uniform float uShowIdesfHist;
+uniform float uShowIdesfTeor;
+uniform float uShowIdesfPot;
+uniform float uSocioMode;
+uniform float uSocioAlpha;
 out vec4 outColor;
 
 float sampleAcumLog(vec2 uv) {
@@ -242,14 +253,27 @@ void main() {
     if (ol.a > 0.02) col = mix(col, ol.rgb, ol.a * 0.92);
   }
 
+  vec3 radTex = texture(uRadiosTex, vUV).rgb;
+  bool hasRadio = (radTex.r + radTex.g) > 0.001;
+  float deficit = radTex.b;
+  if (uSocioMode > 0.5 && uSocioMode < 1.5 && hasRadio && deficit > 0.20) {
+    float t = clamp((deficit - 0.20) / 0.80, 0.0, 1.0);
+    vec3 sCol = (t < 0.45)
+      ? mix(vec3(0.88, 0.30, 0.50), vec3(0.72, 0.14, 0.54), t / 0.45)
+      : mix(vec3(0.72, 0.14, 0.54), vec3(0.36, 0.08, 0.48), (t - 0.45) / 0.55);
+    col = mix(col, sCol * mix(0.84, 1.05, hs), uSocioAlpha * mix(0.30, 0.78, t));
+  }
+
   vec3 wTex = texture(uWater, vUV).rgb;
-  float wM = ((wTex.r * 255.0 * 256.0 + wTex.g * 255.0) / 65535.0) * 6.0;
+  float wM = ((wTex.r * 255.0 * 256.0 + wTex.g * 255.0) / 65535.0) * 12.0;
   float wProb = wTex.b;
-  float edgeFade =
-    smoothstep(0.0, 0.025, vUV.x) *
-    smoothstep(0.0, 0.025, 1.0 - vUV.x) *
-    smoothstep(0.0, 0.025, vUV.y) *
-    smoothstep(0.0, 0.025, 1.0 - vUV.y);
+  bool isChannelCtx = (ctxId == 1 || ctxId == 2 || ctxId == 9 || ctxId == 10);
+  float edgeFade = isChannelCtx
+    ? 1.0
+    : smoothstep(0.0, 0.004, vUV.x) *
+      smoothstep(0.0, 0.004, 1.0 - vUV.x) *
+      smoothstep(0.0, 0.004, vUV.y) *
+      smoothstep(0.0, 0.004, 1.0 - vUV.y);
   float erFade = (vUV.x > 0.66 && vUV.y > 0.70) ? (1.0 - smoothstep(14.0, 16.0, vHeightM)) : 1.0;
   float domainMask = edgeFade * erFade;
   if (uUncertaintyMode > 0.5) {
@@ -288,13 +312,40 @@ void main() {
     col = mix(col, clamp(waterLit, 0.0, 1.0), mix(0.62, 0.94, clamp((wM - 0.04) / 0.36, 0.0, 1.0)) * domainMask);
   }
 
+  if (uSocioMode > 1.5 && uSocioMode < 2.5 && hasRadio && deficit > 0.60 && wM >= 0.10 && domainMask > 0.01) {
+    float critDrive = clamp((deficit - 0.60) / 0.40, 0.0, 1.0);
+    vec3 critCol = mix(vec3(0.96, 0.24, 0.52), vec3(0.88, 0.08, 0.34), critDrive) * mix(0.90, 1.06, hs);
+    col = mix(col, clamp(critCol, 0.0, 1.0), clamp(uSocioAlpha * mix(0.78, 0.96, critDrive), 0.0, 0.96) * domainMask);
+  }
+
+  if (uShowIdesfHist > 0.5 || uShowIdesfTeor > 0.5) {
+    vec2 idSample = texture(uIdesfTex, vUV).rg;
+    if (texSpan > 1.1) {
+      idSample = max(idSample, texture(uIdesfTex, vUV + vec2(stepUV.x, 0.0)).rg);
+      idSample = max(idSample, texture(uIdesfTex, vUV - vec2(stepUV.x, 0.0)).rg);
+      idSample = max(idSample, texture(uIdesfTex, vUV + vec2(0.0, stepUV.y)).rg);
+      idSample = max(idSample, texture(uIdesfTex, vUV - vec2(0.0, stepUV.y)).rg);
+    }
+    if (uShowIdesfTeor > 0.5) {
+      if (idSample.g > 0.75) col = mix(col, vec3(0.75, 0.52, 0.99), 0.90);
+      else if (uShowIdesfPot > 0.5 && idSample.g > 0.35) col = mix(col, vec3(0.85, 0.71, 0.99), 0.56);
+    }
+    if (uShowIdesfHist > 0.5) {
+      if (idSample.r > 0.75) col = mix(col, vec3(0.98, 0.44, 0.52), 0.94);
+      else if (uShowIdesfPot > 0.5 && idSample.r > 0.35) col = mix(col, vec3(0.99, 0.65, 0.72), 0.60);
+    }
+  }
+
   if (uShowCityPumps > 0.5) {
     // Render siempre encima de la lámina de agua con alto contraste: R=estación fija (EB), G=móvil, B=borde oscuro
     vec3 cp = texture(uCityPumpsTex, vUV).rgb;
     float cov = clamp(max(max(cp.r, cp.g), cp.b), 0.0, 1.0);
     if (cov > 0.04) {
       vec3 ringC = vec3(0.02, 0.05, 0.12);
-      vec3 fixedC = uCityPumpsActive > 0.5 ? vec3(0.10, 0.94, 0.62) : vec3(0.58, 0.64, 0.72);
+      float actPulse = uCityPumpsActive > 0.5 ? uPumpLoad * (0.65 + 0.35 * uPulse) : 0.0;
+      vec3 fixedC = uCityPumpsActive > 0.5
+        ? mix(vec3(0.10, 0.94, 0.62), vec3(0.18, 1.0, 0.92), actPulse)
+        : vec3(0.58, 0.64, 0.72);
       vec3 mobC   = uCityPumpsActive > 0.5 ? vec3(0.98, 0.86, 0.22) : vec3(0.48, 0.54, 0.62);
       vec3 pCol = ringC;
       pCol = mix(pCol, mobC, cp.g);
@@ -311,6 +362,19 @@ void main() {
         float halo = smoothstep(0.42, 0.46, pd) * (1.0 - smoothstep(0.46, 0.50, pd));
         float core = 1.0 - smoothstep(0.08, 0.14, pd);
         col = mix(col, vec3(0.05, 0.92, 0.72), max(halo * 0.85, core));
+      }
+    }
+  }
+
+  if (uBreachCount > 0) {
+    for (int k = 0; k < 5; k++) {
+      if (k >= uBreachCount) break;
+      float bd = length((vUV - uBreaches[k]) * uWorldSize);
+      if (bd < 0.42) {
+        float halo = smoothstep(0.28, 0.34, bd) * (1.0 - smoothstep(0.36, 0.42, bd));
+        float core = 1.0 - smoothstep(0.08, 0.15, bd);
+        vec3 brCol = mix(vec3(0.98, 0.62, 0.10), vec3(0.96, 0.22, 0.24), core);
+        col = mix(col, brCol, max(halo * 0.92, core * 0.96));
       }
     }
   }
@@ -334,6 +398,8 @@ export function createWebGLRenderer({
   heightsM,
   layersImg,
   acumImg,
+  idesfImg = null,
+  radiosIdxImg = null,
   cityPumps,
   osmLines,
   defensas,
@@ -373,8 +439,12 @@ export function createWebGLRenderer({
       .filter(s => s && s.tipo === "fija" && s.id != null)
       .map(s => Number(s.id))
   );
+  const VEC_SCALE = 2;
+  const vw = cfg.W * VEC_SCALE;
+  const vh = cfg.H * VEC_SCALE;
+
   const cpCanvas = document.createElement("canvas");
-  cpCanvas.width = cfg.W; cpCanvas.height = cfg.H;
+  cpCanvas.width = vw; cpCanvas.height = vh;
   const cpCtx = cpCanvas.getContext("2d");
   const drawDiamond = (ctx, x, y, r) => {
     ctx.beginPath();
@@ -388,45 +458,45 @@ export function createWebGLRenderer({
   // 1) Borde oscuro (canal B) para todos
   cpCtx.fillStyle = "rgb(0,0,255)";
   for (const cp of cityPumps) {
-    const x = cp.u * cfg.W, y = cp.v * cfg.H;
+    const x = cp.u * vw, y = cp.v * vh;
     if (fixedPumpIds.has(Number(cp.id))) {
-      drawDiamond(cpCtx, x, y, 10.5);
+      drawDiamond(cpCtx, x, y, 14.5);
     } else {
-      cpCtx.beginPath(); cpCtx.arc(x, y, 5.8, 0, Math.PI * 2); cpCtx.fill();
+      cpCtx.beginPath(); cpCtx.arc(x, y, 6.2, 0, Math.PI * 2); cpCtx.fill();
     }
   }
   // 2) Relleno bombeo móvil (canal G)
   cpCtx.fillStyle = "rgb(0,255,0)";
   for (const cp of cityPumps) {
     if (fixedPumpIds.has(Number(cp.id))) continue;
-    cpCtx.beginPath(); cpCtx.arc(cp.u * cfg.W, cp.v * cfg.H, 3.6, 0, Math.PI * 2); cpCtx.fill();
+    cpCtx.beginPath(); cpCtx.arc(cp.u * vw, cp.v * vh, 3.6, 0, Math.PI * 2); cpCtx.fill();
   }
   // 3) Relleno estaciones fijas principales (canal R, encima de móviles)
   cpCtx.fillStyle = "rgb(255,0,0)";
   for (const cp of cityPumps) {
     if (!fixedPumpIds.has(Number(cp.id))) continue;
-    drawDiamond(cpCtx, cp.u * cfg.W, cp.v * cfg.H, 7.6);
+    drawDiamond(cpCtx, cp.u * vw, cp.v * vh, 10.5);
   }
 
   const osmLineCanvas = document.createElement("canvas");
-  osmLineCanvas.width = cfg.W; osmLineCanvas.height = cfg.H;
+  osmLineCanvas.width = vw; osmLineCanvas.height = vh;
   const olCtx = osmLineCanvas.getContext("2d");
   olCtx.lineCap = "round"; olCtx.lineJoin = "round";
   for (const ln of osmLines) {
     if (ln.t !== "c" || ln.p.length < 2) continue;
     olCtx.beginPath();
-    olCtx.moveTo(ln.p[0][0] * cfg.W, ln.p[0][1] * cfg.H);
-    for (let i = 1; i < ln.p.length; i++) olCtx.lineTo(ln.p[i][0] * cfg.W, ln.p[i][1] * cfg.H);
-    olCtx.strokeStyle = "rgba(12, 74, 110, 0.92)"; olCtx.lineWidth = 3.2; olCtx.stroke();
-    olCtx.strokeStyle = "rgba(14, 165, 233, 0.98)"; olCtx.lineWidth = 1.7; olCtx.stroke();
+    olCtx.moveTo(ln.p[0][0] * vw, ln.p[0][1] * vh);
+    for (let i = 1; i < ln.p.length; i++) olCtx.lineTo(ln.p[i][0] * vw, ln.p[i][1] * vh);
+    olCtx.strokeStyle = "rgba(12, 74, 110, 0.92)"; olCtx.lineWidth = 4.4; olCtx.stroke();
+    olCtx.strokeStyle = "rgba(14, 165, 233, 0.98)"; olCtx.lineWidth = 2.4; olCtx.stroke();
   }
   for (const ln of osmLines) {
     if (ln.t !== "d" || ln.p.length < 2) continue;
     olCtx.beginPath();
-    olCtx.moveTo(ln.p[0][0] * cfg.W, ln.p[0][1] * cfg.H);
-    for (let i = 1; i < ln.p.length; i++) olCtx.lineTo(ln.p[i][0] * cfg.W, ln.p[i][1] * cfg.H);
-    olCtx.strokeStyle = "rgba(69, 26, 3, 0.95)"; olCtx.lineWidth = 4.6; olCtx.stroke();
-    olCtx.strokeStyle = "rgba(245, 158, 11, 1.0)"; olCtx.lineWidth = 2.6; olCtx.stroke();
+    olCtx.moveTo(ln.p[0][0] * vw, ln.p[0][1] * vh);
+    for (let i = 1; i < ln.p.length; i++) olCtx.lineTo(ln.p[i][0] * vw, ln.p[i][1] * vh);
+    olCtx.strokeStyle = "rgba(69, 26, 3, 0.95)"; olCtx.lineWidth = 6.4; olCtx.stroke();
+    olCtx.strokeStyle = "rgba(245, 158, 11, 1.0)"; olCtx.lineWidth = 3.6; olCtx.stroke();
   }
   if (Array.isArray(defensas?.tramos)) {
     for (const tr of defensas.tramos) {
@@ -440,17 +510,17 @@ export function createWebGLRenderer({
           : [];
       if (pts.length < 2) continue;
       olCtx.beginPath();
-      olCtx.moveTo(pts[0][0] * cfg.W, pts[0][1] * cfg.H);
-      for (let i = 1; i < pts.length; i++) olCtx.lineTo(pts[i][0] * cfg.W, pts[i][1] * cfg.H);
+      olCtx.moveTo(pts[0][0] * vw, pts[0][1] * vh);
+      for (let i = 1; i < pts.length; i++) olCtx.lineTo(pts[i][0] * vw, pts[i][1] * vh);
       if (tr.tipologia === "sin_defensa") {
         olCtx.save();
-        olCtx.setLineDash([10, 7]);
-        olCtx.strokeStyle = "rgba(40, 8, 16, 0.92)"; olCtx.lineWidth = 5.0; olCtx.stroke();
-        olCtx.strokeStyle = "rgba(244, 63, 94, 1.0)"; olCtx.lineWidth = 2.8; olCtx.stroke();
+        olCtx.setLineDash([14, 10]);
+        olCtx.strokeStyle = "rgba(40, 8, 16, 0.88)"; olCtx.lineWidth = 5.4; olCtx.stroke();
+        olCtx.strokeStyle = "rgba(244, 63, 94, 0.95)"; olCtx.lineWidth = 3.0; olCtx.stroke();
         olCtx.restore();
       } else {
-        olCtx.strokeStyle = "rgba(69, 26, 3, 0.95)"; olCtx.lineWidth = 4.6; olCtx.stroke();
-        olCtx.strokeStyle = "rgba(245, 158, 11, 1.0)"; olCtx.lineWidth = 2.6; olCtx.stroke();
+        olCtx.strokeStyle = "rgba(69, 26, 3, 0.95)"; olCtx.lineWidth = 6.4; olCtx.stroke();
+        olCtx.strokeStyle = "rgba(245, 158, 11, 1.0)"; olCtx.lineWidth = 3.6; olCtx.stroke();
       }
     }
   }
@@ -620,8 +690,23 @@ export function createWebGLRenderer({
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 255, 255]));
     }
 
+    function makeOptionalTex(unit, source, filter) {
+      if (source) return makeTex(unit, source, filter);
+      const tex = gl.createTexture();
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
+      return tex;
+    }
+
     makeTex(4, cpCanvas, gl.LINEAR);
     makeTex(5, osmLineCanvas, gl.LINEAR);
+    makeOptionalTex(6, radiosIdxImg, gl.NEAREST);
+    makeOptionalTex(8, idesfImg, gl.NEAREST);
 
     detailTex = gl.createTexture();
     gl.activeTexture(gl.TEXTURE7);
@@ -667,8 +752,9 @@ export function createWebGLRenderer({
       "uDetailMap", "uDetailRect", "uHasDetail",
       "uBaseMix", "uTexSize", "uHSStrength", "uRiskAlpha", "uRiskMask", "uShowBin", "uShowAcum",
       "uThreshLog", "uShowWater", "uShowParks", "uShowLandfill", "uShowRes", "uShowContours",
-      "uPinUV", "uHasPin", "uPumps", "uPumpCount", "uCityPumpsTex", "uShowCityPumps",
-      "uCityPumpsActive", "uOsmLinesTex", "uShowOsmLines", "uUncertaintyMode",
+      "uPinUV", "uHasPin", "uPumps", "uPumpCount", "uBreaches", "uBreachCount", "uCityPumpsTex", "uShowCityPumps",
+      "uCityPumpsActive", "uPumpLoad", "uPulse", "uOsmLinesTex", "uShowOsmLines", "uUncertaintyMode",
+      "uRadiosTex", "uIdesfTex", "uShowIdesfHist", "uShowIdesfTeor", "uShowIdesfPot", "uSocioMode", "uSocioAlpha",
     ];
     loc = Object.fromEntries(names.map(n => [n, gl.getUniformLocation(prog, n)]));
     gl.uniform1i(loc.uLayers, 0);
@@ -677,7 +763,9 @@ export function createWebGLRenderer({
     gl.uniform1i(loc.uBasemap, 3);
     gl.uniform1i(loc.uCityPumpsTex, 4);
     gl.uniform1i(loc.uOsmLinesTex, 5);
+    gl.uniform1i(loc.uRadiosTex, 6);
     gl.uniform1i(loc.uDetailMap, 7);
+    gl.uniform1i(loc.uIdesfTex, 8);
     gl.uniform2f(loc.uWorldSize, cfg.worldW, cfg.worldH);
     gl.uniform2f(loc.uTexSize, cfg.W, cfg.H);
     gl.uniform1f(loc.uBaseM, -5.0);
@@ -742,6 +830,7 @@ export function createWebGLRenderer({
   let labelsDirty = true;
   let pin = null;
   const pumpFlat = new Float32Array(10);
+  const breachFlat = new Float32Array(10);
 
   function getCamEye() {
     const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
@@ -1148,6 +1237,11 @@ export function createWebGLRenderer({
       pumpFlat[i * 2] = pumps[i].u;
       pumpFlat[i * 2 + 1] = pumps[i].v;
     }
+    const breaches = sim.breaches || [];
+    for (let i = 0; i < Math.min(5, breaches.length); i++) {
+      breachFlat[i * 2] = breaches[i].u;
+      breachFlat[i * 2 + 1] = breaches[i].v;
+    }
 
     gl.useProgram(prog);
     gl.uniformMatrix4fv(loc.uMVP, false, currentMVP);
@@ -1171,10 +1265,22 @@ export function createWebGLRenderer({
     if (pin) gl.uniform2f(loc.uPinUV, pin.u, pin.v);
     gl.uniform2fv(loc.uPumps, pumpFlat);
     gl.uniform1i(loc.uPumpCount, Math.min(5, pumps.length));
+    gl.uniform2fv(loc.uBreaches, breachFlat);
+    gl.uniform1i(loc.uBreachCount, Math.min(5, breaches.length));
     gl.uniform1f(loc.uShowCityPumps, vis.showCityPumps ? 1.0 : 0.0);
     gl.uniform1f(loc.uCityPumpsActive, sim.state.cityPumpsActive ? 1.0 : 0.0);
+    const pumpLoad = Math.max(0.0, Math.min(1.0, Number(sim.state.activePumpM3s || 0) / 110.0));
+    const simIsActive = sim.state.running || sim.state.riverSettle > 0 || sim.state.pumpSettle > 0;
+    const pulse = simIsActive ? (0.5 + 0.5 * Math.sin(performance.now() * 0.007)) : 0.5;
+    gl.uniform1f(loc.uPumpLoad, pumpLoad);
+    gl.uniform1f(loc.uPulse, pulse);
     gl.uniform1f(loc.uShowOsmLines, vis.showOsmLines ? 1.0 : 0.0);
     gl.uniform1f(loc.uUncertaintyMode, vis.uncertaintyMode !== false ? 1.0 : 0.0);
+    gl.uniform1f(loc.uShowIdesfHist, vis.showIdesfHist ? 1.0 : 0.0);
+    gl.uniform1f(loc.uShowIdesfTeor, vis.showIdesfTeor ? 1.0 : 0.0);
+    gl.uniform1f(loc.uShowIdesfPot, vis.showIdesfPot ? 1.0 : 0.0);
+    gl.uniform1f(loc.uSocioMode, Number.isFinite(vis.socioMode) ? vis.socioMode : 0.0);
+    gl.uniform1f(loc.uSocioAlpha, Number.isFinite(vis.socioAlpha) ? vis.socioAlpha : 0.72);
 
     const drawLod = useLod || lightMode;
     gl.bindVertexArray(drawLod ? vaoLod : vaoFull);
@@ -1282,13 +1388,14 @@ export function createWebGLRenderer({
     resize();
   }
 
-  // Controles de ratón (con hover throttled a ~16/s), tacto y teclado
+  // Controles de ratón (estilo mapa: izq. mueve, ruedita/der. gira e inclina 3D), tacto y teclado
   canvas.addEventListener("contextmenu", e => e.preventDefault());
   canvas.addEventListener("mousedown", e => {
+    if (e.button === 1) e.preventDefault();
     animCam = null;
     lastX = downX = e.clientX;
     lastY = downY = e.clientY;
-    dragMode = e.button === 2 || e.shiftKey ? "pan" : "orbit";
+    dragMode = (e.button === 1 || e.button === 2 || e.shiftKey) ? "orbit" : "pan";
     canvas.classList.add("dragging");
   });
 
@@ -1351,7 +1458,7 @@ export function createWebGLRenderer({
     animCam = null;
     if (e.touches.length === 1) {
       touchState = {
-        mode: "orbit",
+        mode: "pan",
         x: e.touches[0].clientX,
         y: e.touches[0].clientY,
         startX: e.touches[0].clientX,
@@ -1359,11 +1466,13 @@ export function createWebGLRenderer({
         moved: false,
       };
     } else if (e.touches.length === 2) {
-      const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      const dx2 = e.touches[1].clientX - e.touches[0].clientX;
+      const dy2 = e.touches[1].clientY - e.touches[0].clientY;
+      const d = Math.hypot(dx2, dy2);
       touchState = {
         mode: "pinch",
         dist: d,
-        cx: 0.5 * (e.touches[0].clientX + e.touches[1].clientX),
+        ang: Math.atan2(dy2, dx2),
         cy: 0.5 * (e.touches[0].clientY + e.touches[1].clientY),
         moved: true,
       };
@@ -1373,32 +1482,38 @@ export function createWebGLRenderer({
   canvas.addEventListener("touchmove", e => {
     if (!touchState) return;
     e.preventDefault();
-    if (touchState.mode === "orbit" && e.touches.length === 1) {
+    if (touchState.mode === "pan" && e.touches.length === 1) {
       const dx = e.touches[0].clientX - touchState.x;
       const dy = e.touches[0].clientY - touchState.y;
       if (Math.hypot(e.touches[0].clientX - touchState.startX, e.touches[0].clientY - touchState.startY) > 6) {
         touchState.moved = true;
       }
-      cam.yaw -= dx * 0.007;
-      cam.pitch = Math.max(0.08, Math.min(1.54, cam.pitch + dy * 0.007));
+      const scale = cam.dist * 0.0014;
+      const sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw);
+      cam.tx -= (cy * dx + sy * dy) * scale;
+      cam.tz -= (-sy * dx + cy * dy) * scale;
       touchState.x = e.touches[0].clientX;
       touchState.y = e.touches[0].clientY;
       requestRender(true);
     } else if (touchState.mode === "pinch" && e.touches.length === 2) {
-      const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-      const cx = 0.5 * (e.touches[0].clientX + e.touches[1].clientX);
+      const dx2 = e.touches[1].clientX - e.touches[0].clientX;
+      const dy2 = e.touches[1].clientY - e.touches[0].clientY;
+      const d = Math.hypot(dx2, dy2);
+      const ang = Math.atan2(dy2, dx2);
       const cy = 0.5 * (e.touches[0].clientY + e.touches[1].clientY);
+      let dAng = ang - touchState.ang;
+      if (dAng > Math.PI) dAng -= 2 * Math.PI;
+      if (dAng < -Math.PI) dAng += 2 * Math.PI;
       cam.dist = Math.max(1.4, Math.min(48.0, cam.dist * (touchState.dist / Math.max(d, 10))));
-      const scale = cam.dist * 0.0014, sy = Math.sin(cam.yaw), cyw = Math.cos(cam.yaw);
-      cam.tx -= (cyw * (cx - touchState.cx) + sy * (cy - touchState.cy)) * scale;
-      cam.tz -= (-sy * (cx - touchState.cx) + cyw * (cy - touchState.cy)) * scale;
-      touchState.dist = d; touchState.cx = cx; touchState.cy = cy;
+      cam.yaw -= dAng;
+      cam.pitch = Math.max(0.08, Math.min(1.54, cam.pitch + (cy - touchState.cy) * 0.0055));
+      touchState.dist = d; touchState.ang = ang; touchState.cy = cy;
       requestRender(true);
     }
   }, { passive: false });
 
   canvas.addEventListener("touchend", () => {
-    if (touchState && touchState.mode === "orbit" && !touchState.moved) {
+    if (touchState && touchState.mode === "pan" && !touchState.moved) {
       const hit = pickTerrain(touchState.startX, touchState.startY);
       onClickTerrain?.(hit);
     }
@@ -1433,7 +1548,26 @@ export function createWebGLRenderer({
     renderNow,
     capturePNG: () => {
       renderNow(false);
-      return canvas.toDataURL("image/png");
+      const out = document.createElement("canvas");
+      out.width = canvas.width;
+      out.height = canvas.height;
+      const ctx = out.getContext("2d");
+      ctx.drawImage(canvas, 0, 0);
+      const scale = Math.max(1, out.width / 1280);
+      const fontPx = Math.round(13 * scale);
+      const padX = Math.round(18 * scale);
+      const padY = Math.round(15 * scale);
+      ctx.save();
+      ctx.font = `500 ${fontPx}px Inter, "Segoe UI", system-ui, sans-serif`;
+      ctx.textAlign = "right";
+      ctx.textBaseline = "bottom";
+      ctx.shadowColor = "rgba(2, 6, 23, 0.92)";
+      ctx.shadowBlur = Math.round(6 * scale);
+      ctx.shadowOffsetY = Math.round(1 * scale);
+      ctx.fillStyle = "rgba(248, 250, 252, 0.72)";
+      ctx.fillText("Santa Fe 3D · Desarrollo · Gaspar Trepá", out.width - padX, out.height - padY);
+      ctx.restore();
+      return out.toDataURL("image/png");
     },
   };
 }

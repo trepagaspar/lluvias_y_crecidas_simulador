@@ -1,0 +1,1289 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "fid_item": 1,
+        "nombre": "Defensa Oeste — RN A007 Circunvalación Oeste y Av. Constitución",
+        "clase": "consolidada",
+        "tipologia": "consolidada",
+        "origen": "config/defensas.json",
+        "cota_coronamiento_m": 17.8,
+        "longitud_km": 18.85
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -60.74432,
+            -31.54939
+          ],
+          [
+            -60.74629,
+            -31.55363
+          ],
+          [
+            -60.75462,
+            -31.56019
+          ],
+          [
+            -60.75712,
+            -31.56423
+          ],
+          [
+            -60.75707,
+            -31.56838
+          ],
+          [
+            -60.75328,
+            -31.57619
+          ],
+          [
+            -60.75333,
+            -31.58556
+          ],
+          [
+            -60.7515,
+            -31.59039
+          ],
+          [
+            -60.74984,
+            -31.59282
+          ],
+          [
+            -60.73755,
+            -31.60252
+          ],
+          [
+            -60.72755,
+            -31.60941
+          ],
+          [
+            -60.72586,
+            -31.61139
+          ],
+          [
+            -60.72516,
+            -31.61423
+          ],
+          [
+            -60.72545,
+            -31.61706
+          ],
+          [
+            -60.7352,
+            -31.63577
+          ],
+          [
+            -60.73969,
+            -31.64035
+          ],
+          [
+            -60.74136,
+            -31.64301
+          ],
+          [
+            -60.74194,
+            -31.64643
+          ],
+          [
+            -60.73966,
+            -31.65553
+          ],
+          [
+            -60.73823,
+            -31.65751
+          ],
+          [
+            -60.7334,
+            -31.66038
+          ],
+          [
+            -60.72959,
+            -31.66842
+          ],
+          [
+            -60.72886,
+            -31.67117
+          ],
+          [
+            -60.72787,
+            -31.67221
+          ],
+          [
+            -60.72611,
+            -31.67284
+          ],
+          [
+            -60.72406,
+            -31.67261
+          ],
+          [
+            -60.71919,
+            -31.67036
+          ],
+          [
+            -60.71604,
+            -31.66718
+          ],
+          [
+            -60.70987,
+            -31.66551
+          ],
+          [
+            -60.70829,
+            -31.66356
+          ],
+          [
+            -60.70686,
+            -31.65901
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid_item": 2,
+        "nombre": "Anillo Defensivo Colastiné Sur",
+        "clase": "consolidada",
+        "tipologia": "consolidada",
+        "origen": "config/defensas.json",
+        "cota_coronamiento_m": 16.4,
+        "longitud_km": 2.14
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -60.6018,
+            -31.6596
+          ],
+          [
+            -60.6041,
+            -31.6606
+          ],
+          [
+            -60.6054,
+            -31.6615
+          ],
+          [
+            -60.6064,
+            -31.66185
+          ],
+          [
+            -60.6072,
+            -31.6628
+          ],
+          [
+            -60.608,
+            -31.66405
+          ],
+          [
+            -60.6091,
+            -31.66465
+          ],
+          [
+            -60.6088,
+            -31.66575
+          ],
+          [
+            -60.6074,
+            -31.6655
+          ],
+          [
+            -60.6061,
+            -31.6647
+          ],
+          [
+            -60.6047,
+            -31.6637
+          ],
+          [
+            -60.6033,
+            -31.6627
+          ],
+          [
+            -60.60155,
+            -31.6618
+          ],
+          [
+            -60.6012,
+            -31.66125
+          ],
+          [
+            -60.6018,
+            -31.66025
+          ],
+          [
+            -60.6018,
+            -31.6596
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid_item": 3,
+        "nombre": "Cierre Sur-Oeste Anillo La Costa (La Guardia)",
+        "clase": "consolidada",
+        "tipologia": "consolidada",
+        "origen": "config/defensas.json",
+        "cota_coronamiento_m": 17.2,
+        "longitud_km": 2.81
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -60.6288,
+            -31.63898
+          ],
+          [
+            -60.6295,
+            -31.63925
+          ],
+          [
+            -60.632,
+            -31.6395
+          ],
+          [
+            -60.6353,
+            -31.63975
+          ],
+          [
+            -60.6358,
+            -31.6416
+          ],
+          [
+            -60.63635,
+            -31.6435
+          ],
+          [
+            -60.6367,
+            -31.64485
+          ],
+          [
+            -60.636,
+            -31.64585
+          ],
+          [
+            -60.6345,
+            -31.64615
+          ],
+          [
+            -60.632,
+            -31.64585
+          ],
+          [
+            -60.6295,
+            -31.64545
+          ],
+          [
+            -60.6269,
+            -31.64515
+          ],
+          [
+            -60.6242,
+            -31.64475
+          ],
+          [
+            -60.6227,
+            -31.64495
+          ],
+          [
+            -60.62113,
+            -31.64598
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid_item": 4,
+        "nombre": "Sector extramuros sin defensa — Vuelta del Paraguayo",
+        "clase": "sin_defensa",
+        "tipologia": "sin_defensa",
+        "origen": "config/defensas.json",
+        "cota_coronamiento_m": null,
+        "longitud_km": 1.68
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -60.6745,
+            -31.6442
+          ],
+          [
+            -60.6685,
+            -31.6462
+          ],
+          [
+            -60.6632,
+            -31.649
+          ],
+          [
+            -60.6602,
+            -31.6525
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid_item": 5,
+        "nombre": "Sector extramuros sin defensa — Camino a La Boca",
+        "clase": "sin_defensa",
+        "tipologia": "sin_defensa",
+        "origen": "config/defensas.json",
+        "cota_coronamiento_m": null,
+        "longitud_km": 1.83
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -60.6902,
+            -31.6795
+          ],
+          [
+            -60.6865,
+            -31.6845
+          ],
+          [
+            -60.6828,
+            -31.6892
+          ],
+          [
+            -60.6795,
+            -31.6932
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid_item": 6,
+        "nombre": "Defensa Este Norte — Guadalupe y Costanera Oeste (IDESF)",
+        "clase": "consolidada",
+        "tipologia": "consolidada",
+        "origen": "config/defensas.json",
+        "cota_coronamiento_m": 17.0,
+        "longitud_km": 7.4
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -60.65907,
+            -31.55112
+          ],
+          [
+            -60.66042,
+            -31.55607
+          ],
+          [
+            -60.66096,
+            -31.56082
+          ],
+          [
+            -60.66123,
+            -31.56136
+          ],
+          [
+            -60.66096,
+            -31.56422
+          ],
+          [
+            -60.66286,
+            -31.5713
+          ],
+          [
+            -60.66478,
+            -31.57514
+          ],
+          [
+            -60.67172,
+            -31.58619
+          ],
+          [
+            -60.67174,
+            -31.58821
+          ],
+          [
+            -60.67228,
+            -31.58922
+          ],
+          [
+            -60.67228,
+            -31.59063
+          ],
+          [
+            -60.67093,
+            -31.59316
+          ],
+          [
+            -60.67039,
+            -31.5937
+          ],
+          [
+            -60.66662,
+            -31.59424
+          ],
+          [
+            -60.66446,
+            -31.59531
+          ],
+          [
+            -60.665,
+            -31.59811
+          ],
+          [
+            -60.66473,
+            -31.59855
+          ],
+          [
+            -60.66366,
+            -31.60151
+          ],
+          [
+            -60.66421,
+            -31.60714
+          ],
+          [
+            -60.66505,
+            -31.60936
+          ],
+          [
+            -60.66608,
+            -31.61041
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid_item": 7,
+        "nombre": "Defensa Este Sur — Puerto, Av. 27 de Febrero y Parque del Sur (IDESF)",
+        "clase": "consolidada",
+        "tipologia": "consolidada",
+        "origen": "config/defensas.json",
+        "cota_coronamiento_m": 17.0,
+        "longitud_km": 4.76
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -60.67497,
+            -31.61849
+          ],
+          [
+            -60.676,
+            -31.61954
+          ],
+          [
+            -60.67686,
+            -31.62146
+          ],
+          [
+            -60.67713,
+            -31.62199
+          ],
+          [
+            -60.67848,
+            -31.6256
+          ],
+          [
+            -60.67796,
+            -31.63031
+          ],
+          [
+            -60.68252,
+            -31.63951
+          ],
+          [
+            -60.67929,
+            -31.64086
+          ],
+          [
+            -60.67902,
+            -31.64399
+          ],
+          [
+            -60.67956,
+            -31.6449
+          ],
+          [
+            -60.6801,
+            -31.64544
+          ],
+          [
+            -60.68734,
+            -31.64842
+          ],
+          [
+            -60.68845,
+            -31.64948
+          ],
+          [
+            -60.68926,
+            -31.65002
+          ],
+          [
+            -60.69249,
+            -31.65164
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid_item": 8,
+        "nombre": "Defensa Costera Santo Tomé — Margen Derecha Salado (IDESF)",
+        "clase": "consolidada",
+        "tipologia": "consolidada",
+        "origen": "config/defensas.json",
+        "cota_coronamiento_m": 16.5,
+        "longitud_km": 3.85
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -60.75717,
+            -31.65622
+          ],
+          [
+            -60.75717,
+            -31.66232
+          ],
+          [
+            -60.75661,
+            -31.66427
+          ],
+          [
+            -60.75555,
+            -31.66565
+          ],
+          [
+            -60.75528,
+            -31.66619
+          ],
+          [
+            -60.75259,
+            -31.66808
+          ],
+          [
+            -60.75205,
+            -31.67104
+          ],
+          [
+            -60.75234,
+            -31.67236
+          ],
+          [
+            -60.75286,
+            -31.67293
+          ],
+          [
+            -60.7534,
+            -31.67347
+          ],
+          [
+            -60.75443,
+            -31.67424
+          ],
+          [
+            -60.75448,
+            -31.67508
+          ],
+          [
+            -60.75421,
+            -31.67535
+          ],
+          [
+            -60.75286,
+            -31.67653
+          ],
+          [
+            -60.75313,
+            -31.68037
+          ],
+          [
+            -60.75254,
+            -31.68213
+          ],
+          [
+            -60.74989,
+            -31.6829
+          ],
+          [
+            -60.74936,
+            -31.68344
+          ],
+          [
+            -60.74959,
+            -31.68447
+          ],
+          [
+            -60.75151,
+            -31.68452
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid_item": 9,
+        "nombre": "Extensión Norte Defensa Oeste — Cierre Recreo Sur (IDESF)",
+        "clase": "consolidada",
+        "tipologia": "consolidada",
+        "origen": "config/defensas.json",
+        "cota_coronamiento_m": 17.8,
+        "longitud_km": 1.59
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -60.74585,
+            -31.53522
+          ],
+          [
+            -60.74558,
+            -31.53818
+          ],
+          [
+            -60.74531,
+            -31.53872
+          ],
+          [
+            -60.74477,
+            -31.54384
+          ],
+          [
+            -60.7445,
+            -31.54438
+          ],
+          [
+            -60.74424,
+            -31.54734
+          ],
+          [
+            -60.74432,
+            -31.54939
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid_item": 10,
+        "nombre": "Cierre Sur Defensa Oeste — Varadero Sarsotti (IDESF)",
+        "clase": "consolidada",
+        "tipologia": "consolidada",
+        "origen": "config/defensas.json",
+        "cota_coronamiento_m": 17.2,
+        "longitud_km": 1.99
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -60.74073,
+            -31.65676
+          ],
+          [
+            -60.73992,
+            -31.65929
+          ],
+          [
+            -60.73885,
+            -31.66582
+          ],
+          [
+            -60.73794,
+            -31.66818
+          ],
+          [
+            -60.73632,
+            -31.66943
+          ],
+          [
+            -60.73463,
+            -31.66943
+          ],
+          [
+            -60.73234,
+            -31.66836
+          ],
+          [
+            -60.73157,
+            -31.66835
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid_item": 11,
+        "nombre": "Extensión NE Defensa La Costa — San José del Rincón (IDESF)",
+        "clase": "consolidada",
+        "tipologia": "consolidada",
+        "origen": "config/defensas.json",
+        "cota_coronamiento_m": 17.2,
+        "longitud_km": 2.22
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -60.56017,
+            -31.59262
+          ],
+          [
+            -60.56042,
+            -31.59131
+          ],
+          [
+            -60.55882,
+            -31.58965
+          ],
+          [
+            -60.55801,
+            -31.58858
+          ],
+          [
+            -60.55559,
+            -31.58615
+          ],
+          [
+            -60.55505,
+            -31.58588
+          ],
+          [
+            -60.55414,
+            -31.58534
+          ],
+          [
+            -60.55219,
+            -31.58534
+          ],
+          [
+            -60.55047,
+            -31.58588
+          ],
+          [
+            -60.54993,
+            -31.58615
+          ],
+          [
+            -60.54211,
+            -31.58723
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid_item": 12,
+        "nombre": "Casco Defendido Alto Verde (Manzanas 1 a 7)",
+        "clase": "consolidada",
+        "tipologia": "anillo_insular",
+        "origen": "config/defensas.json",
+        "cota_coronamiento_m": 16.8,
+        "longitud_km": 6.46
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -60.6958,
+            -31.6548
+          ],
+          [
+            -60.6939,
+            -31.6562
+          ],
+          [
+            -60.6941,
+            -31.6605
+          ],
+          [
+            -60.6954,
+            -31.6635
+          ],
+          [
+            -60.6948,
+            -31.6675
+          ],
+          [
+            -60.6939,
+            -31.6712
+          ],
+          [
+            -60.6922,
+            -31.6748
+          ],
+          [
+            -60.6902,
+            -31.6788
+          ],
+          [
+            -60.6915,
+            -31.6805
+          ],
+          [
+            -60.6935,
+            -31.6785
+          ],
+          [
+            -60.6956,
+            -31.6752
+          ],
+          [
+            -60.6976,
+            -31.6718
+          ],
+          [
+            -60.6996,
+            -31.6688
+          ],
+          [
+            -60.7016,
+            -31.6655
+          ],
+          [
+            -60.7024,
+            -31.6625
+          ],
+          [
+            -60.7016,
+            -31.6595
+          ],
+          [
+            -60.6992,
+            -31.6572
+          ],
+          [
+            -60.6958,
+            -31.6548
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid_item": 13,
+        "nombre": "Barrio El Pozo y Ciudad Universitaria UNL",
+        "clase": "consolidada",
+        "tipologia": "anillo_insular",
+        "origen": "config/defensas.json",
+        "cota_coronamiento_m": 17.0,
+        "longitud_km": 6.04
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -60.6743,
+            -31.634
+          ],
+          [
+            -60.6665,
+            -31.634
+          ],
+          [
+            -60.6636,
+            -31.6335
+          ],
+          [
+            -60.6562,
+            -31.6336
+          ],
+          [
+            -60.6562,
+            -31.6442
+          ],
+          [
+            -60.6596,
+            -31.6442
+          ],
+          [
+            -60.6604,
+            -31.6404
+          ],
+          [
+            -60.6668,
+            -31.6406
+          ],
+          [
+            -60.6775,
+            -31.6403
+          ],
+          [
+            -60.6743,
+            -31.634
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid_item": 14,
+        "nombre": "Eje Defendido La Guardia — Colastiné Norte — San José del Rincón",
+        "clase": "consolidada",
+        "tipologia": "anillo_insular",
+        "origen": "config/defensas.json",
+        "cota_coronamiento_m": 17.2,
+        "longitud_km": 22.54
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -60.6288,
+            -31.63898
+          ],
+          [
+            -60.62739,
+            -31.6232
+          ],
+          [
+            -60.61844,
+            -31.61714
+          ],
+          [
+            -60.61342,
+            -31.61295
+          ],
+          [
+            -60.60969,
+            -31.61123
+          ],
+          [
+            -60.60791,
+            -31.60425
+          ],
+          [
+            -60.59891,
+            -31.60405
+          ],
+          [
+            -60.5875,
+            -31.60264
+          ],
+          [
+            -60.57276,
+            -31.5906
+          ],
+          [
+            -60.56769,
+            -31.59021
+          ],
+          [
+            -60.56503,
+            -31.59104
+          ],
+          [
+            -60.5625,
+            -31.5924
+          ],
+          [
+            -60.5612,
+            -31.5948
+          ],
+          [
+            -60.5624,
+            -31.5982
+          ],
+          [
+            -60.56497,
+            -31.60126
+          ],
+          [
+            -60.56339,
+            -31.60215
+          ],
+          [
+            -60.56177,
+            -31.60488
+          ],
+          [
+            -60.56061,
+            -31.61031
+          ],
+          [
+            -60.56131,
+            -31.6113
+          ],
+          [
+            -60.57467,
+            -31.61694
+          ],
+          [
+            -60.57701,
+            -31.61712
+          ],
+          [
+            -60.57773,
+            -31.61587
+          ],
+          [
+            -60.58025,
+            -31.61436
+          ],
+          [
+            -60.58385,
+            -31.61586
+          ],
+          [
+            -60.58569,
+            -31.61815
+          ],
+          [
+            -60.58728,
+            -31.62178
+          ],
+          [
+            -60.5886,
+            -31.62357
+          ],
+          [
+            -60.59358,
+            -31.62665
+          ],
+          [
+            -60.5963,
+            -31.63136
+          ],
+          [
+            -60.59702,
+            -31.63452
+          ],
+          [
+            -60.59847,
+            -31.6371
+          ],
+          [
+            -60.60592,
+            -31.64092
+          ],
+          [
+            -60.61055,
+            -31.64129
+          ],
+          [
+            -60.61823,
+            -31.64289
+          ],
+          [
+            -60.62113,
+            -31.64598
+          ],
+          [
+            -60.6227,
+            -31.64495
+          ],
+          [
+            -60.6242,
+            -31.64475
+          ],
+          [
+            -60.6269,
+            -31.64515
+          ],
+          [
+            -60.6295,
+            -31.64545
+          ],
+          [
+            -60.632,
+            -31.64585
+          ],
+          [
+            -60.6345,
+            -31.64615
+          ],
+          [
+            -60.636,
+            -31.64585
+          ],
+          [
+            -60.6367,
+            -31.64485
+          ],
+          [
+            -60.63635,
+            -31.6435
+          ],
+          [
+            -60.6358,
+            -31.6416
+          ],
+          [
+            -60.6353,
+            -31.63975
+          ],
+          [
+            -60.632,
+            -31.6395
+          ],
+          [
+            -60.6295,
+            -31.63925
+          ],
+          [
+            -60.6288,
+            -31.63898
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid_item": 15,
+        "nombre": "IDESF oficial - El Pozo / UNL",
+        "clase": "oficial_idesf_pendiente",
+        "tipologia": "defensa_oficial_idesf",
+        "origen": "IDESF WMS saguas_defensas",
+        "cota_coronamiento_m": null,
+        "longitud_km": 0.26
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -60.66365620809616,
+            -31.63762501487748
+          ],
+          [
+            -60.66311721894231,
+            -31.635469058191365
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid_item": 16,
+        "nombre": "IDESF oficial - La Guardia / Colastine Norte / Rincon",
+        "clase": "oficial_idesf_pendiente",
+        "tipologia": "defensa_oficial_idesf",
+        "origen": "IDESF WMS saguas_defensas",
+        "cota_coronamiento_m": null,
+        "longitud_km": 0.39
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -60.64128815821154,
+            -31.643553895764292
+          ],
+          [
+            -60.64128815821154,
+            -31.64230748330513
+          ],
+          [
+            -60.64047967448077,
+            -31.64031996073512
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid_item": 17,
+        "nombre": "IDESF oficial - La Guardia / Colastine Norte / Rincon",
+        "clase": "oficial_idesf_pendiente",
+        "tipologia": "defensa_oficial_idesf",
+        "origen": "IDESF WMS saguas_defensas",
+        "cota_coronamiento_m": null,
+        "longitud_km": 0.72
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -60.63886270701923,
+            -31.640050466149358
+          ],
+          [
+            -60.63839109150962,
+            -31.641701120487163
+          ],
+          [
+            -60.639132201596155,
+            -31.643115967062425
+          ],
+          [
+            -60.639132201596155,
+            -31.644800308223456
+          ],
+          [
+            -60.63963750392789,
+            -31.645389827629813
+          ],
+          [
+            -60.640210179903846,
+            -31.645440357864643
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid_item": 18,
+        "nombre": "IDESF oficial - El Pozo / UNL",
+        "clase": "oficial_idesf_pendiente",
+        "tipologia": "defensa_oficial_idesf",
+        "origen": "IDESF WMS saguas_defensas",
+        "cota_coronamiento_m": null,
+        "longitud_km": 0.32
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -60.663925702673076,
+            -31.637894509463244
+          ],
+          [
+            -60.665374236024036,
+            -31.637793448993584
+          ],
+          [
+            -60.66554267013461,
+            -31.636277541948658
+          ]
+        ]
+      }
+    }
+  ]
+}

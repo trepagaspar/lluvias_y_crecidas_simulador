@@ -1,0 +1,67 @@
+{
+  "tolerancia_px": 6,
+  "tolerancia_m_aprox": 153,
+  "saguas_defensas_px": 9299,
+  "cubierto_defensas_json_px": 8673,
+  "cubierto_defensas_json_pct": 93.3,
+  "cubierto_con_osm_px": 8673,
+  "cubierto_con_osm_pct": 93.3,
+  "por_sector": {
+    "Alto Verde": {
+      "total_px": 869,
+      "cubierto_defensas_json": 803,
+      "cubierto_con_osm": 803,
+      "pct_defensas_json": 92.4,
+      "pct_con_osm": 92.4
+    },
+    "Colastine Sur": {
+      "total_px": 227,
+      "cubierto_defensas_json": 227,
+      "cubierto_con_osm": 227,
+      "pct_defensas_json": 100.0,
+      "pct_con_osm": 100.0
+    },
+    "Defensa Este (Costanera / Puerto / Sur)": {
+      "total_px": 1168,
+      "cubierto_defensas_json": 1031,
+      "cubierto_con_osm": 1031,
+      "pct_defensas_json": 88.3,
+      "pct_con_osm": 88.3
+    },
+    "Defensa Oeste (RN A007 / Salado)": {
+      "total_px": 2384,
+      "cubierto_defensas_json": 2334,
+      "cubierto_con_osm": 2334,
+      "pct_defensas_json": 97.9,
+      "pct_con_osm": 97.9
+    },
+    "El Pozo / UNL": {
+      "total_px": 391,
+      "cubierto_defensas_json": 279,
+      "cubierto_con_osm": 279,
+      "pct_defensas_json": 71.4,
+      "pct_con_osm": 71.4
+    },
+    "La Guardia / Colastine Norte / Rincon": {
+      "total_px": 3800,
+      "cubierto_defensas_json": 3539,
+      "cubierto_con_osm": 3539,
+      "pct_defensas_json": 93.1,
+      "pct_con_osm": 93.1
+    },
+    "Santo Tome (Oeste Salado)": {
+      "total_px": 460,
+      "cubierto_defensas_json": 460,
+      "cubierto_con_osm": 460,
+      "pct_defensas_json": 100.0,
+      "pct_con_osm": 100.0
+    }
+  },
+  "bombeo_vs_idesf": {
+    "idesf_clusters": 28,
+    "city_pumps_total": 75,
+    "matched_250m": 28,
+    "matched_500m": 28,
+    "unmatched_gt_500m": []
+  }
+}

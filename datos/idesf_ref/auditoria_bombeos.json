@@ -1,0 +1,196 @@
+{
+  "idesf_clusters": 28,
+  "estaciones_totales": 75,
+  "fijas_preservadas": 14,
+  "reubicadas": 12,
+  "agregadas_desde_idesf": 16,
+  "matched_250m_final": 28,
+  "snapped_detail": [
+    {
+      "cluster_idx": 16,
+      "station_id": 33,
+      "is_fixed": false,
+      "shift_m": 163.6
+    },
+    {
+      "cluster_idx": 20,
+      "station_id": 38,
+      "is_fixed": false,
+      "shift_m": 170.0
+    },
+    {
+      "cluster_idx": 21,
+      "station_id": 39,
+      "is_fixed": true,
+      "shift_m": 198.4
+    },
+    {
+      "cluster_idx": 23,
+      "station_id": 48,
+      "is_fixed": true,
+      "shift_m": 243.0
+    },
+    {
+      "cluster_idx": 1,
+      "station_id": 3,
+      "is_fixed": true,
+      "shift_m": 244.1
+    },
+    {
+      "cluster_idx": 18,
+      "station_id": 37,
+      "is_fixed": false,
+      "shift_m": 294.5
+    },
+    {
+      "cluster_idx": 26,
+      "station_id": 56,
+      "is_fixed": false,
+      "shift_m": 316.3
+    },
+    {
+      "cluster_idx": 19,
+      "station_id": 44,
+      "is_fixed": false,
+      "shift_m": 576.5
+    },
+    {
+      "cluster_idx": 24,
+      "station_id": 49,
+      "is_fixed": false,
+      "shift_m": 590.1
+    },
+    {
+      "cluster_idx": 17,
+      "station_id": 29,
+      "is_fixed": false,
+      "shift_m": 649.0
+    },
+    {
+      "cluster_idx": 15,
+      "station_id": 36,
+      "is_fixed": false,
+      "shift_m": 649.1
+    },
+    {
+      "cluster_idx": 12,
+      "station_id": 23,
+      "is_fixed": false,
+      "shift_m": 716.5
+    }
+  ],
+  "added_detail": [
+    {
+      "cluster_idx": 0,
+      "new_id": 60,
+      "sector": "Defensa Oeste (RN A007 / Salado)",
+      "lon": -60.748763,
+      "lat": -31.51779
+    },
+    {
+      "cluster_idx": 2,
+      "new_id": 61,
+      "sector": "Defensa Este (Costanera / Puerto / Sur)",
+      "lon": -60.668058,
+      "lat": -31.578821
+    },
+    {
+      "cluster_idx": 3,
+      "new_id": 62,
+      "sector": "La Guardia / Colastine Norte / Rincon",
+      "lon": -60.561899,
+      "lat": -31.592276
+    },
+    {
+      "cluster_idx": 4,
+      "new_id": 63,
+      "sector": "Defensa Este (Costanera / Puerto / Sur)",
+      "lon": -60.667029,
+      "lat": -31.594332
+    },
+    {
+      "cluster_idx": 5,
+      "new_id": 64,
+      "sector": "La Guardia / Colastine Norte / Rincon",
+      "lon": -60.581386,
+      "lat": -31.59839
+    },
+    {
+      "cluster_idx": 6,
+      "new_id": 65,
+      "sector": "Defensa Oeste (RN A007 / Salado)",
+      "lon": -60.739555,
+      "lat": -31.600875
+    },
+    {
+      "cluster_idx": 7,
+      "new_id": 66,
+      "sector": "La Guardia / Colastine Norte / Rincon",
+      "lon": -60.560934,
+      "lat": -31.611107
+    },
+    {
+      "cluster_idx": 8,
+      "new_id": 67,
+      "sector": "La Guardia / Colastine Norte / Rincon",
+      "lon": -60.61397,
+      "lat": -31.613469
+    },
+    {
+      "cluster_idx": 9,
+      "new_id": 68,
+      "sector": "La Guardia / Colastine Norte / Rincon",
+      "lon": -60.580966,
+      "lat": -31.61461
+    },
+    {
+      "cluster_idx": 10,
+      "new_id": 69,
+      "sector": "Defensa Oeste (RN A007 / Salado)",
+      "lon": -60.728506,
+      "lat": -31.621554
+    },
+    {
+      "cluster_idx": 11,
+      "new_id": 70,
+      "sector": "La Guardia / Colastine Norte / Rincon",
+      "lon": -60.627634,
+      "lat": -31.631481
+    },
+    {
+      "cluster_idx": 13,
+      "new_id": 71,
+      "sector": "Defensa Oeste (RN A007 / Salado)",
+      "lon": -60.733883,
+      "lat": -31.633239
+    },
+    {
+      "cluster_idx": 14,
+      "new_id": 72,
+      "sector": "El Pozo / UNL",
+      "lon": -60.663557,
+      "lat": -31.637796
+    },
+    {
+      "cluster_idx": 22,
+      "new_id": 73,
+      "sector": "Santo Tome (Oeste Salado)",
+      "lon": -60.757113,
+      "lat": -31.656085
+    },
+    {
+      "cluster_idx": 25,
+      "new_id": 74,
+      "sector": "Colastine Sur",
+      "lon": -60.603155,
+      "lat": -31.664632
+    },
+    {
+      "cluster_idx": 27,
+      "new_id": 75,
+      "sector": "Santo Tome (Oeste Salado)",
+      "lon": -60.753738,
+      "lat": -31.679484
+    }
+  ]
+}

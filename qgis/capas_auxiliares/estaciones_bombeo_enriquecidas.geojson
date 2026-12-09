@@ -1,0 +1,2111 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 1,
+        "nombre": "Estación de Bombeo #1 (aprox.)",
+        "sector": "Noroeste / Reservorios",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.751004,
+        "lat": -31.56958,
+        "u": 0.24652,
+        "v": 0.34657,
+        "cota_fabdem_m": 16.84,
+        "tipo": "movil",
+        "codigo": "M-1",
+        "nombre_estacion": "Movil #1 (Noroeste / Reservorios)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.751004,
+          -31.56958
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 2,
+        "nombre": "Estación de Bombeo #2 (aprox.)",
+        "sector": "Noroeste / Reservorios",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.748899,
+        "lat": -31.569913,
+        "u": 0.25403,
+        "v": 0.34801,
+        "cota_fabdem_m": 17.85,
+        "tipo": "movil",
+        "codigo": "M-2",
+        "nombre_estacion": "Movil #2 (Noroeste / Reservorios)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.748899,
+          -31.569913
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 3,
+        "nombre": "Estación de Bombeo #3 (aprox.)",
+        "sector": "Noroeste / Reservorios",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.75482,
+        "lat": -31.572788,
+        "u": 0.23291,
+        "v": 0.36046,
+        "cota_fabdem_m": 15.91,
+        "tipo": "fija",
+        "codigo": "EB5",
+        "nombre_estacion": "Estación de Bombeo N.º 5 (Norte / Las Flores)",
+        "caudal_m3s": 17.4,
+        "caudal_m3h": 62640,
+        "reservorio": "Reservorio Norte",
+        "bombas_ref": "6 electrobombas (ampliación cuenca norte)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.75482,
+          -31.572788
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 4,
+        "nombre": "Estación de Bombeo #4 (aprox.)",
+        "sector": "Noroeste / Reservorios",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.754951,
+        "lat": -31.575184,
+        "u": 0.23677,
+        "v": 0.37033,
+        "cota_fabdem_m": 15.69,
+        "tipo": "movil",
+        "codigo": "M-4",
+        "nombre_estacion": "Movil #4 (Noroeste / Reservorios)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.753738,
+          -31.575067
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 5,
+        "nombre": "Estación de Bombeo #5 (aprox.)",
+        "sector": "Noroeste / Reservorios",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.745063,
+        "lat": -31.576926,
+        "u": 0.26772,
+        "v": 0.37837,
+        "cota_fabdem_m": 17.91,
+        "tipo": "movil",
+        "codigo": "M-5",
+        "nombre_estacion": "Movil #5 (Noroeste / Reservorios)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.745063,
+          -31.576926
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 6,
+        "nombre": "Estación de Bombeo #6 (aprox.)",
+        "sector": "Noroeste / Reservorios",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.731693,
+        "lat": -31.579727,
+        "u": 0.31542,
+        "v": 0.3905,
+        "cota_fabdem_m": 18.09,
+        "tipo": "movil",
+        "codigo": "M-6",
+        "nombre_estacion": "Movil #6 (Noroeste / Reservorios)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.731693,
+          -31.579727
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 7,
+        "nombre": "Estación de Bombeo #7 (aprox.)",
+        "sector": "Noroeste / Reservorios",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.754267,
+        "lat": -31.584084,
+        "u": 0.2358,
+        "v": 0.40888,
+        "cota_fabdem_m": 14.8,
+        "tipo": "fija",
+        "codigo": "EB6",
+        "nombre_estacion": "Estación de Bombeo N.º 6 (Noroeste / Loyola)",
+        "caudal_m3s": 6.5,
+        "caudal_m3h": 23400,
+        "reservorio": "Reservorio Noroeste",
+        "bombas_ref": "4 electrobombas"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.754008,
+          -31.583971
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 8,
+        "nombre": "Estación de Bombeo #8 (aprox.)",
+        "sector": "Este / Costanera - Guadalupe",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.676393,
+        "lat": -31.591632,
+        "u": 0.50914,
+        "v": 0.44743,
+        "cota_fabdem_m": 17.0,
+        "tipo": "movil",
+        "codigo": "M-8",
+        "nombre_estacion": "Movil #8 (Este / Costanera - Guadalupe)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.677398,
+          -31.592875
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 9,
+        "nombre": "Estación de Bombeo #9 (aprox.)",
+        "sector": "Este / Costanera - Guadalupe",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.67921,
+        "lat": -31.598587,
+        "u": 0.50268,
+        "v": 0.47216,
+        "cota_fabdem_m": 17.15,
+        "tipo": "movil",
+        "codigo": "M-9",
+        "nombre_estacion": "Movil #9 (Este / Costanera - Guadalupe)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.67921,
+          -31.598587
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 10,
+        "nombre": "Estación de Bombeo #10 (aprox.)",
+        "sector": "Este / Costanera - Guadalupe",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.678199,
+        "lat": -31.602613,
+        "u": 0.50629,
+        "v": 0.48959,
+        "cota_fabdem_m": 17.36,
+        "tipo": "movil",
+        "codigo": "M-10",
+        "nombre_estacion": "Movil #10 (Este / Costanera - Guadalupe)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.678199,
+          -31.602613
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 11,
+        "nombre": "Estación de Bombeo #11 (aprox.)",
+        "sector": "Este / Costanera - Guadalupe",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.675066,
+        "lat": -31.604009,
+        "u": 0.51746,
+        "v": 0.49564,
+        "cota_fabdem_m": 17.78,
+        "tipo": "movil",
+        "codigo": "M-11",
+        "nombre_estacion": "Movil #11 (Este / Costanera - Guadalupe)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.675066,
+          -31.604009
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 12,
+        "nombre": "Estación de Bombeo #12 (aprox.)",
+        "sector": "Este / Costanera - Guadalupe",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.681865,
+        "lat": -31.60812,
+        "u": 0.49321,
+        "v": 0.51344,
+        "cota_fabdem_m": 17.72,
+        "tipo": "movil",
+        "codigo": "M-12",
+        "nombre_estacion": "Movil #12 (Este / Costanera - Guadalupe)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.681865,
+          -31.60812
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 13,
+        "nombre": "Estación de Bombeo #13 (aprox.)",
+        "sector": "Este / Costanera - Guadalupe",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.67212,
+        "lat": -31.608314,
+        "u": 0.52797,
+        "v": 0.51428,
+        "cota_fabdem_m": 18.83,
+        "tipo": "movil",
+        "codigo": "M-13",
+        "nombre_estacion": "Movil #13 (Este / Costanera - Guadalupe)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.67212,
+          -31.608314
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 14,
+        "nombre": "Estación de Bombeo #14 (aprox.)",
+        "sector": "Oeste / Defensa Salado",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.737912,
+        "lat": -31.612232,
+        "u": 0.2974,
+        "v": 0.51051,
+        "cota_fabdem_m": 12.73,
+        "tipo": "fija",
+        "codigo": "EB4",
+        "nombre_estacion": "Estación de Bombeo N.º 4 (Hipódromo / Oeste Norte)",
+        "caudal_m3s": 9.0,
+        "caudal_m3h": 32400,
+        "reservorio": "Reservorio Oeste (sector Norte)",
+        "bombas_ref": "4 electrobombas"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.736744,
+          -31.607444
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 15,
+        "nombre": "Estación de Bombeo #15 (aprox.)",
+        "sector": "Oeste / Defensa Salado",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.727897,
+        "lat": -31.616479,
+        "u": 0.33109,
+        "v": 0.54907,
+        "cota_fabdem_m": 12.89,
+        "tipo": "fija",
+        "codigo": "EB3",
+        "nombre_estacion": "Estación de Bombeo N.º 3 (Barranquitas / Oeste)",
+        "caudal_m3s": 11.5,
+        "caudal_m3h": 41400,
+        "reservorio": "Reservorio Oeste",
+        "bombas_ref": "5 electrobombas principales"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.727302,
+          -31.616348
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 16,
+        "nombre": "Estación de Bombeo #16 (aprox.)",
+        "sector": "Este / Costanera - Guadalupe",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.67192,
+        "lat": -31.614598,
+        "u": 0.52869,
+        "v": 0.54149,
+        "cota_fabdem_m": 18.83,
+        "tipo": "movil",
+        "codigo": "M-16",
+        "nombre_estacion": "Movil #16 (Este / Costanera - Guadalupe)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.67192,
+          -31.614598
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 17,
+        "nombre": "Estación de Bombeo #17 (aprox.)",
+        "sector": "Este / Costanera - Guadalupe",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.678608,
+        "lat": -31.622815,
+        "u": 0.50483,
+        "v": 0.57707,
+        "cota_fabdem_m": 19.25,
+        "tipo": "movil",
+        "codigo": "M-17",
+        "nombre_estacion": "Movil #17 (Este / Costanera - Guadalupe)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.678608,
+          -31.622815
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 18,
+        "nombre": "Estación de Bombeo #18 (aprox.)",
+        "sector": "Este / Costanera - Guadalupe",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.677119,
+        "lat": -31.621313,
+        "u": 0.51014,
+        "v": 0.57056,
+        "cota_fabdem_m": 19.2,
+        "tipo": "movil",
+        "codigo": "M-18",
+        "nombre_estacion": "Movil #18 (Este / Costanera - Guadalupe)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.677119,
+          -31.621313
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 19,
+        "nombre": "Estación de Bombeo #19 (aprox.)",
+        "sector": "La Guardia / Colastiné / Rincón",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.626815,
+        "lat": -31.621254,
+        "u": 0.68962,
+        "v": 0.57031,
+        "cota_fabdem_m": 12.97,
+        "tipo": "movil",
+        "codigo": "M-19",
+        "nombre_estacion": "Movil #19 (La Guardia / Colastiné / Rincón)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.626815,
+          -31.621254
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 20,
+        "nombre": "Estación de Bombeo #20 (aprox.)",
+        "sector": "Este / Costanera - Guadalupe",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.682153,
+        "lat": -31.625783,
+        "u": 0.49218,
+        "v": 0.58992,
+        "cota_fabdem_m": 20.6,
+        "tipo": "movil",
+        "codigo": "M-20",
+        "nombre_estacion": "Movil #20 (Este / Costanera - Guadalupe)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.682153,
+          -31.625783
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 21,
+        "nombre": "Estación de Bombeo #21 (aprox.)",
+        "sector": "Oeste / Defensa Salado",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.731588,
+        "lat": -31.630573,
+        "u": 0.31569,
+        "v": 0.60981,
+        "cota_fabdem_m": 13.44,
+        "tipo": "fija",
+        "codigo": "EB2",
+        "nombre_estacion": "Estación de Bombeo N.º 2 (Villa del Parque)",
+        "caudal_m3s": 8.5,
+        "caudal_m3h": 30600,
+        "reservorio": "Reservorio Oeste",
+        "bombas_ref": "4 electrobombas"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.731619,
+          -31.630378
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 22,
+        "nombre": "Estación de Bombeo #22 (aprox.)",
+        "sector": "Este / Costanera - Guadalupe",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.683686,
+        "lat": -31.628767,
+        "u": 0.48671,
+        "v": 0.60284,
+        "cota_fabdem_m": 20.3,
+        "tipo": "movil",
+        "codigo": "M-22",
+        "nombre_estacion": "Movil #22 (Este / Costanera - Guadalupe)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.683686,
+          -31.628767
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 23,
+        "nombre": "Estación de Bombeo #23 (aprox.)",
+        "sector": "La Guardia / Colastiné / Rincón",
+        "fuente": "Conciliado con IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.596283,
+        "lat": -31.631507,
+        "u": 0.79856,
+        "v": 0.6147,
+        "cota_fabdem_m": 15.69,
+        "tipo": "movil",
+        "codigo": "M-23",
+        "nombre_estacion": "Movil #23 (La Guardia / Colastiné / Rincón)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.596283,
+          -31.631507
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 24,
+        "nombre": "Estación de Bombeo #24 (aprox.)",
+        "sector": "Este / Costanera - Guadalupe",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.69026,
+        "lat": -31.63517,
+        "u": 0.46325,
+        "v": 0.63056,
+        "cota_fabdem_m": 20.66,
+        "tipo": "movil",
+        "codigo": "M-24",
+        "nombre_estacion": "Movil #24 (Este / Costanera - Guadalupe)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.69026,
+          -31.63517
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 25,
+        "nombre": "Estación de Bombeo #25 (aprox.)",
+        "sector": "Este / Costanera - Guadalupe",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.684543,
+        "lat": -31.632756,
+        "u": 0.48365,
+        "v": 0.62011,
+        "cota_fabdem_m": 20.83,
+        "tipo": "movil",
+        "codigo": "M-25",
+        "nombre_estacion": "Movil #25 (Este / Costanera - Guadalupe)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.684543,
+          -31.632756
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 26,
+        "nombre": "Estación de Bombeo #26 (aprox.)",
+        "sector": "Este / Costanera - Guadalupe",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.68407,
+        "lat": -31.635441,
+        "u": 0.48534,
+        "v": 0.63173,
+        "cota_fabdem_m": 20.9,
+        "tipo": "movil",
+        "codigo": "M-26",
+        "nombre_estacion": "Movil #26 (Este / Costanera - Guadalupe)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.68407,
+          -31.635441
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 27,
+        "nombre": "Estación de Bombeo #27 (aprox.)",
+        "sector": "Oeste / Defensa Salado",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.734417,
+        "lat": -31.637455,
+        "u": 0.30606,
+        "v": 0.64252,
+        "cota_fabdem_m": 13.17,
+        "tipo": "fija",
+        "codigo": "EB1",
+        "nombre_estacion": "Estación de Bombeo N.º 1 (Santa Rosa de Lima)",
+        "caudal_m3s": 9.5,
+        "caudal_m3h": 34200,
+        "reservorio": "Reservorio Oeste Sur",
+        "bombas_ref": "4 electrobombas"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.734316,
+          -31.637933
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 28,
+        "nombre": "Estación de Bombeo #28 (aprox.)",
+        "sector": "Este / Costanera - Guadalupe",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.686915,
+        "lat": -31.640139,
+        "u": 0.47519,
+        "v": 0.65208,
+        "cota_fabdem_m": 21.46,
+        "tipo": "movil",
+        "codigo": "M-28",
+        "nombre_estacion": "Movil #28 (Este / Costanera - Guadalupe)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.686915,
+          -31.640139
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 29,
+        "nombre": "Estación de Bombeo #29 (aprox.)",
+        "sector": "La Guardia / Colastiné / Rincón",
+        "fuente": "Conciliado con IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.635758,
+        "lat": -31.642163,
+        "u": 0.65771,
+        "v": 0.66084,
+        "cota_fabdem_m": 14.15,
+        "tipo": "movil",
+        "codigo": "M-29",
+        "nombre_estacion": "Movil #29 (La Guardia / Colastiné / Rincón)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.635758,
+          -31.642163
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 30,
+        "nombre": "Estación de Bombeo #30 (aprox.)",
+        "sector": "La Guardia / Colastiné / Rincón",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.610209,
+        "lat": -31.636892,
+        "u": 0.74887,
+        "v": 0.63802,
+        "cota_fabdem_m": 18.78,
+        "tipo": "movil",
+        "codigo": "M-30",
+        "nombre_estacion": "Movil #30 (La Guardia / Colastiné / Rincón)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.610209,
+          -31.636892
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 31,
+        "nombre": "Estación de Bombeo #31 (aprox.)",
+        "sector": "Este / Costanera - Guadalupe",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.688517,
+        "lat": -31.643946,
+        "u": 0.46947,
+        "v": 0.66856,
+        "cota_fabdem_m": 17.8,
+        "tipo": "movil",
+        "codigo": "M-31",
+        "nombre_estacion": "Movil #31 (Este / Costanera - Guadalupe)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.688517,
+          -31.643946
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 32,
+        "nombre": "Estación de Bombeo #32 (aprox.)",
+        "sector": "El Pozo / RN 168",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.671026,
+        "lat": -31.643512,
+        "u": 0.53188,
+        "v": 0.66668,
+        "cota_fabdem_m": 12.29,
+        "tipo": "fija",
+        "codigo": "EB-EP",
+        "nombre_estacion": "Estación de Bombeo Barrio El Pozo / UNL",
+        "caudal_m3s": 5.5,
+        "caudal_m3h": 19800,
+        "reservorio": "Anillo El Pozo",
+        "bombas_ref": "3 electrobombas"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.671026,
+          -31.643512
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 33,
+        "nombre": "Estación de Bombeo #33 (aprox.)",
+        "sector": "La Guardia / Colastiné / Rincón",
+        "fuente": "Conciliado con IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.638926,
+        "lat": -31.64181,
+        "u": 0.64641,
+        "v": 0.65931,
+        "cota_fabdem_m": 16.92,
+        "tipo": "movil",
+        "codigo": "M-33",
+        "nombre_estacion": "Movil #33 (La Guardia / Colastiné / Rincón)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.638926,
+          -31.64181
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 34,
+        "nombre": "Estación de Bombeo #34 (aprox.)",
+        "sector": "Oeste Urbano (Interior)",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.720236,
+        "lat": -31.646234,
+        "u": 0.3563,
+        "v": 0.67847,
+        "cota_fabdem_m": 19.01,
+        "tipo": "movil",
+        "codigo": "M-34",
+        "nombre_estacion": "Movil #34 (Oeste Urbano (Interior))",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.720236,
+          -31.646234
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 35,
+        "nombre": "Estación de Bombeo #35 (aprox.)",
+        "sector": "La Guardia / Colastiné / Rincón",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.650943,
+        "lat": -31.646282,
+        "u": 0.6102,
+        "v": 0.66939,
+        "cota_fabdem_m": 12.61,
+        "tipo": "fija",
+        "codigo": "EB-LG",
+        "nombre_estacion": "Estación de Bombeo La Guardia",
+        "caudal_m3s": 4.0,
+        "caudal_m3h": 14400,
+        "reservorio": "Anillo La Costa / La Guardia",
+        "bombas_ref": "2 electrobombas"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.649074,
+          -31.644139
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 36,
+        "nombre": "Estación de Bombeo #36 (aprox.)",
+        "sector": "La Guardia / Colastiné / Rincón",
+        "fuente": "Conciliado con IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.645405,
+        "lat": -31.640747,
+        "u": 0.62329,
+        "v": 0.65471,
+        "cota_fabdem_m": 14.85,
+        "tipo": "movil",
+        "codigo": "M-36",
+        "nombre_estacion": "Movil #36 (La Guardia / Colastiné / Rincón)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.645405,
+          -31.640747
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 37,
+        "nombre": "Estación de Bombeo #37 (aprox.)",
+        "sector": "La Guardia / Colastiné / Rincón",
+        "fuente": "Conciliado con IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.629385,
+        "lat": -31.645261,
+        "u": 0.68045,
+        "v": 0.67425,
+        "cota_fabdem_m": 14.24,
+        "tipo": "movil",
+        "codigo": "M-37",
+        "nombre_estacion": "Movil #37 (La Guardia / Colastiné / Rincón)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.629385,
+          -31.645261
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 38,
+        "nombre": "Estación de Bombeo #38 (aprox.)",
+        "sector": "La Guardia / Colastiné / Rincón",
+        "fuente": "Conciliado con IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.620881,
+        "lat": -31.645552,
+        "u": 0.71079,
+        "v": 0.67551,
+        "cota_fabdem_m": 14.7,
+        "tipo": "movil",
+        "codigo": "M-38",
+        "nombre_estacion": "Movil #38 (La Guardia / Colastiné / Rincón)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.620881,
+          -31.645552
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 39,
+        "nombre": "Estación de Bombeo #39 (aprox.)",
+        "sector": "Oeste / Defensa Salado",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.741614,
+        "lat": -31.649102,
+        "u": 0.28002,
+        "v": 0.69088,
+        "cota_fabdem_m": 13.49,
+        "tipo": "fija",
+        "codigo": "EB1-S",
+        "nombre_estacion": "Estación de Bombeo Oeste Sur (Arenales)",
+        "caudal_m3s": 6.0,
+        "caudal_m3h": 21600,
+        "reservorio": "Cordón Oeste Sur",
+        "bombas_ref": "3 electrobombas"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.741614,
+          -31.649102
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 40,
+        "nombre": "Estación de Bombeo #40 (aprox.)",
+        "sector": "Puerto / Sur",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.702906,
+        "lat": -31.651897,
+        "u": 0.41386,
+        "v": 0.7021,
+        "cota_fabdem_m": 16.04,
+        "tipo": "movil",
+        "codigo": "M-40",
+        "nombre_estacion": "Movil #40 (Puerto / Sur)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.704104,
+          -31.651693
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 41,
+        "nombre": "Estación de Bombeo #41 (aprox.)",
+        "sector": "Puerto / Sur",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.698882,
+        "lat": -31.649954,
+        "u": 0.43407,
+        "v": 0.69509,
+        "cota_fabdem_m": 16.02,
+        "tipo": "movil",
+        "codigo": "M-41",
+        "nombre_estacion": "Movil #41 (Puerto / Sur)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.698439,
+          -31.650074
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 42,
+        "nombre": "Estación de Bombeo #42 (aprox.)",
+        "sector": "La Guardia / Colastiné / Rincón",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.641041,
+        "lat": -31.650053,
+        "u": 0.63886,
+        "v": 0.695,
+        "cota_fabdem_m": 13.46,
+        "tipo": "movil",
+        "codigo": "M-42",
+        "nombre_estacion": "Movil #42 (La Guardia / Colastiné / Rincón)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.641041,
+          -31.650053
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 43,
+        "nombre": "Estación de Bombeo #43 (aprox.)",
+        "sector": "La Guardia / Colastiné / Rincón",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.638861,
+        "lat": -31.64974,
+        "u": 0.64664,
+        "v": 0.69365,
+        "cota_fabdem_m": 13.66,
+        "tipo": "movil",
+        "codigo": "M-43",
+        "nombre_estacion": "Movil #43 (La Guardia / Colastiné / Rincón)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.638861,
+          -31.64974
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 44,
+        "nombre": "Estación de Bombeo #44 (aprox.)",
+        "sector": "La Guardia / Colastiné / Rincón",
+        "fuente": "Conciliado con IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.630852,
+        "lat": -31.645552,
+        "u": 0.67522,
+        "v": 0.67551,
+        "cota_fabdem_m": 14.33,
+        "tipo": "movil",
+        "codigo": "M-44",
+        "nombre_estacion": "Movil #44 (La Guardia / Colastiné / Rincón)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.630852,
+          -31.645552
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 45,
+        "nombre": "Estación de Bombeo #45 (aprox.)",
+        "sector": "Puerto / Sur",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.705158,
+        "lat": -31.651961,
+        "u": 0.4101,
+        "v": 0.70326,
+        "cota_fabdem_m": 16.92,
+        "tipo": "movil",
+        "codigo": "M-45",
+        "nombre_estacion": "Movil #45 (Puerto / Sur)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.705158,
+          -31.651961
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 46,
+        "nombre": "Estación de Bombeo #46 (aprox.)",
+        "sector": "Alto Verde",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.694612,
+        "lat": -31.653499,
+        "u": 0.44772,
+        "v": 0.70992,
+        "cota_fabdem_m": 16.54,
+        "tipo": "movil",
+        "codigo": "M-46",
+        "nombre_estacion": "Movil #46 (Alto Verde)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.694612,
+          -31.653499
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 47,
+        "nombre": "Estación de Bombeo #47 (aprox.)",
+        "sector": "Puerto / Sur",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.708663,
+        "lat": -31.657984,
+        "u": 0.39759,
+        "v": 0.72934,
+        "cota_fabdem_m": 19.01,
+        "tipo": "movil",
+        "codigo": "M-47",
+        "nombre_estacion": "Movil #47 (Puerto / Sur)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.708663,
+          -31.657984
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 48,
+        "nombre": "Estación de Bombeo #48 (aprox.)",
+        "sector": "Oeste / Defensa Salado",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.739438,
+        "lat": -31.660352,
+        "u": 0.28779,
+        "v": 0.7396,
+        "cota_fabdem_m": 13.41,
+        "tipo": "fija",
+        "codigo": "EB0",
+        "nombre_estacion": "Estación de Bombeo N.º 0 (Centenario / Canal Tacca)",
+        "caudal_m3s": 10.0,
+        "caudal_m3h": 36000,
+        "reservorio": "Cuenca Centenario / Sur",
+        "bombas_ref": "4 electrobombas"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.739438,
+          -31.660352
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 49,
+        "nombre": "Estación de Bombeo #49 (aprox.)",
+        "sector": "Alto Verde",
+        "fuente": "Conciliado con IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.695636,
+        "lat": -31.661206,
+        "u": 0.44407,
+        "v": 0.74329,
+        "cota_fabdem_m": 14.65,
+        "tipo": "movil",
+        "codigo": "M-49",
+        "nombre_estacion": "Movil #49 (Alto Verde)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.695636,
+          -31.661206
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 50,
+        "nombre": "Estación de Bombeo #50 (aprox.)",
+        "sector": "Alto Verde",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.699895,
+        "lat": -31.662478,
+        "u": 0.42888,
+        "v": 0.7488,
+        "cota_fabdem_m": 15.74,
+        "tipo": "fija",
+        "codigo": "EB-AV",
+        "nombre_estacion": "Estación de Bombeo Alto Verde (Casco Defendido)",
+        "caudal_m3s": 4.5,
+        "caudal_m3h": 16200,
+        "reservorio": "Anillo Alto Verde",
+        "bombas_ref": "2 electrobombas"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.699895,
+          -31.662478
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 51,
+        "nombre": "Estación de Bombeo #51 (aprox.)",
+        "sector": "Colastiné Sur (Anillo Defendido)",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.613817,
+        "lat": -31.663172,
+        "u": 0.7257,
+        "v": 0.75467,
+        "cota_fabdem_m": 13.13,
+        "tipo": "fija",
+        "codigo": "EB-CS",
+        "nombre_estacion": "Estación de Bombeo Colastiné Sur",
+        "caudal_m3s": 3.5,
+        "caudal_m3h": 12600,
+        "reservorio": "Anillo Colastiné Sur",
+        "bombas_ref": "2 electrobombas"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.616703,
+          -31.663835
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 52,
+        "nombre": "Estación de Bombeo #52 (aprox.)",
+        "sector": "Puerto / Sur",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.711966,
+        "lat": -31.666828,
+        "u": 0.38402,
+        "v": 0.76752,
+        "cota_fabdem_m": 12.77,
+        "tipo": "fija",
+        "codigo": "EB-PS",
+        "nombre_estacion": "Estación de Bombeo Parque del Sur",
+        "caudal_m3s": 8.0,
+        "caudal_m3h": 28800,
+        "reservorio": "Parque del Sur",
+        "bombas_ref": "3 electrobombas"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.712466,
+          -31.666803
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 53,
+        "nombre": "Estación de Bombeo #53 (aprox.)",
+        "sector": "Laguna del Sauce / Colastiné Sur",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.617984,
+        "lat": -31.666533,
+        "u": 0.72113,
+        "v": 0.76636,
+        "cota_fabdem_m": 13.76,
+        "tipo": "movil",
+        "codigo": "M-53",
+        "nombre_estacion": "Movil #53 (Laguna del Sauce / Colastiné Sur)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.617984,
+          -31.666533
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 54,
+        "nombre": "Estación de Bombeo #54 (aprox.)",
+        "sector": "Oeste / Defensa Salado",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.739795,
+        "lat": -31.668495,
+        "u": 0.29259,
+        "v": 0.77103,
+        "cota_fabdem_m": 14.97,
+        "tipo": "movil",
+        "codigo": "M-54",
+        "nombre_estacion": "Movil #54 (Oeste / Defensa Salado)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.738093,
+          -31.667612
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 55,
+        "nombre": "Estación de Bombeo #55 (aprox.)",
+        "sector": "Alto Verde",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.704994,
+        "lat": -31.670427,
+        "u": 0.40808,
+        "v": 0.77453,
+        "cota_fabdem_m": 14.73,
+        "tipo": "movil",
+        "codigo": "M-55",
+        "nombre_estacion": "Movil #55 (Alto Verde)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.705722,
+          -31.668421
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 56,
+        "nombre": "Estación de Bombeo #56 (aprox.)",
+        "sector": "Alto Verde",
+        "fuente": "Conciliado con IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.698053,
+        "lat": -31.670872,
+        "u": 0.43545,
+        "v": 0.78514,
+        "cota_fabdem_m": 16.27,
+        "tipo": "movil",
+        "codigo": "M-56",
+        "nombre_estacion": "Movil #56 (Alto Verde)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.698053,
+          -31.670872
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 57,
+        "nombre": "Estación de Bombeo #57 (aprox.)",
+        "sector": "Oeste / Defensa Salado",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.730144,
+        "lat": -31.673402,
+        "u": 0.32531,
+        "v": 0.79089,
+        "cota_fabdem_m": 13.53,
+        "tipo": "fija",
+        "codigo": "EB0-S",
+        "nombre_estacion": "Estación de Bombeo Varadero Sarsotti / Sur",
+        "caudal_m3s": 7.5,
+        "caudal_m3h": 27000,
+        "reservorio": "Cuenca Sur / Defensa Sur",
+        "bombas_ref": "3 electrobombas"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.728921,
+          -31.672199
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 58,
+        "nombre": "Estación de Bombeo #58 (aprox.)",
+        "sector": "Alto Verde",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.701507,
+        "lat": -31.673457,
+        "u": 0.42312,
+        "v": 0.79634,
+        "cota_fabdem_m": 14.28,
+        "tipo": "movil",
+        "codigo": "M-58",
+        "nombre_estacion": "Movil #58 (Alto Verde)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.701507,
+          -31.673457
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 59,
+        "nombre": "Estación de Bombeo #59 (aprox.)",
+        "sector": "Alto Verde",
+        "fuente": "Calcado aproximado desde mapa de referencia",
+        "lon": -60.694975,
+        "lat": -31.680328,
+        "u": 0.44643,
+        "v": 0.82609,
+        "cota_fabdem_m": 14.49,
+        "tipo": "movil",
+        "codigo": "M-59",
+        "nombre_estacion": "Movil #59 (Alto Verde)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.694975,
+          -31.680328
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 60,
+        "nombre": "Estación IDESF #60 (Defensa Oeste (RN A007 / Salado))",
+        "sector": "Defensa Oeste (RN A007 / Salado)",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.748763,
+        "lat": -31.51779,
+        "u": 0.25452,
+        "v": 0.12233,
+        "cota_fabdem_m": 18.67,
+        "tipo": "movil",
+        "codigo": "M-60",
+        "nombre_estacion": "Movil #60 (Defensa Oeste (RN A007 / Salado))",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.748763,
+          -31.51779
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 61,
+        "nombre": "Estación IDESF #61 (Defensa Este (Costanera / Puerto / Sur))",
+        "sector": "Defensa Este (Costanera / Puerto / Sur)",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.668058,
+        "lat": -31.578821,
+        "u": 0.54247,
+        "v": 0.38658,
+        "cota_fabdem_m": 15.02,
+        "tipo": "movil",
+        "codigo": "M-61",
+        "nombre_estacion": "Movil #61 (Defensa Este (Costanera / Puerto / Sur))",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.668058,
+          -31.578821
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 62,
+        "nombre": "Estación IDESF #62 (La Guardia / Colastine Norte / Rincon)",
+        "sector": "La Guardia / Colastine Norte / Rincon",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.561899,
+        "lat": -31.592276,
+        "u": 0.92124,
+        "v": 0.44484,
+        "cota_fabdem_m": 17.69,
+        "tipo": "movil",
+        "codigo": "M-62",
+        "nombre_estacion": "Movil #62 (La Guardia / Colastine Norte / Rincon)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.561899,
+          -31.592276
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 63,
+        "nombre": "Estación IDESF #63 (Defensa Este (Costanera / Puerto / Sur))",
+        "sector": "Defensa Este (Costanera / Puerto / Sur)",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.667029,
+        "lat": -31.594332,
+        "u": 0.54614,
+        "v": 0.45374,
+        "cota_fabdem_m": 15.04,
+        "tipo": "movil",
+        "codigo": "M-63",
+        "nombre_estacion": "Movil #63 (Defensa Este (Costanera / Puerto / Sur))",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.667029,
+          -31.594332
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 64,
+        "nombre": "Estación IDESF #64 (La Guardia / Colastine Norte / Rincon)",
+        "sector": "La Guardia / Colastine Norte / Rincon",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.581386,
+        "lat": -31.59839,
+        "u": 0.85171,
+        "v": 0.47131,
+        "cota_fabdem_m": 13.85,
+        "tipo": "movil",
+        "codigo": "M-64",
+        "nombre_estacion": "Movil #64 (La Guardia / Colastine Norte / Rincon)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.581386,
+          -31.59839
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 65,
+        "nombre": "Estación IDESF #65 (Defensa Oeste (RN A007 / Salado))",
+        "sector": "Defensa Oeste (RN A007 / Salado)",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.739555,
+        "lat": -31.600875,
+        "u": 0.28737,
+        "v": 0.48207,
+        "cota_fabdem_m": 15.65,
+        "tipo": "movil",
+        "codigo": "M-65",
+        "nombre_estacion": "Movil #65 (Defensa Oeste (RN A007 / Salado))",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.739555,
+          -31.600875
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 66,
+        "nombre": "Estación IDESF #66 (La Guardia / Colastine Norte / Rincon)",
+        "sector": "La Guardia / Colastine Norte / Rincon",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.560934,
+        "lat": -31.611107,
+        "u": 0.92468,
+        "v": 0.52637,
+        "cota_fabdem_m": 14.83,
+        "tipo": "movil",
+        "codigo": "M-66",
+        "nombre_estacion": "Movil #66 (La Guardia / Colastine Norte / Rincon)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.560934,
+          -31.611107
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 67,
+        "nombre": "Estación IDESF #67 (La Guardia / Colastine Norte / Rincon)",
+        "sector": "La Guardia / Colastine Norte / Rincon",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.61397,
+        "lat": -31.613469,
+        "u": 0.73545,
+        "v": 0.5366,
+        "cota_fabdem_m": 15.43,
+        "tipo": "movil",
+        "codigo": "M-67",
+        "nombre_estacion": "Movil #67 (La Guardia / Colastine Norte / Rincon)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.61397,
+          -31.613469
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 68,
+        "nombre": "Estación IDESF #68 (La Guardia / Colastine Norte / Rincon)",
+        "sector": "La Guardia / Colastine Norte / Rincon",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.580966,
+        "lat": -31.61461,
+        "u": 0.85321,
+        "v": 0.54154,
+        "cota_fabdem_m": 15.6,
+        "tipo": "movil",
+        "codigo": "M-68",
+        "nombre_estacion": "Movil #68 (La Guardia / Colastine Norte / Rincon)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.580966,
+          -31.61461
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 69,
+        "nombre": "Estación IDESF #69 (Defensa Oeste (RN A007 / Salado))",
+        "sector": "Defensa Oeste (RN A007 / Salado)",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.728506,
+        "lat": -31.621554,
+        "u": 0.32679,
+        "v": 0.57161,
+        "cota_fabdem_m": 14.33,
+        "tipo": "movil",
+        "codigo": "M-69",
+        "nombre_estacion": "Movil #69 (Defensa Oeste (RN A007 / Salado))",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.728506,
+          -31.621554
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 70,
+        "nombre": "Estación IDESF #70 (La Guardia / Colastine Norte / Rincon)",
+        "sector": "La Guardia / Colastine Norte / Rincon",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.627634,
+        "lat": -31.631481,
+        "u": 0.6867,
+        "v": 0.61459,
+        "cota_fabdem_m": 14.36,
+        "tipo": "movil",
+        "codigo": "M-70",
+        "nombre_estacion": "Movil #70 (La Guardia / Colastine Norte / Rincon)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.627634,
+          -31.631481
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 71,
+        "nombre": "Estación IDESF #71 (Defensa Oeste (RN A007 / Salado))",
+        "sector": "Defensa Oeste (RN A007 / Salado)",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.733883,
+        "lat": -31.633239,
+        "u": 0.30761,
+        "v": 0.6222,
+        "cota_fabdem_m": 13.07,
+        "tipo": "movil",
+        "codigo": "M-71",
+        "nombre_estacion": "Movil #71 (Defensa Oeste (RN A007 / Salado))",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.733883,
+          -31.633239
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 72,
+        "nombre": "Estación IDESF #72 (El Pozo / UNL)",
+        "sector": "El Pozo / UNL",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.663557,
+        "lat": -31.637796,
+        "u": 0.55853,
+        "v": 0.64193,
+        "cota_fabdem_m": 15.75,
+        "tipo": "movil",
+        "codigo": "M-72",
+        "nombre_estacion": "Movil #72 (El Pozo / UNL)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.663557,
+          -31.637796
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 73,
+        "nombre": "Estación IDESF #73 (Santo Tome (Oeste Salado))",
+        "sector": "Santo Tome (Oeste Salado)",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.757113,
+        "lat": -31.656085,
+        "u": 0.22473,
+        "v": 0.72112,
+        "cota_fabdem_m": 13.73,
+        "tipo": "movil",
+        "codigo": "M-73",
+        "nombre_estacion": "Movil #73 (Santo Tome (Oeste Salado))",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.757113,
+          -31.656085
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 74,
+        "nombre": "Estación IDESF #74 (Colastine Sur)",
+        "sector": "Colastine Sur",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.603155,
+        "lat": -31.664632,
+        "u": 0.77404,
+        "v": 0.75813,
+        "cota_fabdem_m": 14.48,
+        "tipo": "movil",
+        "codigo": "M-74",
+        "nombre_estacion": "Movil #74 (Colastine Sur)",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.603155,
+          -31.664632
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 75,
+        "nombre": "Estación IDESF #75 (Santo Tome (Oeste Salado))",
+        "sector": "Santo Tome (Oeste Salado)",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.753738,
+        "lat": -31.679484,
+        "u": 0.23677,
+        "v": 0.82243,
+        "cota_fabdem_m": 13.83,
+        "tipo": "movil",
+        "codigo": "M-75",
+        "nombre_estacion": "Movil #75 (Santo Tome (Oeste Salado))",
+        "caudal_m3s": 0.45,
+        "caudal_m3h": 1620,
+        "reservorio": "",
+        "bombas_ref": "Bombeo movil/complementario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.753738,
+          -31.679484
+        ]
+      }
+    }
+  ]
+}

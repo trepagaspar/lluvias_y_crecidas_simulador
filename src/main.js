@@ -1,6 +1,7 @@
 // Punto de entrada modular del visor 3D Santa Fe (compatible con carga HTTP cacheada y bundle offline).
 import { createLiveState, refreshLiveData } from "./live-data.js";
 import { createSimEngine } from "./sim-engine.js";
+import { createSocioImpact } from "./socio-impact.js";
 import { createWebGLRenderer } from "./webgl-renderer.js";
 import { initUI } from "./ui.js";
 
@@ -11,6 +12,11 @@ function loadImage(src) {
     img.onerror = () => reject(new Error("No se pudo cargar imagen: " + src));
     img.src = src;
   });
+}
+
+function loadOptionalImage(src) {
+  if (!src) return Promise.resolve(null);
+  return loadImage(src).catch(() => null);
 }
 
 function imgToData(img) {
@@ -48,6 +54,10 @@ async function bootstrap() {
     demImg,
     layersImg,
     acumImg,
+    idesfImg,
+    impervImg,
+    radiosIdxImg,
+    radiosStats,
     cachedLive,
   ] = await Promise.all([
     bundle ? Promise.resolve(bundle.regionCfg) : fetchJSON("./config/region_santa_fe.json"),
@@ -56,15 +66,21 @@ async function bootstrap() {
     loadImage(bundle ? bundle.demSrc : "./assets/dem.png"),
     loadImage(bundle ? bundle.layersSrc : "./assets/layers.png"),
     loadImage(bundle ? bundle.acumSrc : "./assets/acum.png"),
+    loadOptionalImage(bundle ? bundle.idesfSrc : "./assets/idesf_riesgo.png"),
+    loadOptionalImage(bundle ? bundle.impervSrc : "./assets/impermeabilidad.png"),
+    loadOptionalImage(bundle ? bundle.radiosIdxSrc : "./assets/radios_idx.png"),
+    bundle ? Promise.resolve(bundle.radiosStats || null) : fetchOptionalJSON("./assets/radios_stats.json"),
     bundle ? Promise.resolve(bundle.liveCache || null) : fetchOptionalJSON("./datos_en_vivo.json"),
   ]);
 
   const ovPaths = regionCfg.research_overrides || {};
   const embOv = (bundle && bundle.researchOverrides) || {};
-  const [defensasOv, bombeoOv, reservoriosOv, puntosCriticosOv] = await Promise.all([
+  const [defensasOv, bombeoOv, reservoriosOv, canalesIdesfOv, cuencas1DOv, puntosCriticosOv] = await Promise.all([
     embOv.defensas ? Promise.resolve(embOv.defensas) : ovPaths.defensas ? fetchOptionalJSON(ovPaths.defensas) : Promise.resolve(null),
     embOv.bombeo_capacidades ? Promise.resolve(embOv.bombeo_capacidades) : ovPaths.bombeo_capacidades ? fetchOptionalJSON(ovPaths.bombeo_capacidades) : Promise.resolve(null),
     embOv.reservorios ? Promise.resolve(embOv.reservorios) : ovPaths.reservorios ? fetchOptionalJSON(ovPaths.reservorios) : Promise.resolve(null),
+    embOv.canales_idesf ? Promise.resolve(embOv.canales_idesf) : ovPaths.canales_idesf ? fetchOptionalJSON(ovPaths.canales_idesf) : Promise.resolve(null),
+    embOv.cuencas_pluviales_1d ? Promise.resolve(embOv.cuencas_pluviales_1d) : ovPaths.cuencas_pluviales_1d ? fetchOptionalJSON(ovPaths.cuencas_pluviales_1d) : Promise.resolve(null),
     embOv.puntos_criticos_empiricos ? Promise.resolve(embOv.puntos_criticos_empiricos) : ovPaths.puntos_criticos_empiricos ? fetchOptionalJSON(ovPaths.puntos_criticos_empiricos) : Promise.resolve(null),
   ]);
 
@@ -94,6 +110,8 @@ async function bootstrap() {
   const demRGBA = imgToData(demImg);
   const layersRGBA = imgToData(layersImg);
   const acumRGBA = imgToData(acumImg);
+  const impervRGBA = impervImg ? imgToData(impervImg) : null;
+  const radiosIdxRGBA = radiosIdxImg ? imgToData(radiosIdxImg) : null;
 
   const heightsM = new Float32Array(cfg.MW * cfg.MH);
   for (let i = 0; i < cfg.MW * cfg.MH; i++) {
@@ -102,17 +120,25 @@ async function bootstrap() {
   }
 
   const liveState = createLiveState(regionCfg, cachedLive);
+  const socioImpact = createSocioImpact({
+    cfg,
+    radiosIdxRGBA,
+    radiosStats,
+  });
   const sim = createSimEngine({
     cfg,
     heightsM,
     layersRGBA,
     acumRGBA,
+    impervRGBA,
     cityPumps,
     osmLines,
     researchOverrides: {
       defensas: defensasOv,
       bombeo_capacidades: bombeoOv,
       reservorios: reservoriosOv,
+      canales_idesf: canalesIdesfOv,
+      cuencas_pluviales_1d: cuencas1DOv,
       puntos_criticos_empiricos: puntosCriticosOv,
     },
   });
@@ -125,6 +151,8 @@ async function bootstrap() {
     heightsM,
     layersImg,
     acumImg,
+    idesfImg,
+    radiosIdxImg,
     cityPumps,
     osmLines,
     defensas: defensasOv,
@@ -139,7 +167,7 @@ async function bootstrap() {
             hsStrength: 0.7,
             riskAlpha: 0.62,
             riskMask: 0,
-            showBin: true,
+            showBin: false,
             showAcum: false,
             threshLog: 3.699,
             showWater: true,
@@ -149,6 +177,11 @@ async function bootstrap() {
             showContours: false,
             showCityPumps: true,
             showOsmLines: true,
+            showIdesfHist: false,
+            showIdesfTeor: false,
+            showIdesfPot: false,
+            socioMode: 0,
+            socioAlpha: 0.72,
             uncertaintyMode: true,
             lightMode: false,
             showLabels: true,
@@ -182,6 +215,7 @@ async function bootstrap() {
     regionCfg,
     places: regionCfg.places,
     sim,
+    socioImpact,
     liveState,
     onRefreshLive: doRefreshLive,
     renderer,
@@ -202,7 +236,7 @@ async function bootstrap() {
   doRefreshLive(!hasCustom && !hasStep);
 
   // Exponer referencia liviana para diagnóstico/testing automatizado
-  window.__sf3d = { cfg, sim, liveState, renderer };
+  window.__sf3d = { cfg, sim, socioImpact, liveState, renderer };
 }
 
 bootstrap().catch(err => {

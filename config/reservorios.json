@@ -1,0 +1,247 @@
+{
+  "profundidad_defecto_m": 1.2,
+  "volumen_total_util_hm3": 2.55,
+  "fuente": "Poligonos reservorios_santa_fe.geojson (144,37 ha) + relieve FABDEM 30 m (profundidad diferenciada por cuenco)",
+  "cuencos": [
+    {
+      "id": 1,
+      "nombre": "Reservorio / Cuenco #1",
+      "lon": -60.751377,
+      "lat": -31.558394,
+      "area_ha": 1.38,
+      "cota_solera_fabdem_m": 16.35,
+      "profundidad_util_m": 1.25,
+      "volumen_util_hm3": 0.017
+    },
+    {
+      "id": 2,
+      "nombre": "Reservorio / Cuenco #2",
+      "lon": -60.752428,
+      "lat": -31.560388,
+      "area_ha": 2.83,
+      "cota_solera_fabdem_m": 16.31,
+      "profundidad_util_m": 1.25,
+      "volumen_util_hm3": 0.035
+    },
+    {
+      "id": 3,
+      "nombre": "Reservorio / Cuenco #3",
+      "lon": -60.75424,
+      "lat": -31.56092,
+      "area_ha": 1.15,
+      "cota_solera_fabdem_m": 14.52,
+      "profundidad_util_m": 1.34,
+      "volumen_util_hm3": 0.015
+    },
+    {
+      "id": 4,
+      "nombre": "Reservorio / Cuenco #4",
+      "lon": -60.752605,
+      "lat": -31.572397,
+      "area_ha": 32.34,
+      "cota_solera_fabdem_m": 13.5,
+      "profundidad_util_m": 2.07,
+      "volumen_util_hm3": 0.669
+    },
+    {
+      "id": 5,
+      "nombre": "Reservorio / Cuenco #5",
+      "lon": -60.678656,
+      "lat": -31.569507,
+      "area_ha": 9.63,
+      "cota_solera_fabdem_m": 15.0,
+      "profundidad_util_m": 1.62,
+      "volumen_util_hm3": 0.156
+    },
+    {
+      "id": 6,
+      "nombre": "Reservorio / Cuenco #6",
+      "lon": -60.68906,
+      "lat": -31.568798,
+      "area_ha": 9.02,
+      "cota_solera_fabdem_m": 16.35,
+      "profundidad_util_m": 1.45,
+      "volumen_util_hm3": 0.131
+    },
+    {
+      "id": 7,
+      "nombre": "Reservorio / Cuenco #7",
+      "lon": -60.706398,
+      "lat": -31.580816,
+      "area_ha": 8.26,
+      "cota_solera_fabdem_m": 15.7,
+      "profundidad_util_m": 1.45,
+      "volumen_util_hm3": 0.12
+    },
+    {
+      "id": 8,
+      "nombre": "Reservorio / Cuenco #8",
+      "lon": -60.739369,
+      "lat": -31.581885,
+      "area_ha": 1.38,
+      "cota_solera_fabdem_m": 17.48,
+      "profundidad_util_m": 1.13,
+      "volumen_util_hm3": 0.016
+    },
+    {
+      "id": 9,
+      "nombre": "Reservorio / Cuenco #9",
+      "lon": -60.737228,
+      "lat": -31.588981,
+      "area_ha": 2.29,
+      "cota_solera_fabdem_m": 17.12,
+      "profundidad_util_m": 1.18,
+      "volumen_util_hm3": 0.027
+    },
+    {
+      "id": 10,
+      "nombre": "Reservorio / Cuenco #10",
+      "lon": -60.744947,
+      "lat": -31.589004,
+      "area_ha": 26.3,
+      "cota_solera_fabdem_m": 14.02,
+      "profundidad_util_m": 2.2,
+      "volumen_util_hm3": 0.579
+    },
+    {
+      "id": 11,
+      "nombre": "Reservorio / Cuenco #11",
+      "lon": -60.735457,
+      "lat": -31.594929,
+      "area_ha": 2.06,
+      "cota_solera_fabdem_m": 15.57,
+      "profundidad_util_m": 1.24,
+      "volumen_util_hm3": 0.026
+    },
+    {
+      "id": 12,
+      "nombre": "Reservorio / Cuenco #12",
+      "lon": -60.742214,
+      "lat": -31.600839,
+      "area_ha": 1.53,
+      "cota_solera_fabdem_m": 13.93,
+      "profundidad_util_m": 1.18,
+      "volumen_util_hm3": 0.018
+    },
+    {
+      "id": 13,
+      "nombre": "Reservorio / Cuenco #13",
+      "lon": -60.741136,
+      "lat": -31.646142,
+      "area_ha": 3.28,
+      "cota_solera_fabdem_m": 11.11,
+      "profundidad_util_m": 1.23,
+      "volumen_util_hm3": 0.04
+    },
+    {
+      "id": 14,
+      "nombre": "Reservorio / Cuenco #14",
+      "lon": -60.73141,
+      "lat": -31.652508,
+      "area_ha": 3.21,
+      "cota_solera_fabdem_m": 13.47,
+      "profundidad_util_m": 1.15,
+      "volumen_util_hm3": 0.037
+    },
+    {
+      "id": 15,
+      "nombre": "Reservorio / Cuenco #15",
+      "lon": -60.738522,
+      "lat": -31.651441,
+      "area_ha": 6.11,
+      "cota_solera_fabdem_m": 11.0,
+      "profundidad_util_m": 1.69,
+      "volumen_util_hm3": 0.103
+    },
+    {
+      "id": 16,
+      "nombre": "Reservorio / Cuenco #16",
+      "lon": -60.738261,
+      "lat": -31.659993,
+      "area_ha": 2.14,
+      "cota_solera_fabdem_m": 13.3,
+      "profundidad_util_m": 1.24,
+      "volumen_util_hm3": 0.027
+    },
+    {
+      "id": 17,
+      "nombre": "Reservorio / Cuenco #17",
+      "lon": -60.73916,
+      "lat": -31.662972,
+      "area_ha": 1.68,
+      "cota_solera_fabdem_m": 13.36,
+      "profundidad_util_m": 1.28,
+      "volumen_util_hm3": 0.022
+    },
+    {
+      "id": 18,
+      "nombre": "Reservorio / Cuenco #18",
+      "lon": -60.710464,
+      "lat": -31.662688,
+      "area_ha": 15.05,
+      "cota_solera_fabdem_m": 10.0,
+      "profundidad_util_m": 2.2,
+      "volumen_util_hm3": 0.331
+    },
+    {
+      "id": 19,
+      "nombre": "Reservorio / Cuenco #19",
+      "lon": -60.706405,
+      "lat": -31.667909,
+      "area_ha": 1.6,
+      "cota_solera_fabdem_m": 14.52,
+      "profundidad_util_m": 1.24,
+      "volumen_util_hm3": 0.02
+    },
+    {
+      "id": 20,
+      "nombre": "Reservorio / Cuenco #20",
+      "lon": -60.735746,
+      "lat": -31.668078,
+      "area_ha": 1.07,
+      "cota_solera_fabdem_m": 14.77,
+      "profundidad_util_m": 1.15,
+      "volumen_util_hm3": 0.012
+    },
+    {
+      "id": 21,
+      "nombre": "Reservorio / Cuenco #21",
+      "lon": -60.719543,
+      "lat": -31.668381,
+      "area_ha": 1.3,
+      "cota_solera_fabdem_m": 15.53,
+      "profundidad_util_m": 1.16,
+      "volumen_util_hm3": 0.015
+    },
+    {
+      "id": 22,
+      "nombre": "Reservorio / Cuenco #22",
+      "lon": -60.716612,
+      "lat": -31.669479,
+      "area_ha": 1.68,
+      "cota_solera_fabdem_m": 13.57,
+      "profundidad_util_m": 1.29,
+      "volumen_util_hm3": 0.022
+    },
+    {
+      "id": 23,
+      "nombre": "Reservorio / Cuenco #23",
+      "lon": -60.730114,
+      "lat": -31.669574,
+      "area_ha": 4.89,
+      "cota_solera_fabdem_m": 11.31,
+      "profundidad_util_m": 1.35,
+      "volumen_util_hm3": 0.066
+    },
+    {
+      "id": 24,
+      "nombre": "Reservorio / Cuenco #24",
+      "lon": -60.722707,
+      "lat": -31.670431,
+      "area_ha": 4.2,
+      "cota_solera_fabdem_m": 14.46,
+      "profundidad_util_m": 1.2,
+      "volumen_util_hm3": 0.05
+    }
+  ]
+}

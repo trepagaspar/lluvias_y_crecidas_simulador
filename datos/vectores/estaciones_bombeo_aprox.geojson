@@ -57,17 +57,17 @@
         "nombre": "Estación de Bombeo #3 (aprox.)",
         "sector": "Noroeste / Reservorios",
         "fuente": "Calcado aproximado desde mapa de referencia",
-        "lon": -60.756942,
-        "lat": -31.574852,
-        "u": 0.22522,
-        "v": 0.36565,
-        "cota_fabdem_m": 12.8
+        "lon": -60.75482,
+        "lat": -31.572788,
+        "u": 0.23291,
+        "v": 0.36046,
+        "cota_fabdem_m": 15.91
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -60.756975,
-          -31.573988
+          -60.75482,
+          -31.572788
         ]
       }
     },
@@ -476,18 +476,18 @@
         "id": 23,
         "nombre": "Estación de Bombeo #23 (aprox.)",
         "sector": "La Guardia / Colastiné / Rincón",
-        "fuente": "Calcado aproximado desde mapa de referencia",
-        "lon": -60.603696,
-        "lat": -31.630257,
-        "u": 0.77211,
-        "v": 0.60929,
-        "cota_fabdem_m": 16.09
+        "fuente": "Conciliado con IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.596283,
+        "lat": -31.631507,
+        "u": 0.79856,
+        "v": 0.6147,
+        "cota_fabdem_m": 15.69
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -60.603696,
-          -31.630257
+          -60.596283,
+          -31.631507
         ]
       }
     },
@@ -602,18 +602,18 @@
         "id": 29,
         "nombre": "Estación de Bombeo #29 (aprox.)",
         "sector": "La Guardia / Colastiné / Rincón",
-        "fuente": "Calcado aproximado desde mapa de referencia",
-        "lon": -60.638931,
-        "lat": -31.636762,
-        "u": 0.65063,
-        "v": 0.63668,
-        "cota_fabdem_m": 12.67
+        "fuente": "Conciliado con IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.635758,
+        "lat": -31.642163,
+        "u": 0.65771,
+        "v": 0.66084,
+        "cota_fabdem_m": 14.15
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -60.637744,
-          -31.636584
+          -60.635758,
+          -31.642163
         ]
       }
     },
@@ -686,18 +686,18 @@
         "id": 33,
         "nombre": "Estación de Bombeo #33 (aprox.)",
         "sector": "La Guardia / Colastiné / Rincón",
-        "fuente": "Calcado aproximado desde mapa de referencia",
-        "lon": -60.639846,
-        "lat": -31.643053,
-        "u": 0.64313,
-        "v": 0.66469,
-        "cota_fabdem_m": 16.77
+        "fuente": "Conciliado con IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.638926,
+        "lat": -31.64181,
+        "u": 0.64641,
+        "v": 0.65931,
+        "cota_fabdem_m": 16.92
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -60.639846,
-          -31.643053
+          -60.638926,
+          -31.64181
         ]
       }
     },
@@ -749,18 +749,18 @@
         "id": 36,
         "nombre": "Estación de Bombeo #36 (aprox.)",
         "sector": "La Guardia / Colastiné / Rincón",
-        "fuente": "Calcado aproximado desde mapa de referencia",
-        "lon": -60.646723,
-        "lat": -31.646615,
-        "u": 0.62175,
-        "v": 0.67991,
-        "cota_fabdem_m": 12.8
+        "fuente": "Conciliado con IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.645405,
+        "lat": -31.640747,
+        "u": 0.62329,
+        "v": 0.65471,
+        "cota_fabdem_m": 14.85
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -60.645837,
-          -31.646567
+          -60.645405,
+          -31.640747
         ]
       }
     },
@@ -770,18 +770,18 @@
         "id": 37,
         "nombre": "Estación de Bombeo #37 (aprox.)",
         "sector": "La Guardia / Colastiné / Rincón",
-        "fuente": "Calcado aproximado desde mapa de referencia",
-        "lon": -60.626591,
-        "lat": -31.646747,
-        "u": 0.69009,
-        "v": 0.67991,
-        "cota_fabdem_m": 13.47
+        "fuente": "Conciliado con IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.629385,
+        "lat": -31.645261,
+        "u": 0.68045,
+        "v": 0.67425,
+        "cota_fabdem_m": 14.24
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -60.626684,
-          -31.646567
+          -60.629385,
+          -31.645261
         ]
       }
     },
@@ -791,18 +791,18 @@
         "id": 38,
         "nombre": "Estación de Bombeo #38 (aprox.)",
         "sector": "La Guardia / Colastiné / Rincón",
-        "fuente": "Calcado aproximado desde mapa de referencia",
-        "lon": -60.617939,
-        "lat": -31.645439,
-        "u": 0.71704,
-        "v": 0.67407,
-        "cota_fabdem_m": 12.8
+        "fuente": "Conciliado con IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.620881,
+        "lat": -31.645552,
+        "u": 0.71079,
+        "v": 0.67551,
+        "cota_fabdem_m": 14.7
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -60.619131,
-          -31.645218
+          -60.620881,
+          -31.645552
         ]
       }
     },
@@ -813,17 +813,17 @@
         "nombre": "Estación de Bombeo #39 (aprox.)",
         "sector": "Oeste / Defensa Salado",
         "fuente": "Calcado aproximado desde mapa de referencia",
-        "lon": -60.74315,
-        "lat": -31.650962,
-        "u": 0.28008,
-        "v": 0.6986,
-        "cota_fabdem_m": 13.61
+        "lon": -60.741614,
+        "lat": -31.649102,
+        "u": 0.28002,
+        "v": 0.69088,
+        "cota_fabdem_m": 13.49
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -60.741599,
-          -31.650884
+          -60.741614,
+          -31.649102
         ]
       }
     },
@@ -917,18 +917,18 @@
         "id": 44,
         "nombre": "Estación de Bombeo #44 (aprox.)",
         "sector": "La Guardia / Colastiné / Rincón",
-        "fuente": "Calcado aproximado desde mapa de referencia",
-        "lon": -60.63275,
-        "lat": -31.650215,
-        "u": 0.66699,
-        "v": 0.69626,
-        "cota_fabdem_m": 12.75
+        "fuente": "Conciliado con IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.630852,
+        "lat": -31.645552,
+        "u": 0.67522,
+        "v": 0.67551,
+        "cota_fabdem_m": 14.33
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -60.633158,
-          -31.650344
+          -60.630852,
+          -31.645552
         ]
       }
     },
@@ -1002,17 +1002,17 @@
         "nombre": "Estación de Bombeo #48 (aprox.)",
         "sector": "Oeste / Defensa Salado",
         "fuente": "Calcado aproximado desde mapa de referencia",
-        "lon": -60.740764,
-        "lat": -31.66315,
-        "u": 0.28585,
-        "v": 0.74883,
-        "cota_fabdem_m": 12.93
+        "lon": -60.739438,
+        "lat": -31.660352,
+        "u": 0.28779,
+        "v": 0.7396,
+        "cota_fabdem_m": 13.41
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -60.739981,
-          -31.662486
+          -60.739438,
+          -31.660352
         ]
       }
     },
@@ -1022,18 +1022,18 @@
         "id": 49,
         "nombre": "Estación de Bombeo #49 (aprox.)",
         "sector": "Alto Verde",
-        "fuente": "Calcado aproximado desde mapa de referencia",
-        "lon": -60.703031,
-        "lat": -31.661904,
-        "u": 0.42252,
-        "v": 0.74883,
-        "cota_fabdem_m": 15.04
+        "fuente": "Conciliado con IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.695636,
+        "lat": -31.661206,
+        "u": 0.44407,
+        "v": 0.74329,
+        "cota_fabdem_m": 14.65
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -60.701676,
-          -31.662486
+          -60.695636,
+          -31.661206
         ]
       }
     },
@@ -1169,18 +1169,18 @@
         "id": 56,
         "nombre": "Estación de Bombeo #56 (aprox.)",
         "sector": "Alto Verde",
-        "fuente": "Calcado aproximado desde mapa de referencia",
-        "lon": -60.70048,
-        "lat": -31.668923,
-        "u": 0.42679,
-        "v": 0.7767,
-        "cota_fabdem_m": 15.47
+        "fuente": "Conciliado con IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.698053,
+        "lat": -31.670872,
+        "u": 0.43545,
+        "v": 0.78514,
+        "cota_fabdem_m": 16.27
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -60.70048,
-          -31.668923
+          -60.698053,
+          -31.670872
         ]
       }
     },
@@ -1244,6 +1244,342 @@
         "coordinates": [
           -60.694975,
           -31.680328
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 60,
+        "nombre": "Estación IDESF #60 (Defensa Oeste (RN A007 / Salado))",
+        "sector": "Defensa Oeste (RN A007 / Salado)",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.748763,
+        "lat": -31.51779,
+        "u": 0.25452,
+        "v": 0.12233,
+        "cota_fabdem_m": 18.67
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.748763,
+          -31.51779
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 61,
+        "nombre": "Estación IDESF #61 (Defensa Este (Costanera / Puerto / Sur))",
+        "sector": "Defensa Este (Costanera / Puerto / Sur)",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.668058,
+        "lat": -31.578821,
+        "u": 0.54247,
+        "v": 0.38658,
+        "cota_fabdem_m": 15.02
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.668058,
+          -31.578821
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 62,
+        "nombre": "Estación IDESF #62 (La Guardia / Colastine Norte / Rincon)",
+        "sector": "La Guardia / Colastine Norte / Rincon",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.561899,
+        "lat": -31.592276,
+        "u": 0.92124,
+        "v": 0.44484,
+        "cota_fabdem_m": 17.69
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.561899,
+          -31.592276
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 63,
+        "nombre": "Estación IDESF #63 (Defensa Este (Costanera / Puerto / Sur))",
+        "sector": "Defensa Este (Costanera / Puerto / Sur)",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.667029,
+        "lat": -31.594332,
+        "u": 0.54614,
+        "v": 0.45374,
+        "cota_fabdem_m": 15.04
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.667029,
+          -31.594332
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 64,
+        "nombre": "Estación IDESF #64 (La Guardia / Colastine Norte / Rincon)",
+        "sector": "La Guardia / Colastine Norte / Rincon",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.581386,
+        "lat": -31.59839,
+        "u": 0.85171,
+        "v": 0.47131,
+        "cota_fabdem_m": 13.85
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.581386,
+          -31.59839
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 65,
+        "nombre": "Estación IDESF #65 (Defensa Oeste (RN A007 / Salado))",
+        "sector": "Defensa Oeste (RN A007 / Salado)",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.739555,
+        "lat": -31.600875,
+        "u": 0.28737,
+        "v": 0.48207,
+        "cota_fabdem_m": 15.65
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.739555,
+          -31.600875
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 66,
+        "nombre": "Estación IDESF #66 (La Guardia / Colastine Norte / Rincon)",
+        "sector": "La Guardia / Colastine Norte / Rincon",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.560934,
+        "lat": -31.611107,
+        "u": 0.92468,
+        "v": 0.52637,
+        "cota_fabdem_m": 14.83
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.560934,
+          -31.611107
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 67,
+        "nombre": "Estación IDESF #67 (La Guardia / Colastine Norte / Rincon)",
+        "sector": "La Guardia / Colastine Norte / Rincon",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.61397,
+        "lat": -31.613469,
+        "u": 0.73545,
+        "v": 0.5366,
+        "cota_fabdem_m": 15.43
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.61397,
+          -31.613469
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 68,
+        "nombre": "Estación IDESF #68 (La Guardia / Colastine Norte / Rincon)",
+        "sector": "La Guardia / Colastine Norte / Rincon",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.580966,
+        "lat": -31.61461,
+        "u": 0.85321,
+        "v": 0.54154,
+        "cota_fabdem_m": 15.6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.580966,
+          -31.61461
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 69,
+        "nombre": "Estación IDESF #69 (Defensa Oeste (RN A007 / Salado))",
+        "sector": "Defensa Oeste (RN A007 / Salado)",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.728506,
+        "lat": -31.621554,
+        "u": 0.32679,
+        "v": 0.57161,
+        "cota_fabdem_m": 14.33
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.728506,
+          -31.621554
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 70,
+        "nombre": "Estación IDESF #70 (La Guardia / Colastine Norte / Rincon)",
+        "sector": "La Guardia / Colastine Norte / Rincon",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.627634,
+        "lat": -31.631481,
+        "u": 0.6867,
+        "v": 0.61459,
+        "cota_fabdem_m": 14.36
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.627634,
+          -31.631481
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 71,
+        "nombre": "Estación IDESF #71 (Defensa Oeste (RN A007 / Salado))",
+        "sector": "Defensa Oeste (RN A007 / Salado)",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.733883,
+        "lat": -31.633239,
+        "u": 0.30761,
+        "v": 0.6222,
+        "cota_fabdem_m": 13.07
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.733883,
+          -31.633239
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 72,
+        "nombre": "Estación IDESF #72 (El Pozo / UNL)",
+        "sector": "El Pozo / UNL",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.663557,
+        "lat": -31.637796,
+        "u": 0.55853,
+        "v": 0.64193,
+        "cota_fabdem_m": 15.75
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.663557,
+          -31.637796
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 73,
+        "nombre": "Estación IDESF #73 (Santo Tome (Oeste Salado))",
+        "sector": "Santo Tome (Oeste Salado)",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.757113,
+        "lat": -31.656085,
+        "u": 0.22473,
+        "v": 0.72112,
+        "cota_fabdem_m": 13.73
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.757113,
+          -31.656085
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 74,
+        "nombre": "Estación IDESF #74 (Colastine Sur)",
+        "sector": "Colastine Sur",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.603155,
+        "lat": -31.664632,
+        "u": 0.77404,
+        "v": 0.75813,
+        "cota_fabdem_m": 14.48
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.603155,
+          -31.664632
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 75,
+        "nombre": "Estación IDESF #75 (Santo Tome (Oeste Salado))",
+        "sector": "Santo Tome (Oeste Salado)",
+        "fuente": "IDESF WMS saguas_estaciones_bombeo",
+        "lon": -60.753738,
+        "lat": -31.679484,
+        "u": 0.23677,
+        "v": 0.82243,
+        "cota_fabdem_m": 13.83
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.753738,
+          -31.679484
         ]
       }
     }

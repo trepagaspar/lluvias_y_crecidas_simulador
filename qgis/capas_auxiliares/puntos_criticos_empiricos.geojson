@@ -1,0 +1,101 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "alto_verde_la_boca_acceso",
+        "nombre": "Camino a La Boca (Alto Verde)",
+        "umbral_rio": "parana_santa_fe",
+        "umbral_hidrometrico_m": 5.7,
+        "umbral_lluvia_mm": null,
+        "efecto_operativo": "Camino intransitable y aislamiento vehicular de La Boca (Nivel Evacuación Puerto SF)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.6845,
+          -31.686
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "vuelta_del_paraguayo",
+        "nombre": "Vuelta del Paraguayo (ribera este)",
+        "umbral_rio": "parana_santa_fe",
+        "umbral_hidrometrico_m": 5.3,
+        "umbral_lluvia_mm": null,
+        "efecto_operativo": "Anegamiento de sectores bajos extramuros y caminos ribereños"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.664,
+          -31.6485
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "salado_banados_oeste",
+        "nombre": "Bañados del Salado (margen externa Oeste)",
+        "umbral_rio": "salado_santo_tome",
+        "umbral_hidrometrico_m": 4.7,
+        "umbral_lluvia_mm": null,
+        "efecto_operativo": "Ocupación de bañados del Salado y operación preventiva de compuertas por remanso"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.7448,
+          -31.635
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cuenca_suroeste_santa_rosa",
+        "nombre": "Subcuenca Suroeste (Santa Rosa de Lima)",
+        "umbral_rio": "",
+        "umbral_hidrometrico_m": null,
+        "umbral_lluvia_mm": 80,
+        "efecto_operativo": "Alta exigencia sobre reservorios del cordón Oeste y estaciones de bombeo"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.7335,
+          -31.6435
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "corredor_noroeste_loyola",
+        "nombre": "Corredor Noroeste (Loyola / Los Troncos)",
+        "umbral_rio": "",
+        "umbral_hidrometrico_m": null,
+        "umbral_lluvia_mm": 90,
+        "efecto_operativo": "Concentración de escurrimiento en corredores naturales con déficit de red pluvial"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.742,
+          -31.5765
+        ]
+      }
+    }
+  ]
+}

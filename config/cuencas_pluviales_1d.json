@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "nota": "Red pluvial troncal 1D esquematica de los 9 principales sistemas de desague urbano del Gran Santa Fe para modelado dual 1D/2D conservativo con entrada en carga (surcharge).",
+  "cuencas": [
+    {
+      "id": "cuenca_tacca_centenario",
+      "nombre": "Cuenca Canal Tacca / Barrio Centenario",
+      "captacion_lonlat": [-60.7155, -31.6590],
+      "radio_km": 1.65,
+      "cap_m3s": 18.0,
+      "almacen_max_m3": 28000,
+      "descarga_tipo": "reservorio",
+      "destino_lonlat": [-60.7285, -31.6625],
+      "nodos_carga": [
+        [-60.7235, -31.6645],
+        [-60.7220, -31.6640]
+      ]
+    },
+    {
+      "id": "cuenca_norte_loyola",
+      "nombre": "Cuenca Norte / Loyola / Los Troncos / Las Flores",
+      "captacion_lonlat": [-60.7300, -31.5820],
+      "radio_km": 1.85,
+      "cap_m3s": 18.0,
+      "almacen_max_m3": 32000,
+      "descarga_tipo": "reservorio",
+      "destino_lonlat": [-60.7505, -31.5740],
+      "nodos_carga": [
+        [-60.7420, -31.5765],
+        [-60.7395, -31.5775]
+      ]
+    },
+    {
+      "id": "cuenca_roca",
+      "nombre": "Cuenca Roca / Candioti",
+      "captacion_lonlat": [-60.6960, -31.6370],
+      "radio_km": 1.10,
+      "cap_m3s": 12.0,
+      "almacen_max_m3": 130000,
+      "descarga_tipo": "rio_compuerta",
+      "umbral_compuerta_m": 4.80,
+      "nodos_carga": [
+        [-60.6920, -31.6380]
+      ]
+    },
+    {
+      "id": "cuenca_mariano_comas",
+      "nombre": "Cuenca Mariano Comas / Guadalupe Oeste",
+      "captacion_lonlat": [-60.6960, -31.6180],
+      "radio_km": 1.15,
+      "cap_m3s": 10.0,
+      "almacen_max_m3": 120000,
+      "descarga_tipo": "rio_compuerta",
+      "umbral_compuerta_m": 4.80,
+      "nodos_carga": [
+        [-60.6910, -31.6170]
+      ]
+    },
+    {
+      "id": "cuenca_barranquitas",
+      "nombre": "Cuenca Oeste Norte / Barranquitas (EB3-EB4)",
+      "captacion_lonlat": [-60.7180, -31.6220],
+      "radio_km": 1.25,
+      "cap_m3s": 16.0,
+      "almacen_max_m3": 190000,
+      "descarga_tipo": "reservorio",
+      "destino_lonlat": [-60.7310, -31.6220],
+      "nodos_carga": [
+        [-60.7200, -31.6230]
+      ]
+    },
+    {
+      "id": "cuenca_santa_rosa",
+      "nombre": "Cuenca Oeste Sur / Santa Rosa de Lima (EB1-EB2)",
+      "captacion_lonlat": [-60.7280, -31.6430],
+      "radio_km": 1.20,
+      "cap_m3s": 15.0,
+      "almacen_max_m3": 175000,
+      "descarga_tipo": "reservorio",
+      "destino_lonlat": [-60.7375, -31.6425],
+      "nodos_carga": [
+        [-60.7335, -31.6435]
+      ]
+    },
+    {
+      "id": "cuenca_parque_sur",
+      "nombre": "Cuenca Microcentro / Parque del Sur (EB-PS)",
+      "captacion_lonlat": [-60.7090, -31.6540],
+      "radio_km": 0.95,
+      "cap_m3s": 10.0,
+      "almacen_max_m3": 115000,
+      "descarga_tipo": "reservorio",
+      "destino_lonlat": [-60.7104, -31.6626],
+      "nodos_carga": [
+        [-60.7104, -31.6585]
+      ]
+    },
+    {
+      "id": "cuenca_el_pozo",
+      "nombre": "Cuenca Anillo El Pozo / UNL (EB-EP)",
+      "captacion_lonlat": [-60.6730, -31.6380],
+      "radio_km": 0.65,
+      "cap_m3s": 5.5,
+      "almacen_max_m3": 55000,
+      "descarga_tipo": "reservorio",
+      "destino_lonlat": [-60.6765, -31.6395],
+      "nodos_carga": [
+        [-60.6730, -31.6380]
+      ]
+    },
+    {
+      "id": "cuenca_alto_verde",
+      "nombre": "Cuenca Casco Defendido Alto Verde (EB-AV)",
+      "captacion_lonlat": [-60.6830, -31.6680],
+      "radio_km": 0.65,
+      "cap_m3s": 4.5,
+      "almacen_max_m3": 45000,
+      "descarga_tipo": "reservorio",
+      "destino_lonlat": [-60.6845, -31.6695],
+      "nodos_carga": [
+        [-60.6830, -31.6680]
+      ]
+    }
+  ]
+}

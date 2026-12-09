@@ -6,30 +6,30 @@ import { isRiverElevated } from "./sim-engine.js";
 import { createStorySteps } from "./story.js";
 
 const MODE_META = {
-  sim: { title: "Simulador Hídrico", sub: "Ríos Paraná/Salado, tormenta y bombeo" },
-  layers: { title: "Capas y Relieve 3D", sub: "Mapa base, drenaje, riesgo y topografía" },
-  impact: { title: "Impacto y Diagnóstico", sub: "KPIs, alertas territoriales y ficha por sector" },
+  sim: { title: "Simulador Hídrico", sub: "Ríos Paraná y Salado, lluvia y bombeo" },
+  layers: { title: "Capas y Mapa 3D", sub: "Imagen de fondo, obras, caminos del agua y capas opcionales" },
+  impact: { title: "Impacto y Consulta", sub: "Superficie afectada, avisos y datos del lugar elegido" },
 };
 
 const RISK_NAMES = [
-  "Fuera de dominio",
-  "Intramuros protegido",
-  "Defendida / periurbana",
-  "Franja de transición",
-  "Terraza baja fluvial",
-  "Extramuros sin defensa",
+  "Fuera del área",
+  "Zona IV · Riesgo bajo (ciudad alta)",
+  "Zona III · Riesgo moderado (con defensa)",
+  "Zona II/III · Riesgo medio",
+  "Zona II · Riesgo alto (orilla baja)",
+  "Zona I · Riesgo muy alto (sin defensa)",
 ];
 
 const RISK_DESC = [
-  "fuera de análisis",
-  "intramuros protegido sobre terraza alta urbanizada",
-  "área defendida o periurbana condicionada",
-  "franja de transición topográfica",
-  "terraza baja o franja de transición fluvial",
-  "extramuros sin defensa (valle aluvial activo, bañados e islas)",
+  "fuera del área analizada",
+  "Zona IV (riesgo bajo, ciudad alta protegida)",
+  "Zona III (riesgo moderado, sector bajo protegido por defensas)",
+  "Zona II/III (riesgo medio de transición)",
+  "Zona II (riesgo alto, terreno bajo cercano al río)",
+  "Zona I (riesgo muy alto, costa, bañados e islas sin defensa)",
 ];
 
-export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, renderer }) {
+export function initUI({ cfg, regionCfg, places, sim, socioImpact = null, liveState, onRefreshLive, renderer }) {
   hydrateIcons(document);
 
   const $ = id => document.getElementById(id);
@@ -62,6 +62,9 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
     landfill: $("chk-landfill"),
     labels: $("chk-labels"),
     lightMode: $("chk-light-mode"),
+    idesfPot: $("chk-idesf-pot"),
+    socioLayer: $("chk-socio-layer"),
+    socioAlpha: $("sl-socio-alpha"),
     rain: $("sl-rain"),
     dur: $("sl-dur"),
     parana: $("sl-parana"),
@@ -72,6 +75,9 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
   let activeMode = "sim";
   let activeTool = "inspect";
   let uncertaintyMode = true;
+  let idesfMode = "off";
+  let socioMode = "deficit";
+  let basemapMode = "sat";
   let storyIdx = -1;
   let toastTimer = null;
 
@@ -85,10 +91,7 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
   function setSidebarOpen(open) {
     sidebar.classList.toggle("collapsed", !open);
     toggleDrawerBtn.setAttribute("aria-expanded", String(open));
-    const collapseBtn = $("btn-rail-collapse");
-    collapseBtn.replaceChildren(createIcon(open ? "chevronLeft" : "chevronRight", 16));
-    collapseBtn.title = open ? "Contraer panel" : "Expandir panel";
-    collapseBtn.setAttribute("aria-label", collapseBtn.title);
+    toggleDrawerBtn.classList.toggle("active", open);
     renderer.requestRender(true);
   }
 
@@ -108,19 +111,21 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
     if (ensureOpen && sidebar.classList.contains("collapsed")) setSidebarOpen(true);
   }
 
-  document.querySelectorAll("[data-mode]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const target = btn.dataset.mode;
-      if (target === activeMode && !sidebar.classList.contains("collapsed")) {
-        setSidebarOpen(false);
-      } else {
-        setMode(target, true);
-      }
+  const modeOrder = ["sim", "layers", "impact"];
+  const tabBtns = Array.from(document.querySelectorAll("[data-mode]"));
+  tabBtns.forEach(btn => {
+    btn.addEventListener("click", () => setMode(btn.dataset.mode, true));
+    btn.addEventListener("keydown", e => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      const idx = modeOrder.indexOf(btn.dataset.mode);
+      const next = modeOrder[(idx + (e.key === "ArrowRight" ? 1 : -1) + modeOrder.length) % modeOrder.length];
+      setMode(next, true);
+      tabBtns.find(b => b.dataset.mode === next)?.focus();
     });
   });
 
   toggleDrawerBtn.addEventListener("click", () => setSidebarOpen(sidebar.classList.contains("collapsed")));
-  $("btn-rail-collapse").addEventListener("click", () => setSidebarOpen(sidebar.classList.contains("collapsed")));
   $("btn-close-drawer").addEventListener("click", () => setSidebarOpen(false));
 
   // En móvil (<=920px), iniciar con el panel contraído para dejar el 3D despejado
@@ -151,6 +156,11 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
       showContours: ui.contours.checked,
       showCityPumps: ui.cityPumps.checked,
       showOsmLines: ui.osmCanales.checked,
+      showIdesfHist: idesfMode === "hist",
+      showIdesfTeor: idesfMode === "teor",
+      showIdesfPot: !!ui.idesfPot?.checked,
+      socioMode: !ui.socioLayer?.checked ? 0 : socioMode === "critical" ? 2 : 1,
+      socioAlpha: ui.socioAlpha ? parseFloat(ui.socioAlpha.value) / 100.0 : 0.72,
       uncertaintyMode,
       lightMode: ui.lightMode.checked,
       showLabels: ui.labels.checked,
@@ -162,20 +172,33 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
   function setParanaTag(node, val) {
     if (val < 5.30) { node.textContent = "Normal"; node.className = "badge badge-ok"; }
     else if (val < 5.70) { node.textContent = "Alerta"; node.className = "badge badge-warn"; }
-    else { node.textContent = "Evacuación"; node.className = "badge badge-crit"; }
+    else if (val < 7.50) { node.textContent = "Evacuación"; node.className = "badge badge-crit"; }
+    else { node.textContent = "Extrema"; node.className = "badge badge-crit"; }
   }
 
   function setSaladoTag(node, val) {
     if (val < 4.70) { node.textContent = "Normal"; node.className = "badge badge-ok"; }
     else if (val < 6.00) { node.textContent = "Alerta"; node.className = "badge badge-warn"; }
-    else { node.textContent = "Crítica"; node.className = "badge badge-crit"; }
+    else if (val < 7.50) { node.textContent = "Crítica"; node.className = "badge badge-crit"; }
+    else { node.textContent = "Extrema"; node.className = "badge badge-crit"; }
   }
 
   function setRecreoTag(node, val) {
     if (!node) return;
     if (val < 3.30) { node.textContent = "Base"; node.className = "badge badge-ok"; }
     else if (val < 4.80) { node.textContent = "Aporte"; node.className = "badge badge-warn"; }
-    else { node.textContent = "Crecida"; node.className = "badge badge-crit"; }
+    else if (val < 7.50) { node.textContent = "Crecida"; node.className = "badge badge-crit"; }
+    else { node.textContent = "Extrema"; node.className = "badge badge-crit"; }
+  }
+
+  function computeRiverSettleSteps(baseSteps = 18) {
+    if (!isRiverElevated(sim.state.paranaScale, sim.state.saladoScale)) return 0;
+    const alerts = sim.getOvertoppedDefenses ? sim.getOvertoppedDefenses() : [];
+    const hasOvertop = alerts.some(o => o.overtopped) || (sim.breaches || []).length > 0;
+    const hasSeep = alerts.some(o => o.seepage);
+    if (hasOvertop) return Math.max(80, baseSteps);
+    if (hasSeep) return Math.max(40, baseSteps);
+    return baseSteps;
   }
 
   function clearActiveScenario() {
@@ -193,7 +216,8 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
       Math.abs(st.saladoScale - liveState.salado) > 0.08 ||
       Math.abs(st.recreoScale - liveRec) > 0.15;
     const rainActive = st.fallenMm > 0.5 || st.targetMm > 0;
-    const infraAltered = !st.cityPumpsActive || st.drainMode === "saturated" || sim.manualPumps.length > 0;
+    const breachCount = (sim.breaches || []).length;
+    const infraAltered = !st.cityPumpsActive || st.drainMode === "saturated" || sim.manualPumps.length > 0 || breachCount > 0;
     const isSimulated = riverChanged || rainActive || infraAltered;
 
     banner.classList.toggle("hidden", !isSimulated);
@@ -203,6 +227,7 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
     const tags = [];
     if (rainActive) tags.push(`Lluvia ${fmtInt(Math.max(st.fallenMm, st.targetMm))} mm`);
     if (riverChanged) tags.push(`Paraná ${fmtNum(st.paranaScale, 2)} m · Salado ${fmtNum(st.saladoScale, 2)} m`);
+    if (breachCount > 0) tags.push(`Brechas: ${breachCount}`);
     if (!st.cityPumpsActive) tags.push("Bombeo apagado");
     if (st.drainMode === "saturated") tags.push("Drenaje saturado");
     detail.textContent = tags.join(" · ") || "Parámetros modificados respecto a telemetría INA";
@@ -212,6 +237,18 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
     $("val-z").textContent = ui.z.value + "×";
     $("val-hs").textContent = ui.hs.value + "%";
     $("val-risk-alpha").textContent = ui.riskAlpha.value + "%";
+    if ($("risk-controls") && ui.riskLayer) {
+      $("risk-controls").classList.toggle("hidden", !ui.riskLayer.checked);
+    }
+    if ($("val-socio-alpha") && ui.socioAlpha) {
+      $("val-socio-alpha").textContent = ui.socioAlpha.value + "%";
+    }
+    if ($("socio-controls") && ui.socioLayer) {
+      $("socio-controls").classList.toggle("hidden", !ui.socioLayer.checked);
+    }
+    if ($("socio-impact-wrap") && ui.socioLayer) {
+      $("socio-impact-wrap").classList.toggle("hidden", !ui.socioLayer.checked);
+    }
     const thVal = Math.round(Math.pow(10, parseFloat(ui.thresh.value)) / 50) * 50;
     $("val-thresh").textContent = fmtInt(thVal);
     $("thresh-wrap").classList.toggle("hidden", !ui.acflow.checked);
@@ -274,7 +311,46 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
     $("kpi-ext").textContent = `${fmtInt(st.extFloodHa)} ha`;
     $("kpi-res").textContent = `${fmtInt(st.resFillPct)}%`;
     $("kpi-max").textContent = `${fmtInt(st.maxUrbanCm)} cm`;
-    $("i-acum").textContent = `${fmtInt(st.urbanFloodHa)} ha int. · ${fmtInt(st.extFloodHa)} ha ext.`;
+    $("i-acum").textContent = `${fmtInt(st.urbanFloodHa)} ha ciudad · ${fmtInt(st.extFloodHa)} ha costa`;
+    if (socioImpact && socioImpact.enabled && ui.socioLayer?.checked) {
+      const exp = socioImpact.computeExposure(sim.waterTexBytes, 0.10);
+      const hogEl = $("kpi-hogares-sin-cloaca");
+      const radEl = $("kpi-radios-afectados");
+      const subEl = $("kpi-socio-sub");
+      if (hogEl) hogEl.textContent = fmtInt(exp.hogaresSinCloaca);
+      if (radEl) radEl.textContent = fmtInt(exp.radiosAfectados);
+      $("kpi-card-hogares")?.classList.toggle("has-impact", exp.hogaresSinCloaca > 0);
+      $("kpi-card-radios")?.classList.toggle("has-impact", exp.radiosAfectados > 0);
+      if (subEl) {
+        if (exp.radiosAfectados > 0) {
+          subEl.textContent = `Promedio zonal: ~${fmtInt(exp.hogaresExpuestos)} hogares en áreas con >10 cm de agua · ${fmtInt(exp.radiosCriticos)} radios con >60% sin red pública.`;
+        } else {
+          subEl.textContent = "Sin agua mayor a 10 cm en radios censales.";
+        }
+      }
+    }
+    const pumpM3s = Number(st.activePumpM3s || 0);
+    const pumpHm3 = Number(st.massBalance?.pumpOutM3 || 0) / 1e6;
+    const pumpTel = $("pump-live-telemetry");
+    if (pumpTel) {
+      pumpTel.textContent = st.cityPumpsActive
+        ? (pumpM3s >= 0.2
+            ? `Sacando ${fmtNum(pumpM3s, 1)} m³/s (${fmtNum(pumpHm3, 2)} hm³ extraídos)`
+            : pumpHm3 > 0.005
+              ? `Listas en espera (${fmtNum(pumpHm3, 2)} hm³ extraídos)`
+              : "Listas para arrancar cuando se junte agua")
+        : `Apagadas: los barrios bajos no desagotan (${fmtNum(pumpHm3, 2)} hm³ previos)`;
+    }
+    const kpiPumpSub = $("kpi-pump-sub");
+    if (kpiPumpSub) {
+      kpiPumpSub.textContent = st.cityPumpsActive
+        ? (pumpM3s >= 0.2
+            ? `Bombas trabajando: sacan ${fmtNum(pumpM3s, 1)} m³/s (${fmtNum(pumpHm3, 2)} hm³ extraídos).`
+            : pumpHm3 > 0.005
+              ? `Bombas en espera (${fmtNum(pumpHm3, 2)} hm³ extraídos en total).`
+              : "Bombas municipales listas, sin extraer agua todavía.")
+        : "Bombas municipales apagadas en este momento.";
+    }
     updateSimBanner();
 
     const activeCrit = sim.getActiveCriticalPoints ? sim.getActiveCriticalPoints() : [];
@@ -315,6 +391,13 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
     const pumpBtn = $("btn-clear-pumps");
     $("pump-cnt").textContent = String(sim.manualPumps.length);
     pumpBtn.classList.toggle("hidden", sim.manualPumps.length === 0);
+
+    const breachBtn = $("btn-clear-breaches");
+    if (breachBtn) {
+      const bLen = (sim.breaches || []).length;
+      if ($("breach-cnt")) $("breach-cnt").textContent = String(bLen);
+      breachBtn.classList.toggle("hidden", bLen === 0);
+    }
   }
 
   // Telemetría en vivo (con sparklines 7 días, Recreo RP70 y lluvia 24 h) — 100% DOM seguro
@@ -322,7 +405,12 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
     const pTxt = fmtNum(liveState.parana, 2);
     const sTxt = fmtNum(liveState.salado, 2);
     $("sc-hoy-sub").textContent = `Paraná ${pTxt} · Salado ${sTxt}`;
-    $("sc-rhoy-sub").textContent = `2 h · Ríos ${pTxt}/${sTxt}`;
+    $("sc-rhoy-sub").textContent = `65 mm en 2 h · Ríos ${pTxt}/${sTxt}`;
+    const compactLive = $("live-compact-summary");
+    if (compactLive) {
+      const rainSeg = liveState.rain24h > 0.1 ? ` · ${fmtNum(liveState.rain24h, 0)} mm 24h` : "";
+      compactLive.textContent = `Paraná ${pTxt} m · Salado ${sTxt} m${rainSeg}`;
+    }
 
     const list = $("live-rivers-list");
     const rows = [
@@ -414,78 +502,110 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
     $("i-elev").textContent = `${fmtNum(d.elev, 1)} m`;
     if (uncertaintyMode) {
       $("i-water").textContent =
-        d.prob >= 0.80 ? "Alta (>80%)" :
-        d.prob >= 0.44 ? "Media" :
-        d.prob >= 0.15 ? "Sensible" : "Bajo";
+        d.prob >= 0.80 ? "Muy probable" :
+        d.prob >= 0.44 ? "Probable" :
+        d.prob >= 0.15 ? "Dudoso" : "Seco / bajo";
     } else {
       $("i-water").textContent = `${d.wCm} cm`;
     }
     $("i-risk").textContent = d.zoneCat || RISK_NAMES[d.rId] || "--";
   }
 
-  // Diagnóstico en Modo 3 (Impacto) — 100% DOM seguro, sin XSS, sin solapamiento
+  // Consulta por lugar en Modo 3 (Impacto) — lenguaje didáctico y 100% DOM seguro
   function showPointDiagnosis(u, v, forcedName = null, openImpactTab = true) {
     const d = sim.getPointDiagnostics(u, v, places, forcedName);
     $("diag-title").textContent = d.placeName;
     $("diag-clear").classList.remove("hidden");
 
     const parts = [
-      el("div", {}, "Cota FABDEM: ", el("strong", { text: `${fmtNum(d.elev, 1)} m` }), ` (±0,6 m) · `, el("strong", { text: d.zoneCat || RISK_NAMES[d.rId] || "" })),
+      el("div", {}, "Terreno a ", el("strong", { text: `${fmtNum(d.elev, 1)} m` }), ` de altura (${d.zoneCat || RISK_NAMES[d.rId] || ""}).`),
     ];
 
     if (d.cId === 7 || d.cId === 8) {
-      parts.push(el("div", { text: "Sector perteneciente a reservorio o cuenco de retención." }));
+      parts.push(el("div", { text: "Es un reservorio o laguna pensada para juntar agua de lluvia antes de bombearla." }));
     } else if (d.cId === 1 || d.cId === 2 || d.cId === 9 || d.cId === 10) {
-      parts.push(el("div", { text: "Pertenece al cauce o laguna fluvial." }));
+      parts.push(el("div", { text: "Forma parte del río o de la laguna." }));
     } else if (d.binVal > 128) {
-      parts.push(el("div", { text: `Corredor de escurrimiento natural (acum. ~${fmtInt(d.acVal)} cel.).` }));
+      parts.push(el("div", { text: "Por este bajo pasa un camino natural de escurrimiento del agua." }));
     }
 
     if (uncertaintyMode) {
       if (d.prob >= 0.80) {
         const lo = Math.max(15, d.wCm - 20), hi = d.wCm + 25;
-        parts.push(el("div", {}, "Confianza ", el("strong", { text: "alta (>80%)" }), `: bajo estructural · rango orientativo ~${lo}–${hi} cm.`));
+        parts.push(el("div", {}, el("strong", { text: "Muy probable que junte agua:" }), ` es un sector bajo bien marcado (aprox. entre ${lo} y ${hi} cm).`));
       } else if (d.prob >= 0.44) {
         const lo = Math.max(0, d.wCm - 15), hi = d.wCm + 20;
-        parts.push(el("div", {}, "Probabilidad ", el("strong", { text: "media (40–80%)" }), `: rango orientativo ~${lo}–${hi} cm (sensible a desagües u obras locales).`));
+        parts.push(el("div", {}, el("strong", { text: "Probable acumulación de agua:" }), ` aprox. entre ${lo} y ${hi} cm (depende del estado de las zanjas y bocas de tormenta de la cuadra).`));
       } else if (d.prob >= 0.15) {
-        parts.push(el("div", {}, "Franja ", el("strong", { text: "sensible (±0,6 m FABDEM)" }), ": el modelo marca seco, pero el terreno está próximo a la cota de agua vecina; requiere verificación en campo."));
+        parts.push(el("div", {}, el("strong", { text: "Borde dudoso:" }), " en el cálculo general figura seco, pero está muy cerca del agua vecina y el mapa de 30 m no distingue el cordón cuneta."));
       } else if (sim.state.fallenMm > 0 || isRiverElevated(sim.state.paranaScale, sim.state.saladoScale)) {
-        parts.push(el("div", { text: "Baja probabilidad de anegamiento (< 15%) en el escenario actual." }));
+        parts.push(el("div", { text: "Poca probabilidad de acumular agua en este escenario." }));
       }
     } else {
-      if (d.wCm >= 40) parts.push(el("div", {}, "Lámina estimada: ", el("strong", { text: `${d.wCm} cm` }), " (inundación profunda, orientativa)."));
-      else if (d.wCm >= 15) parts.push(el("div", {}, "Lámina estimada: ", el("strong", { text: `${d.wCm} cm` }), " (anegamiento medio, orientativo)."));
-      else if (d.wCm >= 4) parts.push(el("div", {}, "Encharcamiento somero estimado: ", el("strong", { text: `${d.wCm} cm` }), "."));
+      if (d.wCm >= 40) parts.push(el("div", {}, "Agua estimada: ", el("strong", { text: `${d.wCm} cm` }), " (acumulación profunda, valor orientativo)."));
+      else if (d.wCm >= 15) parts.push(el("div", {}, "Agua estimada: ", el("strong", { text: `${d.wCm} cm` }), " (supera la altura de un cordón cuneta típico)."));
+      else if (d.wCm >= 4) parts.push(el("div", {}, "Agua estimada: ", el("strong", { text: `${d.wCm} cm` }), " (charcos sobre la calzada)."));
       else if (sim.state.fallenMm > 0 || isRiverElevated(sim.state.paranaScale, sim.state.saladoScale)) {
-        parts.push(el("div", { text: "Sector seco (< 4 cm) en el escenario actual." }));
+        parts.push(el("div", { text: "Sector seco (menos de 4 cm) en este escenario." }));
       }
+    }
+
+    if (d.wCm >= 4 && d.speedMs >= 0.05) {
+      const hazTag =
+        d.hazardM2s >= 0.60 ? "corriente fuerte, cuidado al cruzar" :
+        d.hazardM2s >= 0.25 ? "corriente moderada" : "escurre despacio";
+      parts.push(
+        el(
+          "div",
+          {},
+          "Velocidad del agua al correr: ",
+          el("strong", { text: `${fmtNum(d.speedMs, 2)} m/s` }),
+          ` (${hazTag}).`
+        )
+      );
     }
 
     if (d.nearPump) {
       const p = d.nearPump;
       const isFixed = p.tipo === "fija";
-      const capTxt = p.caudal_m3h
-        ? ` · cap. ref. ${fmtInt(p.caudal_m3h)} m³/h (${fmtNum(p.caudal_m3s, 1)} m³/s)`
+      const capTxt = p.caudal_m3s
+        ? ` · extrae hasta ${fmtNum(p.caudal_m3s, 1)} m³/s`
         : "";
-      const eqTxt = p.bombas_ref ? ` · ${p.bombas_ref}` : "";
       parts.push(
         el(
           "div",
           {},
-          isFixed ? "Estación fija cercana: " : "Bombeo móvil cercano: ",
+          isFixed ? "Estación de bombeo cercana: " : "Bomba móvil cercana: ",
           el("strong", { text: isFixed ? `${p.codigo} — ${p.nombre}` : p.nombre }),
-          ` (a ${fmtInt(p.distM)} m · ${sim.state.cityPumpsActive ? "activa" : "apagada"}${capTxt}${eqTxt}).`
+          ` (a ${fmtInt(p.distM)} m · ${sim.state.cityPumpsActive ? "encendida" : "apagada"}${capTxt}).`
         )
       );
+    }
+
+    if (ui.socioLayer?.checked) {
+      const rad = socioImpact?.sampleRadioAtUV(u, v);
+      if (rad) {
+        parts.push(
+          el(
+            "div",
+            {},
+            "Promedio en este radio censal (Censo 2022): ",
+            el("strong", { text: `${fmtNum(rad.sin_red_pct, 1)}% de hogares sin desagüe a red pública` }),
+            ` y ${fmtNum(rad.cob_pct, 1)}% conectados (dato zonal sobre ${fmtInt(rad.hogares)} hogares, no manzana por manzana).`
+          )
+        );
+      }
     }
 
     const over = sim.getOvertoppedDefenses ? sim.getOvertoppedDefenses() : [];
     if (over.length > 0) {
       const ovTxt = over
-        .map(o => `${o.nombre} (río ${fmtNum(o.riverWlM, 2)} m vs coronamiento ${fmtNum(o.crownM, 2)} m)`)
+        .map(o => {
+          const tag = o.breach ? "brecha abierta" : o.overtopped ? "superada por el río" : "filtración por río muy alto";
+          return `${o.nombre} [${tag}] (río a ${fmtNum(o.riverWlM, 2)} m frente a defensa de ${fmtNum(o.crownM, 2)} m)`;
+        })
         .join("; ");
-      parts.push(el("div", {}, el("strong", { text: "Alerta de sobrepaso / revancha crítica: " }), ovTxt));
+      parts.push(el("div", {}, el("strong", { text: "Aviso en defensas: " }), ovTxt));
     }
 
     $("diag-body").replaceChildren(...parts);
@@ -494,10 +614,10 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
 
   function clearDiagnosis() {
     renderer.setPin(null);
-    $("diag-title").textContent = "Diagnóstico por sector";
+    $("diag-title").textContent = "Consulta por lugar";
     $("diag-clear").classList.add("hidden");
     $("diag-body").textContent =
-      "Hacé clic en cualquier punto del mapa 3D para inspeccionar cotas, agua simulada y bombeo cercano.";
+      "Hacé clic en cualquier parte del mapa para ver la altura del terreno, cuánta agua se estima y qué bomba tiene cerca.";
   }
 
   $("diag-clear").addEventListener("click", clearDiagnosis);
@@ -514,11 +634,13 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
       b.classList.toggle("active", (b.dataset.cpump === "on") === sim.state.cityPumpsActive)
     );
     if (
-      sim.state.cityPumpsActive &&
       !sim.state.running &&
-      (sim.state.fallenMm > 0 || isRiverElevated(sim.state.paranaScale, sim.state.saladoScale))
+      (sim.state.urbanFloodHa > 0 ||
+        sim.state.extFloodHa > 0 ||
+        sim.state.fallenMm > 0 ||
+        isRiverElevated(sim.state.paranaScale, sim.state.saladoScale))
     ) {
-      sim.state.pumpSettle = 90;
+      sim.state.pumpSettle = 140;
     }
     // Al apagar las bombas NO se borra la lluvia ni se reinicia: simplemente dejan de extraer
     renderer.requestRender();
@@ -546,6 +668,7 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
     sim.state.pumpSettle = 0;
     clearActiveScenario();
     sim.clearManualPumps();
+    if (sim.clearBreaches) sim.clearBreaches();
     clearDiagnosis();
     ui.parana.value = cfg.PARANA_NORMAL.toFixed(2);
     ui.salado.value = cfg.SALADO_NORMAL.toFixed(2);
@@ -607,7 +730,7 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
       sim.stepSubsteps(preRunSubsteps, true);
       renderer.uploadWaterTexture();
     } else {
-      if (isRiverElevated(sim.state.paranaScale, sim.state.saladoScale)) sim.state.riverSettle = 18;
+      if (isRiverElevated(sim.state.paranaScale, sim.state.saladoScale)) sim.state.riverSettle = computeRiverSettleSteps(18);
       if (runRain) sim.state.running = true;
     }
     updateSimUI();
@@ -623,6 +746,7 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
       sim.state.cityPumpsActive = true;
       document.querySelectorAll("[data-cpump]").forEach(b => b.classList.toggle("active", b.dataset.cpump === "on"));
       sim.clearManualPumps();
+      if (sim.clearBreaches) sim.clearBreaches();
       applyCustomScenario({
         rain: 0,
         dur: 2.0,
@@ -674,16 +798,71 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
 
   // Listeners de sliders y checkboxes
   Object.values(ui).forEach(input => {
+    if (!input) return;
     input.addEventListener("input", () => {
       updateTextLabels();
       renderer.requestRender(input === ui.z || input === ui.labels || input === ui.res);
     });
   });
 
+  function setIdesfMode(mode) {
+    idesfMode = mode === "hist" || mode === "teor" ? mode : "off";
+    document.querySelectorAll("[data-idesf]").forEach(b =>
+      b.classList.toggle("active", b.dataset.idesf === idesfMode)
+    );
+    const potWrap = $("idesf-pot-wrap");
+    if (potWrap) potWrap.classList.toggle("hidden", idesfMode === "off");
+  }
+  document.querySelectorAll("[data-idesf]").forEach(btn =>
+    btn.addEventListener("click", () => {
+      setIdesfMode(btn.dataset.idesf);
+      renderer.requestRender();
+    })
+  );
+
+  function setSocioMode(mode) {
+    socioMode = mode === "critical" ? "critical" : "deficit";
+    document.querySelectorAll("[data-socio-mode]").forEach(b =>
+      b.classList.toggle("active", b.dataset.socioMode === socioMode)
+    );
+  }
+  function setSocioLayer(enabled, mode = null) {
+    if (ui.socioLayer) ui.socioLayer.checked = !!enabled;
+    if (mode) setSocioMode(mode);
+    updateTextLabels();
+    updateSimUI();
+    const pin = renderer.getPin();
+    if (pin) showPointDiagnosis(pin.u, pin.v, null, false);
+    renderer.requestRender();
+  }
+  function setNaturalPaths(enabled) {
+    if (ui.bin) ui.bin.checked = !!enabled;
+    renderer.requestRender();
+  }
+  if (ui.socioLayer) {
+    ui.socioLayer.addEventListener("change", () => {
+      updateTextLabels();
+      updateSimUI();
+      const pin = renderer.getPin();
+      if (pin) showPointDiagnosis(pin.u, pin.v, null, false);
+      renderer.requestRender();
+    });
+  }
+  document.querySelectorAll("[data-socio-mode]").forEach(btn =>
+    btn.addEventListener("click", () => {
+      setSocioMode(btn.dataset.socioMode);
+      if (ui.socioLayer && !ui.socioLayer.checked) ui.socioLayer.checked = true;
+      updateTextLabels();
+      updateSimUI();
+      renderer.requestRender();
+    })
+  );
+
   ui.riskLayer.addEventListener("change", () => {
     if (ui.riskLayer.checked && !ui.r1.checked && !ui.r2.checked && !ui.r3.checked && !ui.r4.checked) {
       ui.r1.checked = ui.r2.checked = ui.r3.checked = ui.r4.checked = true;
     }
+    updateTextLabels();
     renderer.requestRender();
   });
 
@@ -692,6 +871,7 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
       const anyChecked = ui.r1.checked || ui.r2.checked || ui.r3.checked || ui.r4.checked;
       if (anyChecked && !ui.riskLayer.checked) ui.riskLayer.checked = true;
       else if (!anyChecked) ui.riskLayer.checked = false;
+      updateTextLabels();
       renderer.requestRender();
     });
   });
@@ -714,7 +894,7 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
       sim.reconcileRiverDrop();
       renderer.uploadWaterTexture();
     }
-    sim.state.riverSettle = 18;
+    sim.state.riverSettle = computeRiverSettleSteps(18);
     updateSimUI();
     renderer.requestRender();
   }
@@ -780,7 +960,7 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
     }
     if (sim.state.fallenMm >= sim.state.targetMm && !sim.state.running) {
       sim.resetWaterOnly();
-      if (isRiverElevated(sim.state.paranaScale, sim.state.saladoScale)) sim.state.riverSettle = 24;
+      if (isRiverElevated(sim.state.paranaScale, sim.state.saladoScale)) sim.state.riverSettle = computeRiverSettleSteps(24);
     }
     sim.state.running = !sim.state.running;
     updateSimUI();
@@ -829,6 +1009,7 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
       $("glcanvas").classList.toggle("tool-mode", activeTool !== "inspect");
       if (activeTool === "rain") showToast("Clic en el 3D para descargar chaparrón (+55 mm).");
       else if (activeTool === "pump") showToast("Clic en zona anegada para colocar bomba (máx. 5).");
+      else if (activeTool === "breach") showToast("Clic sobre una defensa o terraplén para simular brecha puntual (máx. 5).");
     });
   });
 
@@ -838,10 +1019,24 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
     renderer.requestRender();
   });
 
+  if ($("btn-clear-breaches")) {
+    $("btn-clear-breaches").addEventListener("click", () => {
+      if (sim.clearBreaches) sim.clearBreaches();
+      if (sim.reconcileRiverDrop) {
+        sim.reconcileRiverDrop();
+        renderer.uploadWaterTexture();
+      }
+      showToast("Brechas reparadas; defensas restauradas.");
+      updateSimUI();
+      renderer.requestRender();
+    });
+  }
+
   // Basemaps con atribución y cancelación
   function setBasemap(mode) {
     const valid = ["relief", "streets", "sat"];
     const m = valid.includes(mode) ? mode : "sat";
+    basemapMode = m;
     document.querySelectorAll("[data-base]").forEach(b => b.classList.toggle("active", b.dataset.base === m));
     renderer.loadOnlineBasemap(m, res => {
       $("basemap-status").textContent = res.status;
@@ -849,6 +1044,7 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
       attrEl.textContent = res.attribution || "";
       attrEl.classList.toggle("hidden", !res.attribution);
       if (!res.ok) {
+        basemapMode = "relief";
         document.querySelectorAll("[data-base]").forEach(b => b.classList.toggle("active", b.dataset.base === "relief"));
       }
     });
@@ -897,30 +1093,32 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
     legendPop.classList.toggle("hidden", !open);
     legendBtn.setAttribute("aria-expanded", String(open));
     legendBtn.classList.toggle("active", open);
+    $("author-watermark")?.classList.toggle("hidden", open);
   }
   legendBtn.addEventListener("click", () => setLegendOpen(legendPop.classList.contains("hidden")));
   $("btn-legend-close").addEventListener("click", () => setLegendOpen(false));
 
-  // Recorrido guiado (5 pasos) y Ayuda
+  // Recorrido guiado (6 pasos) y Ayuda
   const tourPop = $("tour-popover");
   const storySteps = createStorySteps({
     cfg,
     liveState,
     sim,
     renderer,
-    actions: { resetAll, applyCustomScenario },
+    actions: { resetAll, applyCustomScenario, setIdesfMode, setSocioLayer, setNaturalPaths },
   });
 
   function showGuide() {
     storyIdx = -1;
-    $("tour-title").textContent = "Guía rápida";
+    $("tour-title").textContent = "Cómo usar el simulador";
     $("tour-body").replaceChildren(
       el(
         "ol",
         {},
-        el("li", {}, "Usá el panel izquierdo para ajustar las escalas del ", el("strong", { text: "Paraná" }), ", ", el("strong", { text: "Salado" }), " y la ", el("strong", { text: "lluvia" }), "."),
-        el("li", {}, "Alterná entre ", el("strong", { text: "Simular" }), ", ", el("strong", { text: "Capas" }), " e ", el("strong", { text: "Impacto" }), " desde la barra vertical izquierda."),
-        el("li", {}, "Hacé clic en el terreno para ver el diagnóstico o probá las herramientas ", el("strong", { text: "Lluvia" }), " y ", el("strong", { text: "Bomba" }), " del dock inferior.")
+        el("li", {}, "Navegación: arrastrá con ", el("strong", { text: "click izquierdo" }), " para mover el mapa, girá la ", el("strong", { text: "ruedita" }), " para zoom y mantené apretada la ", el("strong", { text: "ruedita o click derecho" }), " para girar e inclinar la vista 3D."),
+        el("li", {}, "En ", el("strong", { text: "Simular" }), " podés subir o bajar los ríos, elegir cuánta lluvia cae y encender o apagar las bombas."),
+        el("li", {}, "En ", el("strong", { text: "Capas" }), " cambiás el mapa de fondo y activás capas opcionales (como caminos del agua o % de hogares sin red pública)."),
+        el("li", {}, "Hacé clic en cualquier barrio del mapa para consultarlo, o probá los botones ", el("strong", { text: "Lluvia" }), ", ", el("strong", { text: "Bomba" }), " y ", el("strong", { text: "Brecha" }), " abajo.")
       )
     );
     $("tour-foot").replaceChildren(
@@ -960,15 +1158,38 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
     st.action();
   }
 
+  // Menú secundario minimalista (...) + Ayuda / Recorrido
+  const moreBtn = $("btn-more");
+  const moreMenu = $("more-menu");
+  function setMoreOpen(open) {
+    if (!moreMenu || !moreBtn) return;
+    moreMenu.classList.toggle("hidden", !open);
+    moreBtn.setAttribute("aria-expanded", String(open));
+    moreBtn.classList.toggle("active", open);
+  }
+  if (moreBtn && moreMenu) {
+    moreBtn.addEventListener("click", e => {
+      e.stopPropagation();
+      setMoreOpen(moreMenu.classList.contains("hidden"));
+    });
+    document.addEventListener("click", e => {
+      if (!moreMenu.classList.contains("hidden") && !moreMenu.contains(e.target) && e.target !== moreBtn) {
+        setMoreOpen(false);
+      }
+    });
+  }
+
   $("tour-close").addEventListener("click", () => tourPop.classList.add("hidden"));
-  $("btn-story").addEventListener("click", () => showStory(0));
+  $("btn-story").addEventListener("click", () => { setMoreOpen(false); showStory(0); });
   $("btn-help").addEventListener("click", () => {
+    setMoreOpen(false);
     if (tourPop.classList.contains("hidden") || storyIdx >= 0) showGuide();
     else tourPop.classList.add("hidden");
   });
 
   // Captura PNG (sin preserveDrawingBuffer, renderNow() sincrónico)
   $("btn-shot").addEventListener("click", () => {
+    setMoreOpen(false);
     const dataUrl = renderer.capturePNG();
     const a = document.createElement("a");
     a.download = "simulador_santa_fe_3d.png";
@@ -984,18 +1205,24 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
     p.set("vista", renderer.getCurrentPreset());
     p.set("parana", sim.state.paranaScale.toFixed(2));
     p.set("salado", sim.state.saladoScale.toFixed(2));
+    p.set("recreo", sim.state.recreoScale.toFixed(2));
     p.set("lluvia", String(Math.round(sim.state.targetMm)));
     p.set("duracion", sim.state.durationHr.toFixed(1));
+    if (basemapMode !== "sat") p.set("base", basemapMode); else p.delete("base");
     if (sim.state.drainMode === "saturated") p.set("saturado", "1"); else p.delete("saturado");
     if (!sim.state.cityPumpsActive) p.set("bombeo", "0"); else p.delete("bombeo");
     if (sim.state.stormProfile === "convective") p.set("perfil", "convective"); else p.delete("perfil");
     if (sim.state.soilMode !== "auto") p.set("suelo", sim.state.soilMode); else p.delete("suelo");
     if (!uncertaintyMode) p.set("vis", "depth"); else p.delete("vis");
+    if (idesfMode !== "off") p.set("idesf", idesfMode); else p.delete("idesf");
+    if (idesfMode !== "off" && ui.idesfPot?.checked) p.set("pot", "1"); else p.delete("pot");
+    if (ui.socioLayer?.checked) p.set("socio", socioMode); else p.delete("socio");
     p.delete("paso");
     return url.toString();
   }
 
   $("btn-share").addEventListener("click", async () => {
+    setMoreOpen(false);
     const shareUrl = buildShareURL();
     try {
       window.history.replaceState(null, "", shareUrl);
@@ -1008,12 +1235,64 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
     }
   });
 
-  // Escape global para cerrar popovers o limpiar pin
+  // Micro-aviso efímero de navegación (desaparece al primer gesto sobre el mapa)
+  const navHintPill = $("nav-hint-pill");
+  const navHintClose = $("btn-nav-hint-close");
+  function dismissNavHint() {
+    if (!navHintPill || navHintPill.classList.contains("hidden")) return;
+    navHintPill.classList.add("hidden");
+    try {
+      window.localStorage.setItem("sf3d_nav_hint_seen", "1");
+    } catch (_) { /* file:// o modo privado */ }
+  }
+  if (navHintPill && window.innerWidth > 920) {
+    let seen = false;
+    try {
+      seen = window.localStorage.getItem("sf3d_nav_hint_seen") === "1";
+    } catch (_) { /* noop */ }
+    if (!seen) {
+      navHintPill.classList.remove("hidden");
+      const glCanvas = $("glcanvas");
+      if (glCanvas) {
+        let downPos = null;
+        const onCanvasDown = e => { downPos = [e.clientX, e.clientY]; };
+        const onCanvasMove = e => {
+          if (!downPos) return;
+          if (Math.hypot(e.clientX - downPos[0], e.clientY - downPos[1]) >= 8) {
+            dismissNavHint();
+            glCanvas.removeEventListener("mousedown", onCanvasDown);
+            window.removeEventListener("mousemove", onCanvasMove);
+          }
+        };
+        const onCanvasUp = () => { downPos = null; };
+        glCanvas.addEventListener("mousedown", onCanvasDown);
+        window.addEventListener("mousemove", onCanvasMove);
+        window.addEventListener("mouseup", onCanvasUp);
+        glCanvas.addEventListener("wheel", dismissNavHint, { once: true, passive: true });
+      }
+    }
+  }
+  if (navHintClose) navHintClose.addEventListener("click", dismissNavHint);
+
+  // Atajos globales y Escape accesible
   window.addEventListener("keydown", e => {
     if (e.key === "Escape") {
-      if (!legendPop.classList.contains("hidden")) setLegendOpen(false);
+      if (moreMenu && !moreMenu.classList.contains("hidden")) setMoreOpen(false);
+      else if (!legendPop.classList.contains("hidden")) setLegendOpen(false);
       else if (!tourPop.classList.contains("hidden")) tourPop.classList.add("hidden");
+      else if (navHintPill && !navHintPill.classList.contains("hidden")) dismissNavHint();
       else if (renderer.getPin()) clearDiagnosis();
+      return;
+    }
+    const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "1") setMode("sim", true);
+    else if (e.key === "2") setMode("layers", true);
+    else if (e.key === "3") setMode("impact", true);
+    else if (e.key === "m" || e.key === "M") setSidebarOpen(sidebar.classList.contains("collapsed"));
+    else if (e.key === " " && tag !== "BUTTON") {
+      e.preventDefault();
+      togglePlay();
     }
   });
 
@@ -1031,6 +1310,15 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
       renderer.requestRender();
     } else if (activeTool === "pump") {
       sim.addManualPump(hit.u, hit.v);
+      updateSimUI();
+      renderer.requestRender();
+    } else if (activeTool === "breach") {
+      const res = sim.addBreach ? sim.addBreach(hit.u, hit.v) : { ok: false };
+      if (!res.ok) {
+        showToast("Hacé clic sobre o cerca de una defensa/terraplén para abrir una brecha.");
+        return;
+      }
+      showToast(`Brecha #${res.count} abierta (cota ${fmtNum(res.oldCrownM, 1)} m → ${fmtNum(res.newCrownM, 1)} m).`);
       updateSimUI();
       renderer.requestRender();
     } else {
@@ -1056,21 +1344,30 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
         b.classList.toggle("active", b.dataset.wvis === "depth")
       );
     }
+    const idesfP = params.get("idesf");
+    if (idesfP === "teor") setIdesfMode("teor");
+    else if (idesfP === "hist" || idesfP === "both") setIdesfMode("hist");
+    if (ui.idesfPot && params.get("pot") === "1") ui.idesfPot.checked = true;
+    const socioP = params.get("socio");
+    if (socioP) {
+      if (ui.socioLayer) ui.socioLayer.checked = true;
+      setSocioMode(socioP);
+    }
     if (params.has("duracion")) {
       const d = parseFloat(params.get("duracion"));
       if (Number.isFinite(d)) ui.dur.value = String(Math.max(0.5, Math.min(6, d)));
     }
     if (params.has("parana")) {
       const v = parseFloat(params.get("parana"));
-      if (Number.isFinite(v)) ui.parana.value = Math.max(2.0, Math.min(7.5, v)).toFixed(2);
+      if (Number.isFinite(v)) ui.parana.value = Math.max(2.0, Math.min(10.0, v)).toFixed(2);
     }
     if (params.has("salado")) {
       const v = parseFloat(params.get("salado"));
-      if (Number.isFinite(v)) ui.salado.value = Math.max(2.0, Math.min(8.0, v)).toFixed(2);
+      if (Number.isFinite(v)) ui.salado.value = Math.max(2.0, Math.min(10.0, v)).toFixed(2);
     }
     if (params.has("recreo") && ui.recreo) {
       const v = parseFloat(params.get("recreo"));
-      if (Number.isFinite(v)) ui.recreo.value = Math.max(0.5, Math.min(7.5, v)).toFixed(2);
+      if (Number.isFinite(v)) ui.recreo.value = Math.max(0.5, Math.min(10.0, v)).toFixed(2);
     }
     if (params.has("lluvia")) {
       const v = parseFloat(params.get("lluvia"));
@@ -1132,7 +1429,7 @@ export function initUI({ cfg, regionCfg, places, sim, liveState, onRefreshLive, 
     updateTextLabels();
     if (changed && !sim.state.running && sim.state.fallenMm === 0) {
       sim.resetWaterOnly();
-      sim.state.riverSettle = 18;
+      sim.state.riverSettle = computeRiverSettleSteps(18);
     }
     updateSimUI();
     renderer.requestRender();
