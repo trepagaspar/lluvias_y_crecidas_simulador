@@ -5,7 +5,7 @@ export function createStorySteps({ cfg, liveState, sim, renderer, actions }) {
   return [
     {
       title: "1/6 · Una ciudad entre dos ríos",
-      text: "Santa Fe está rodeada por el río Salado al oeste y el sistema de la laguna Setúbal y el río Paraná al este. El centro y el este están sobre terrenos más altos, mientras que el oeste, el sur y la costa son zonas bajas protegidas por terraplenes de defensa.",
+      text: "Santa Fe está rodeada por el río Salado al oeste y el sistema de la laguna Setúbal y el río Paraná al este. El centro y el este están sobre terrenos más altos, mientras que el oeste, el sur y la costa son zonas bajas protegidas por terraplenes de defensa. Tip de navegación: mantené apretada la ruedita del mouse (o click derecho) para girar e inclinar la vista 3D dentro del mapa, arrastrá con click izquierdo para desplazarte y girá la ruedita para acercar o alejar.",
       action: () => {
         renderer.setPreset("cap2");
         actions.setIdesfMode?.("off");

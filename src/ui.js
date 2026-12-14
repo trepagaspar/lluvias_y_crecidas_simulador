@@ -1108,7 +1108,23 @@ export function initUI({ cfg, regionCfg, places, sim, socioImpact = null, liveSt
     actions: { resetAll, applyCustomScenario, setIdesfMode, setSocioLayer, setNaturalPaths },
   });
 
+  function closeTour() {
+    const wasStory = storyIdx >= 0;
+    storyIdx = -1;
+    tourPop.classList.add("hidden");
+    if (wasStory) {
+      setSocioLayer(false);
+      setIdesfMode("off");
+      setNaturalPaths(false);
+    }
+  }
+
   function showGuide() {
+    if (storyIdx >= 0) {
+      setSocioLayer(false);
+      setIdesfMode("off");
+      setNaturalPaths(false);
+    }
     storyIdx = -1;
     $("tour-title").textContent = "Cómo usar el simulador";
     $("tour-body").replaceChildren(
@@ -1147,7 +1163,7 @@ export function initUI({ cfg, regionCfg, places, sim, socioImpact = null, liveSt
           className: "btn-primary",
           onClick: () => {
             if (storyIdx < storySteps.length - 1) showStory(storyIdx + 1);
-            else tourPop.classList.add("hidden");
+            else closeTour();
           },
         },
         idx === storySteps.length - 1 ? "Finalizar" : "Siguiente",
@@ -1179,7 +1195,7 @@ export function initUI({ cfg, regionCfg, places, sim, socioImpact = null, liveSt
     });
   }
 
-  $("tour-close").addEventListener("click", () => tourPop.classList.add("hidden"));
+  $("tour-close").addEventListener("click", closeTour);
   $("btn-story").addEventListener("click", () => { setMoreOpen(false); showStory(0); });
   $("btn-help").addEventListener("click", () => {
     setMoreOpen(false);

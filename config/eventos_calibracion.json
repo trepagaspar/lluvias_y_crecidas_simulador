@@ -28,6 +28,21 @@
         "Alto Verde",
         "Santa Rosa de Lima"
       ]
+    },
+    {
+      "nombre": "Chaparrón Intenso 12–13 Dic 2026 (46 mm en cortos lapsos, ríos altos)",
+      "lluvia_mm": 46,
+      "duracion_h": 1.0,
+      "perfil": "convective",
+      "drenaje": "partial",
+      "suelo": "wet",
+      "parana_m": 5.27,
+      "salado_m": 5.30,
+      "barrios_anegados_reales": [
+        "Barrio Centenario",
+        "Alto Verde",
+        "Parque Garay"
+      ]
     }
   ]
 }

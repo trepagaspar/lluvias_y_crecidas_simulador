@@ -59,6 +59,42 @@
       "efecto_operativo": "Corre mucha agua hacia los bajos del noroeste donde faltan desagües",
       "evidencia_campo": "Informe Riesgo Hídrico Agencia Hábitat — corredores críticos Noroeste",
       "fecha_registro": "2026-11-24"
+    },
+    {
+      "id": "jj_paso_colon_chalet",
+      "nombre": "Av. J. J. Paso y zona Colón / Fonavi San Jerónimo / Chalet",
+      "lon": -60.7230,
+      "lat": -31.6625,
+      "umbral_rio": null,
+      "umbral_hidrometrico_m": null,
+      "umbral_lluvia_mm": 40,
+      "efecto_operativo": "Anegamientos rápidos en calzada (>40 cm en chaparrones cortos) y demora de escurrimiento hacia Canal Tacca",
+      "evidencia_campo": "Evento 12–13 dic 2026 (42–46 mm acumulados en Centro/Alto Verde, autos varados en Av. J. J. Paso)",
+      "fecha_registro": "2026-12-14"
+    },
+    {
+      "id": "av_freyre_3100_roma",
+      "nombre": "Av. Freyre al 3100 y Domingo Silva y Francia",
+      "lon": -60.7155,
+      "lat": -31.6400,
+      "umbral_rio": null,
+      "umbral_hidrometrico_m": null,
+      "umbral_lluvia_mm": 40,
+      "efecto_operativo": "Anegamiento temporario de calzada por saturación rápida de bocas de tormenta ante chaparrones intensos",
+      "evidencia_campo": "Evento 12–13 dic 2026 (42 mm en Centro, anegamientos en Av. Freyre 3100, Domingo Silva y Francia, La Rioja y R. Sáenz Peña)",
+      "fecha_registro": "2026-12-14"
+    },
+    {
+      "id": "alto_verde_mza7",
+      "nombre": "Alto Verde (Manzana 7 y sectores bajos)",
+      "lon": -60.6980,
+      "lat": -31.6650,
+      "umbral_rio": null,
+      "umbral_hidrometrico_m": null,
+      "umbral_lluvia_mm": 45,
+      "efecto_operativo": "Demoras de escurrimiento interno que requieren refuerzo con bomba móvil en Manzana 7",
+      "evidencia_campo": "Evento 12–13 dic 2026 (46 mm en Delegación Alto Verde, refuerzo de bombeo en Manzana 7)",
+      "fecha_registro": "2026-12-14"
     }
   ]
 }

@@ -38,11 +38,12 @@ export function pumpHeadEfficiency(paranaScale, saladoScale) {
 export function stormIntensityFactor(progress01, profile) {
   if (profile !== "convective") return 1.0;
   const p = Math.max(0, Math.min(1, progress01));
-  // Hietograma triangular asimétrico (pico en 40% de la tormenta, integral exacta = 1.0)
-  // Base mínima 0.25 + triángulo de área 0.75 (altura adicional 1.50 => pico total 1.75x)
-  const peak = 0.40;
+  // Hietograma convectivo con núcleo intenso (pico en 35% de la tormenta, integral exacta = 1.0)
+  // Base 0.15 + perfil cuadrático de área 0.85 (integral de tri^2 = 1/3 => pico total 2.70x)
+  const peak = 0.35;
   const tri = p <= peak ? (p / peak) : ((1 - p) / (1 - peak));
-  return 0.25 + 1.50 * Math.max(0, tri);
+  const core = Math.max(0, tri);
+  return 0.15 + 2.55 * core * core;
 }
 
 function rasterizeLineOnGrid(u0, v0, u1, v1, SW, SH, cb, { thick = false } = {}) {
@@ -110,6 +111,7 @@ export function createSimEngine({
   const bridgeFactor = new Float32Array(S_N);
   bridgeFactor.fill(1.0);
   const simRunoff = new Float32Array(S_N);
+  const simImperv = new Float32Array(S_N);
   const simDrain = new Float32Array(S_N);
   const simManningInv = new Float32Array(S_N);
   const simPumpRateMhr = new Float32Array(S_N);
@@ -203,18 +205,21 @@ export function createSimEngine({
         totalResCells++;
       } else if (ctxId === 3 || ctxId === 4) {
         simType[si] = 0;
+        simImperv[si] = 0.05;
         simRunoff[si] = 0.45;
-        simDrain[si] = 0.024;
+        simDrain[si] = 0.022;
         simManningInv[si] = 0.52; // parques / espacios verdes (mayor infiltración y rugosidad Manning)
       } else if (riskId === 2) {
         simType[si] = 0;
+        simImperv[si] = 0.30;
         simRunoff[si] = 0.68;
-        simDrain[si] = 0.014;
+        simDrain[si] = 0.011;
         simManningInv[si] = 0.72; // corredor periurbano / transición (Monte Vera, Recreo, zona norte)
       } else {
         simType[si] = riskId === 1 ? 3 : 0;
+        simImperv[si] = riskId === 1 ? 0.75 : 0.25;
         simRunoff[si] = riskId === 1 ? 0.88 : 0.72;
-        simDrain[si] = riskId === 1 ? 0.018 : 0.010;
+        simDrain[si] = riskId === 1 ? 0.009 : 0.010;
         simManningInv[si] = riskId === 1 ? 1.00 : 0.65;
       }
 
@@ -226,9 +231,11 @@ export function createSimEngine({
         ctxId !== 7 && ctxId !== 8 && ctxId !== 3 && ctxId !== 4
       ) {
         const imp = impervRGBA[si * 4] / 255.0;
+        simImperv[si] = imp;
         simRunoff[si] = 0.52 + 0.38 * imp;
         simManningInv[si] = 0.62 + 0.40 * imp;
-        simDrain[si] = 0.011 + 0.007 * imp;
+        // A mayor impermeabilidad, menor infiltración directa; el drenaje pluvial troncal se modela en pipe1DList
+        simDrain[si] = 0.011 - 0.004 * imp;
       }
 
       simProtected[si] = simType[si] === 2 || simType[si] === 3 ? 1 : 0;
@@ -568,8 +575,8 @@ export function createSimEngine({
         if (dkm > radKm) continue;
         const w =
           Math.exp(-(dkm * dkm) / (sigKm * sigKm)) *
-          (simType[si] === 2 ? 4.0 : isCanalBurned[si] ? 2.2 : 1.0);
-        const maxMhr = simType[si] === 2 ? (isFixed ? 0.85 : 0.45) : (isFixed ? 0.42 : 0.32);
+          (simType[si] === 2 ? 7.5 : isCanalBurned[si] ? 3.2 : (isFixed ? 0.55 : 0.85));
+        const maxMhr = simType[si] === 2 ? (isFixed ? 0.85 : 0.45) : (isFixed ? 0.16 : 0.22);
         cells.push([si, w, maxMhr]);
       }
     }
@@ -646,6 +653,16 @@ export function createSimEngine({
         surgeIdx: new Int32Array(Array.from(surgeSet)),
         volM3: 0,
       });
+    }
+    // Evitar doble descuento: reducir drenaje de fondo en celdas ya cubiertas por cuencas 1D
+    const inPipeCatch = new Uint8Array(S_N);
+    for (const pipe of pipe1DList) {
+      for (let k = 0; k < pipe.catchIdx.length; k++) inPipeCatch[pipe.catchIdx[k]] = 1;
+    }
+    for (let i = 0; i < S_N; i++) {
+      if (inPipeCatch[i] && simType[i] === 3) {
+        simDrain[i] *= 0.55;
+      }
     }
   }
 
@@ -1171,7 +1188,15 @@ export function createSimEngine({
         }
         let w = simW[i];
         if (rainM > 0) {
-          const effRunoff = t === 2 ? 1.0 : Math.min(0.98, simRunoff[i] * soilMult * stormSat);
+          let effRunoff;
+          if (t === 2) {
+            effRunoff = 1.0;
+          } else {
+            // Fracción impermeable (asfalto/techos) escurre rápido (~0,92); fracción permeable sigue curva SCS-CN
+            const imp = simImperv[i];
+            const pervRunoff = Math.min(0.92, 0.55 * soilMult * stormSat);
+            effRunoff = Math.min(0.98, imp * 0.92 + (1.0 - imp) * pervRunoff);
+          }
           const addM = rainM * effRunoff;
           w += addM;
           state.massBalance.rainInM3 += addM * cellAreaM2;
@@ -1231,16 +1256,19 @@ export function createSimEngine({
           const { idxArr, wArr, maxMhrArr } = st;
           let wWet = 0;
           for (let k = 0; k < idxArr.length; k++) {
-            if (simW[idxArr[k]] > 0.002) wWet += wArr[k];
+            const si = idxArr[k];
+            const minW = simType[si] === 2 || isCanalBurned[si] ? 0.002 : 0.025;
+            if (simW[si] > minW) wWet += wArr[k];
           }
           if (wWet <= 1e-6) continue;
           const maxVolM3 = st.capM3s * pumpEff * stepSec;
           for (let k = 0; k < idxArr.length; k++) {
             const si = idxArr[k];
             const wCell = simW[si];
-            if (wCell <= 0.002) continue;
+            const minW = simType[si] === 2 || isCanalBurned[si] ? 0.002 : 0.025;
+            if (wCell <= minW) continue;
             const shareM = (maxVolM3 * (wArr[k] / wWet)) / cellAreaM2;
-            const rem = Math.min(wCell, shareM, maxMhrArr[k] * dtHr);
+            const rem = Math.min(wCell - minW * 0.5, shareM, maxMhrArr[k] * dtHr);
             if (rem > 0) {
               simW[si] -= rem;
               stepPumpM3 += rem * cellAreaM2;
@@ -1269,7 +1297,7 @@ export function createSimEngine({
           const pipe = pipe1DList[p];
           const maxCap = pipe.almacenMax * 1.15;
           const freeM3 = maxCap - pipe.volM3;
-          const inletMaxM3 = Math.min(Math.max(0, freeM3), pipe.capM3s * 1.45 * inletEff * stepSec);
+          const inletMaxM3 = Math.min(Math.max(0, freeM3), pipe.capM3s * 1.15 * inletEff * stepSec);
           if (rainEnabled && inletMaxM3 > 1) {
             const cArr = pipe.catchIdx;
             let availDepthSum = 0;
@@ -1302,7 +1330,9 @@ export function createSimEngine({
               let sumDstW = 0;
               for (let k = 0; k < dArr.length; k++) sumDstW += simW[dArr[k]];
               const avgDstW = sumDstW / dArr.length;
-              const throttle = !state.cityPumpsActive || state.drainMode === "saturated" || avgDstW > 1.35 ? 0.08 : 1.0;
+              const throttle = !state.cityPumpsActive || state.drainMode === "saturated" || avgDstW > 1.35
+                ? 0.08
+                : (0.60 + 0.40 * riverBackwater);
               const relM3 = Math.min(pipe.volM3, pipe.capM3s * throttle * stepSec);
               if (relM3 > 0) {
                 const addM = relM3 / (dArr.length * cellAreaM2);
@@ -1312,7 +1342,7 @@ export function createSimEngine({
             }
           }
 
-          const surThresh = 0.55 * pipe.almacenMax;
+          const surThresh = 0.45 * pipe.almacenMax;
           if (pipe.volM3 > surThresh && pipe.surgeIdx.length > 0) {
             const surM3 = 0.45 * (pipe.volM3 - surThresh);
             const sArr = pipe.surgeIdx;
