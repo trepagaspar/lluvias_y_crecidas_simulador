@@ -1009,7 +1009,7 @@ export function initUI({ cfg, regionCfg, places, sim, socioImpact = null, liveSt
       $("glcanvas").classList.toggle("tool-mode", activeTool !== "inspect");
       if (activeTool === "rain") showToast("Clic en el 3D para descargar chaparrón (+55 mm).");
       else if (activeTool === "pump") showToast("Clic en zona anegada para colocar bomba (máx. 5).");
-      else if (activeTool === "breach") showToast("Clic sobre una defensa o terraplén para simular brecha puntual (máx. 5).");
+      else if (activeTool === "breach") showToast("Simular rotura de defensa: con el río crecido, hacé clic sobre un terraplén (línea naranja) para ver cómo entra el agua si cede.", 4200);
     });
   });
 
@@ -1134,7 +1134,7 @@ export function initUI({ cfg, regionCfg, places, sim, socioImpact = null, liveSt
         el("li", {}, "Navegación: arrastrá con ", el("strong", { text: "click izquierdo" }), " para mover el mapa, girá la ", el("strong", { text: "ruedita" }), " para zoom y mantené apretada la ", el("strong", { text: "ruedita o click derecho" }), " para girar e inclinar la vista 3D."),
         el("li", {}, "En ", el("strong", { text: "Simular" }), " podés subir o bajar los ríos, elegir cuánta lluvia cae y encender o apagar las bombas."),
         el("li", {}, "En ", el("strong", { text: "Capas" }), " cambiás el mapa de fondo y activás capas opcionales (como caminos del agua o % de hogares sin red pública)."),
-        el("li", {}, "Hacé clic en cualquier barrio del mapa para consultarlo, o probá los botones ", el("strong", { text: "Lluvia" }), ", ", el("strong", { text: "Bomba" }), " y ", el("strong", { text: "Brecha" }), " abajo.")
+        el("li", {}, "Hacé clic en cualquier barrio del mapa para consultarlo, o usá las herramientas de abajo: ", el("strong", { text: "Lluvia" }), " (chaparrón puntual), ", el("strong", { text: "Bomba" }), " (bomba temporal) y ", el("strong", { text: "Rotura" }), " (prueba qué pasa si cede un terraplén de defensa con el río crecido).")
       )
     );
     $("tour-foot").replaceChildren(
@@ -1295,7 +1295,7 @@ export function initUI({ cfg, regionCfg, places, sim, socioImpact = null, liveSt
     if (e.key === "Escape") {
       if (moreMenu && !moreMenu.classList.contains("hidden")) setMoreOpen(false);
       else if (!legendPop.classList.contains("hidden")) setLegendOpen(false);
-      else if (!tourPop.classList.contains("hidden")) tourPop.classList.add("hidden");
+      else if (!tourPop.classList.contains("hidden")) closeTour();
       else if (navHintPill && !navHintPill.classList.contains("hidden")) dismissNavHint();
       else if (renderer.getPin()) clearDiagnosis();
       return;
@@ -1331,7 +1331,7 @@ export function initUI({ cfg, regionCfg, places, sim, socioImpact = null, liveSt
     } else if (activeTool === "breach") {
       const res = sim.addBreach ? sim.addBreach(hit.u, hit.v) : { ok: false };
       if (!res.ok) {
-        showToast("Hacé clic sobre o cerca de una defensa/terraplén para abrir una brecha.");
+        showToast("Hacé clic sobre un terraplén de defensa (línea naranja) para simular una rotura.", 3200);
         return;
       }
       showToast(`Brecha #${res.count} abierta (cota ${fmtNum(res.oldCrownM, 1)} m → ${fmtNum(res.newCrownM, 1)} m).`);

@@ -468,33 +468,61 @@
           </details>
         </div>
 
-        <!-- MODO 3: IMPACTO Y DIAGNÓSTICO -->
+        <!-- MODO 3: IMPACTO Y CONSULTA -->
         <div id="pane-impact" class="mode-pane" role="tabpanel" aria-live="polite">
-          <div>
-            <div class="section-label">Panorama del escenario</div>
-            <div class="grid-4" style="margin-top:6px;">
-              <div class="kpi-card"><div id="kpi-ha" class="kpi-v tabular">0 ha</div><div class="kpi-k">Ciudad &gt;10cm</div></div>
-              <div class="kpi-card"><div id="kpi-ext" class="kpi-v tabular">0 ha</div><div class="kpi-k">Costa/Islas</div></div>
-              <div class="kpi-card"><div id="kpi-res" class="kpi-v tabular">0%</div><div class="kpi-k">Reservorios</div></div>
-              <div class="kpi-card"><div id="kpi-max" class="kpi-v tabular">0 cm</div><div class="kpi-k">Máx. ciudad</div></div>
-            </div>
-            <div id="socio-impact-wrap" class="hidden">
-              <div class="grid-2" style="margin-top:6px;">
-                <div id="kpi-card-hogares" class="kpi-card kpi-socio"><div id="kpi-hogares-sin-cloaca" class="kpi-v tabular">0</div><div class="kpi-k">Hogares sin red est. (&gt;10cm)</div></div>
-                <div id="kpi-card-radios" class="kpi-card kpi-socio"><div id="kpi-radios-afectados" class="kpi-v tabular">0</div><div class="kpi-k">Radios censales (&gt;10cm)</div></div>
+          <!-- Aviso metodológico explícito -->
+          <div id="impact-disclaimer" class="impact-disclaimer" role="note">
+            <div class="impact-disclaimer-title">Herramienta didáctica · Estimaciones aproximadas</div>
+            <p>
+              Estos valores son orientativos y se calculan con datos abiertos limitados. <strong>No es un simulador hidráulico de ingeniería</strong>: no incluye información de basura o bocas de tormenta obstruidas, ni la arquitectura real de la red cloacal y pluvial de la ciudad. No reemplaza estudios técnicos ni alertas oficiales.
+            </p>
+          </div>
+
+          <div class="impact-section">
+            <div class="section-label">Resumen estimado del escenario</div>
+            <div class="impact-ledger">
+              <div class="ledger-row">
+                <span class="ledger-k">Ciudad con más de 10 cm</span>
+                <span id="kpi-ha" class="ledger-v tabular">0 ha</span>
               </div>
-              <div id="kpi-socio-sub" class="hint-line tabular" style="margin-top:5px;">Sin agua mayor a 10 cm en radios censales.</div>
+              <div class="ledger-row">
+                <span class="ledger-k">Costa e islas (&gt;10 cm)</span>
+                <span id="kpi-ext" class="ledger-v tabular">0 ha</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-k">Llenado de reservorios</span>
+                <span id="kpi-res" class="ledger-v tabular">0%</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-k">Máximo estimado en ciudad</span>
+                <span id="kpi-max" class="ledger-v tabular">0 cm</span>
+              </div>
             </div>
-            <div id="kpi-pump-sub" class="hint-line tabular" style="margin-top:5px;">Bombas municipales listas, sin extraer agua todavía.</div>
+
+            <div id="socio-impact-wrap" class="hidden impact-socio-block">
+              <div class="impact-ledger impact-ledger-socio">
+                <div id="kpi-card-hogares" class="ledger-row">
+                  <span class="ledger-k">Hogares sin red est. (&gt;10 cm)</span>
+                  <span id="kpi-hogares-sin-cloaca" class="ledger-v tabular">0</span>
+                </div>
+                <div id="kpi-card-radios" class="ledger-row">
+                  <span class="ledger-k">Radios censales alcanzados</span>
+                  <span id="kpi-radios-afectados" class="ledger-v tabular">0</span>
+                </div>
+              </div>
+              <div id="kpi-socio-sub" class="hint-line tabular" style="margin-top:6px;">Sin agua mayor a 10 cm en radios censales.</div>
+            </div>
+
+            <div id="kpi-pump-sub" class="hint-line tabular" style="margin-top:6px;">Bombas municipales listas, sin extraer agua todavía.</div>
           </div>
 
           <!-- Avisos por altura de río o lluvia fuerte -->
-          <div id="emp-alerts-wrap" class="hidden">
-            <div class="section-label">Lugares a prestar atención</div>
+          <div id="emp-alerts-wrap" class="hidden impact-section">
+            <div class="section-label">Sectores de referencia observados</div>
             <div id="emp-alerts-list" class="emp-alerts-list"></div>
           </div>
 
-          <!-- Diagnóstico del punto -->
+          <!-- Consulta del punto -->
           <div id="diag-panel" class="diag-box selectable">
             <div class="diag-head">
               <span id="diag-title" class="diag-title">Consulta por lugar</span>
@@ -562,9 +590,9 @@
           <span data-icon="pump" data-icon-size="13"></span>
           <span class="btn-label-sm">Bomba</span>
         </button>
-        <button data-tool="breach" title="Abrir brecha puntual en una defensa o terraplén (hasta 5)">
+        <button data-tool="breach" title="Simular rotura en un terraplén de defensa (con río crecido) para ver cómo entra el agua si cede">
           <span data-icon="breach" data-icon-size="13"></span>
-          <span class="btn-label-sm">Brecha</span>
+          <span class="btn-label-sm">Rotura</span>
         </button>
       </div>
       <button id="btn-clear-pumps" class="btn-xs hidden" title="Quitar bombas manuales">
