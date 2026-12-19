@@ -1,5 +1,5 @@
 {
-  "actualizado_utc": "2026-12-18T21:59:56.203192+00:00",
+  "actualizado_utc": "2026-12-19T05:14:02.132287+00:00",
   "rios": {
     "parana_santa_fe": {
       "series_id": 30,
@@ -129,14 +129,14 @@
       "lon": -60.7,
       "ciudad": "Santa Fe"
     },
-    "fecha_local": "2026-12-18T19:00",
-    "temperatura_c": 25.5,
-    "lluvia_actual_mm": 0.1,
-    "lluvia_ultimas_24h_mm": 15.9,
-    "pronostico_24h_mm": 0.0,
-    "pronostico_48h_mm": 0.0,
-    "pico_horario_48h_mm": 0.0,
-    "prob_max_48h_pct": 53
+    "fecha_local": "2026-12-19T02:00",
+    "temperatura_c": 22.7,
+    "lluvia_actual_mm": 0.0,
+    "lluvia_ultimas_24h_mm": 15.6,
+    "pronostico_24h_mm": 0.4,
+    "pronostico_48h_mm": 1.5,
+    "pico_horario_48h_mm": 0.3,
+    "prob_max_48h_pct": 27
   },
   "errores": []
 }
