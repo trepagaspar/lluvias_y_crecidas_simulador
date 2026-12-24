@@ -1,5 +1,5 @@
 {
-  "actualizado_utc": "2026-12-24T13:54:33.755816+00:00",
+  "actualizado_utc": "2026-12-24T22:56:06.972648+00:00",
   "rios": {
     "parana_santa_fe": {
       "series_id": 30,
@@ -43,14 +43,10 @@
     },
     "salado_santo_tome": {
       "series_id": 3044,
-      "valor_m": 5.51,
-      "delta_m": 0.08,
-      "fecha_utc": "2026-12-23T15:02:00.000Z",
+      "valor_m": 5.54,
+      "delta_m": 0.03,
+      "fecha_utc": "2026-12-24T18:31:00.000Z",
       "ultimos_registros": [
-        {
-          "fecha_utc": "2026-12-17T22:56:00.000Z",
-          "valor_m": 5.26
-        },
         {
           "fecha_utc": "2026-12-18T15:26:00.000Z",
           "valor_m": 5.3
@@ -74,6 +70,10 @@
         {
           "fecha_utc": "2026-12-23T15:02:00.000Z",
           "valor_m": 5.51
+        },
+        {
+          "fecha_utc": "2026-12-24T18:31:00.000Z",
+          "valor_m": 5.54
         }
       ],
       "nombre": "Río Salado — Santo Tomé",
@@ -83,14 +83,10 @@
     },
     "salado_recreo_rp70": {
       "series_id": 103,
-      "valor_m": 3.46,
-      "delta_m": 0.73,
-      "fecha_utc": "2026-12-23T15:02:00.000Z",
+      "valor_m": 3.3,
+      "delta_m": -0.16,
+      "fecha_utc": "2026-12-24T18:31:00.000Z",
       "ultimos_registros": [
-        {
-          "fecha_utc": "2026-12-16T12:49:00.000Z",
-          "valor_m": 2.45
-        },
         {
           "fecha_utc": "2026-12-17T22:55:00.000Z",
           "valor_m": 2.61
@@ -114,6 +110,10 @@
         {
           "fecha_utc": "2026-12-23T15:02:00.000Z",
           "valor_m": 3.46
+        },
+        {
+          "fecha_utc": "2026-12-24T18:31:00.000Z",
+          "valor_m": 3.3
         }
       ],
       "nombre": "Río Salado — Recreo RP 70",
@@ -129,14 +129,14 @@
       "lon": -60.7,
       "ciudad": "Santa Fe"
     },
-    "fecha_local": "2026-12-24T10:45",
-    "temperatura_c": 27.2,
+    "fecha_local": "2026-12-24T19:45",
+    "temperatura_c": 28.2,
     "lluvia_actual_mm": 0.0,
-    "lluvia_ultimas_24h_mm": 20.4,
-    "pronostico_24h_mm": 18.1,
-    "pronostico_48h_mm": 30.2,
-    "pico_horario_48h_mm": 4.8,
-    "prob_max_48h_pct": 96
+    "lluvia_ultimas_24h_mm": 23.6,
+    "pronostico_24h_mm": 12.2,
+    "pronostico_48h_mm": 20.4,
+    "pico_horario_48h_mm": 5.2,
+    "prob_max_48h_pct": 87
   },
   "errores": []
 }
