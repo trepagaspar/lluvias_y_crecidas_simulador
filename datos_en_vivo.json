@@ -1,5 +1,5 @@
 {
-  "actualizado_utc": "2027-01-01T06:56:13.341024+00:00",
+  "actualizado_utc": "2027-01-01T19:53:03.168517+00:00",
   "rios": {
     "parana_santa_fe": {
       "series_id": 30,
@@ -43,14 +43,10 @@
     },
     "salado_santo_tome": {
       "series_id": 3044,
-      "valor_m": 6.06,
-      "delta_m": 0.09,
-      "fecha_utc": "2026-12-31T15:34:00.000Z",
+      "valor_m": 6.19,
+      "delta_m": 0.13,
+      "fecha_utc": "2027-01-01T13:54:00.000Z",
       "ultimos_registros": [
-        {
-          "fecha_utc": "2026-12-25T12:50:00.000Z",
-          "valor_m": 5.64
-        },
         {
           "fecha_utc": "2026-12-26T14:40:00.000Z",
           "valor_m": 5.7
@@ -74,6 +70,10 @@
         {
           "fecha_utc": "2026-12-31T15:34:00.000Z",
           "valor_m": 6.06
+        },
+        {
+          "fecha_utc": "2027-01-01T13:54:00.000Z",
+          "valor_m": 6.19
         }
       ],
       "nombre": "Río Salado — Santo Tomé",
@@ -83,14 +83,10 @@
     },
     "salado_recreo_rp70": {
       "series_id": 103,
-      "valor_m": 4.65,
-      "delta_m": -0.08,
-      "fecha_utc": "2026-12-31T15:33:00.000Z",
+      "valor_m": 4.63,
+      "delta_m": -0.02,
+      "fecha_utc": "2027-01-01T13:53:00.000Z",
       "ultimos_registros": [
-        {
-          "fecha_utc": "2026-12-25T12:50:00.000Z",
-          "valor_m": 4.01
-        },
         {
           "fecha_utc": "2026-12-26T14:40:00.000Z",
           "valor_m": 4.52
@@ -114,6 +110,10 @@
         {
           "fecha_utc": "2026-12-31T15:33:00.000Z",
           "valor_m": 4.65
+        },
+        {
+          "fecha_utc": "2027-01-01T13:53:00.000Z",
+          "valor_m": 4.63
         }
       ],
       "nombre": "Río Salado — Recreo RP 70",
@@ -129,14 +129,14 @@
       "lon": -60.7,
       "ciudad": "Santa Fe"
     },
-    "fecha_local": "2027-01-01T03:45",
-    "temperatura_c": 18.5,
+    "fecha_local": "2027-01-01T16:45",
+    "temperatura_c": 27.3,
     "lluvia_actual_mm": 0.0,
     "lluvia_ultimas_24h_mm": 0.0,
     "pronostico_24h_mm": 0.0,
     "pronostico_48h_mm": 0.0,
     "pico_horario_48h_mm": 0.0,
-    "prob_max_48h_pct": 0
+    "prob_max_48h_pct": 4
   },
   "errores": []
 }
